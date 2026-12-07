@@ -36,7 +36,7 @@ export default defineConfig({
       },
     },
     optimizeDeps: {
-      include: ['motion', 'motion/react', 'pdfjs-dist'],
+      include: ['motion', 'motion/react'],
     },
     ssr: {
       noExternal: ['motion'],

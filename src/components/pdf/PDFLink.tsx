@@ -15,14 +15,12 @@ export interface PDFLinkProps {
 }
 
 export const PDFLink: React.FC<PDFLinkProps> = ({ src, title, children, className }) => {
-  const readerUrl = `/pdf?src=${encodeURIComponent(src)}&title=${encodeURIComponent(title)}`;
-
   return (
     <a
-      href={readerUrl}
+      href={src}
       target="_blank"
       rel="noopener noreferrer"
-      title={`Open "${title}" in PDF Reader`}
+      title={`Open ${title} (PDF)`}
       className={cn(
         'inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-sm font-medium text-foreground underline decoration-red-500/40 decoration-1 underline-offset-4 transition-colors hover:bg-red-500/10 hover:text-red-600 hover:decoration-red-500 dark:hover:text-red-400',
         className,

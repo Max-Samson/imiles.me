@@ -36,8 +36,6 @@ export const PDFCard: React.FC<PDFCardProps> = ({
   downloadable = true,
   className,
 }) => {
-  const readerUrl = `/pdf?src=${encodeURIComponent(src)}&title=${encodeURIComponent(title)}`;
-
   return (
     <div
       className={cn(
@@ -81,34 +79,28 @@ export const PDFCard: React.FC<PDFCardProps> = ({
       </div>
 
       {/* Action Footer */}
-      <div className="flex items-center justify-between border-t border-border/60 pt-3 text-xs dark:border-neutral-800/80">
-        <span className="text-muted-foreground font-mono text-[11px]">
-          Click to open in dedicated reader
-        </span>
-
-        <div className="flex items-center gap-2">
-          {downloadable && (
-            <a
-              href={src}
-              download
-              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
-              title="Download PDF"
-            >
-              <IconDownload size={15} />
-              <span>Download</span>
-            </a>
-          )}
-
+      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border/60 pt-3 text-xs dark:border-neutral-800/80">
+        {downloadable && (
           <a
-            href={readerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 font-medium text-primary transition-all hover:bg-primary hover:text-primary-foreground dark:bg-primary/20 dark:hover:bg-primary"
+            href={src}
+            download
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
+            title="Download PDF"
           >
-            <span>Read Document</span>
-            <IconExternalLink size={14} />
+            <IconDownload size={15} />
+            <span>Download</span>
           </a>
-        </div>
+        )}
+
+        <a
+          href={src}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 font-medium text-primary transition-all hover:bg-primary hover:text-primary-foreground dark:bg-primary/20 dark:hover:bg-primary"
+        >
+          <span>Open PDF</span>
+          <IconExternalLink size={14} />
+        </a>
       </div>
     </div>
   );

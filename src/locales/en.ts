@@ -72,6 +72,7 @@ export const en = {
   FooterPlayground: 'Playground',
   FooterRss: 'RSS Feed',
   FooterSitemap: 'Sitemap',
+  FooterResume: 'Resume',
   FooterSourceCode: 'Source on GitHub',
   FooterBackToTop: 'Back to top',
   FooterLicenseCode: 'Code: Apache-2.0',

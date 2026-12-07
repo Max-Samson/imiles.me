@@ -12,9 +12,6 @@ interface Props {
   title: string;
   description?: string;
   showSocialDock?: boolean;
-  fullScreen?: boolean;
-  hideHeader?: boolean;
-  hideFooter?: boolean;
   hideLanguageSwitcher?: boolean;
   ogImage?: string;
   ogType?: 'website' | 'article';
@@ -32,9 +29,6 @@ const {
   title,
   description = 'Personal website of Miles',
   showSocialDock = false,
-  fullScreen = false,
-  hideHeader = false,
-  hideFooter = false,
   hideLanguageSwitcher = false,
   ogImage,
   ogType = 'website',
@@ -157,22 +151,20 @@ const shouldHideLanguage =
       }
     </script>
   </head>
-  <body class:list={["min-h-screen bg-background text-foreground antialiased", fullScreen && "h-dvh overflow-hidden"]}>
+  <body class="min-h-screen bg-background text-foreground antialiased">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring">Skip to main content</a>
-    {!hideHeader && (
-      <AutoHideHeader
-        client:load
-        lang={lang}
-        pathname={pathname}
-        hideLanguageSwitcher={shouldHideLanguage}
-      >
-        {!shouldHideLanguage && <LanguageSwitcher />}
-      </AutoHideHeader>
-    )}
-    <main id="main-content" class={fullScreen ? "h-dvh overflow-hidden" : undefined}>
+    <AutoHideHeader
+      client:load
+      lang={lang}
+      pathname={pathname}
+      hideLanguageSwitcher={shouldHideLanguage}
+    >
+      {!shouldHideLanguage && <LanguageSwitcher />}
+    </AutoHideHeader>
+    <main id="main-content">
       <slot />
     </main>
-    {!hideFooter && <Footer class={fullScreen ? "fixed bottom-0 inset-x-0 z-30" : undefined} />}
+    <Footer />
     {showSocialDock && <SocialDock client:visible />}
     {/* <NewsletterSignup client:idle /> */}
     <script is:inline>

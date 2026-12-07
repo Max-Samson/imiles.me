@@ -72,6 +72,7 @@ export const zh = {
   FooterPlayground: '动效实验室',
   FooterRss: 'RSS 订阅',
   FooterSitemap: '站点地图',
+  FooterResume: '简历',
   FooterSourceCode: 'GitHub 开源仓库',
   FooterBackToTop: '回到顶部',
   FooterLicenseCode: '代码开源: Apache-2.0',

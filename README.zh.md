@@ -11,7 +11,7 @@
 | 首页与导航 | 分屏展示项目、经历、长文、技术云和数字花园；提供章节导航及 `⌘/Ctrl+K` 搜索弹窗。英文使用根路径，中文使用 `/zh/`。 |
 | 博客与故事 | 仓库内容集合和 D1 已发布文章共同组成公开列表。文章显示阅读时间、标签，并支持分享、复制 Markdown、标题锚点、代码复制；标题足够多时显示移动端目录。博客 MDX 支持 KaTeX、引用和交互组件；故事采用纯文本阅读版式。 |
 | 项目与笔记 | 项目页展示状态、技术、功能网格与演示；笔记有独立列表和详情页；关于页展示双语经历时间线。 |
-| PDF 阅读 | `/pdf` 基于 PDF.js 渲染页面，支持目录和缩略图导航、全文搜索、缩放及下载；博客可通过 `PDFCard`、`PDFLink` 链接到阅读器。 |
+| PDF 文档 | [Miles 的简历](https://imiles.me/docs/Miles-2026-full-stack-engineer.pdf)可直接在浏览器打开。博客里的 `PDFCard`、`PDFLink` 直连 PDF 文件，`PDFCard` 也提供下载入口。 |
 | 友链 | `/friends` 和 `/zh/friends` 展示已审核友链，支持前端搜索。访客可经 Turnstile 验证提交站点与可选截图；管理员可批准、拒绝、隐藏或恢复友链。配置邮件服务后可发送通知。 |
 | 后台与 CMS | `/admin` 提供概览、友链审核及博客/故事工作台。工作台管理 D1 草稿、文章图片、发布、删除和修订历史；生产环境的管理 API 校验 Cloudflare Access 身份和权限。 |
 | 内容分发 | RSS、XML 站点地图、Satori 生成的 OG 图片、生成的 `llms.txt`、Web App Manifest、Service Worker 和 PWA 图标。 |
@@ -23,7 +23,7 @@
 | 页面渲染 | Astro 5 的 server 输出模式及 Cloudflare 适配器；React 19 岛屿只在交互控件和可视化需要时水合。 |
 | 内容 | Astro content collections、MDX/Markdown、用于公式的 `remark-math` 与 `rehype-katex`、用于标题 ID 的 `rehype-slug`。仓库内容与 D1 已发布内容在运行时合并。 |
 | UI 与动效 | Tailwind CSS v4、Radix 与 shadcn/ui 控件、收录的 Magic UI 和 React Bits 效果、用于转场与滚动交互的 Motion，以及 Lucide、Tabler、Iconify 图标。 |
-| 图形与文档 | Three.js 和 React Three Fiber 实现 plexus 场景；PDF.js 实现阅读器；Satori 排版 OG 图片；Sharp 处理图片。 |
+| 图形 | Three.js 和 React Three Fiber 实现 plexus 场景；Satori 排版 OG 图片；Sharp 处理图片。 |
 | 服务端与数据 | Cloudflare Workers、D1 + Drizzle ORM 与 SQL 迁移、用于缓存和会话的 KV，以及通过 AWS S3 客户端访问的 Supabase Storage。 |
 | 安全与集成 | Cloudflare Access 负责后台授权，Turnstile 验证友链申请；可选的 Resend 邮件通知；CMS 的 Git 发布通道使用 GitHub Contents API。 |
 | 开发工具 | TypeScript、pnpm、Biome、Astro 检查、Node 测试、Husky/lint-staged、Wrangler 和 GitHub Actions CI。 |

@@ -11,7 +11,7 @@
 | Home and navigation | A sectioned landing page with projects, experience, essays, a technology cloud, and a digital garden; section navigation and a `⌘/Ctrl+K` search dialog. English routes live at `/`, Chinese routes at `/zh/`. |
 | Blog and stories | Astro content collections and published D1 articles share the public listings. Articles show reading time, tags, sharing, Markdown copy, heading links, code-copy buttons, and a mobile table of contents when there are enough headings. Blog MDX supports KaTeX, citations, and interactive components; stories use a text-only reading layout. |
 | Projects and notes | Project pages present status, technology, feature grids, and demos. Notes have their own listing and detail pages. The About page renders a bilingual experience timeline. |
-| PDF reading | `/pdf` uses PDF.js for page rendering, outline and thumbnail navigation, document search, zoom, and download. Blog content can link to it through `PDFCard` and `PDFLink`. |
+| PDF documents | [Miles's resume](https://imiles.me/docs/Miles-2026-full-stack-engineer.pdf) opens in the browser. `PDFCard` and `PDFLink` link directly to PDF files, and `PDFCard` also provides a download action. |
 | Friend links | `/friends` and `/zh/friends` show approved links with client-side search. Visitors can submit a site and optional screenshot through a Turnstile-protected form. The admin can approve, reject, hide, or restore links; email notifications are available when configured. |
 | Admin and CMS | `/admin` provides a dashboard, friend-link review, and a blog/story workbench. The workbench manages D1 drafts, article assets, publication, deletion, and revision history. Production admin APIs verify Cloudflare Access identity and capabilities. |
 | Distribution | RSS, XML sitemap, Satori-generated OG images, generated `llms.txt`, Web App Manifest, service worker, and PWA icons. |
@@ -23,7 +23,7 @@
 | Rendering | Astro 5 in server-output mode with the Cloudflare adapter; React 19 islands hydrate controls and visualizations only where needed. |
 | Content | Astro content collections, MDX/Markdown, `remark-math` and `rehype-katex` for math, and `rehype-slug` for heading IDs. Repository content and published D1 content are combined at runtime. |
 | UI and motion | Tailwind CSS v4; Radix and shadcn/ui controls; vendored Magic UI and React Bits effects; Motion for transitions and scroll interactions; Lucide, Tabler, and Iconify icons. |
-| Graphics and documents | Three.js with React Three Fiber for the plexus scene; PDF.js for the reader; Satori for OG image layout; Sharp for image processing. |
+| Graphics | Three.js with React Three Fiber for the plexus scene; Satori for OG image layout; Sharp for image processing. |
 | Server and data | Cloudflare Workers, D1 with Drizzle ORM and SQL migrations, KV for cache and sessions, and Supabase Storage via the AWS S3 client. |
 | Security and integrations | Cloudflare Access for admin authorization, Turnstile for friend-link applications, optional Resend email notifications, and the GitHub Contents API for the CMS Git publication path. |
 | Developer workflow | TypeScript, pnpm, Biome, Astro checks, Node test suites, Husky/lint-staged, Wrangler, and GitHub Actions CI. |

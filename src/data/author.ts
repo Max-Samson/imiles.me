@@ -6,6 +6,9 @@ export const author = {
   // information can reuse the same source of truth.
   email: 'maxshuai355@gmail.com',
 
+  // Public résumé PDF served from public/docs/.
+  resumeUrl: '/docs/Miles-2026-full-stack-engineer.pdf',
+
   // General location used in profile/resume-style examples. This is not used for
   // routing or localization.
   location: {

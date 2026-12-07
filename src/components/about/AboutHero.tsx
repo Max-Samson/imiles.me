@@ -2,6 +2,8 @@
 import type { ReactNode } from 'react';
 import Phonetic from '@/components/article/Phonetic';
 import SocialLinksGrid from '@/components/layout/SocialLinksGrid';
+import PDFLink from '@/components/pdf/PDFLink';
+import { author } from '@/data/author';
 import { type Locale, useTranslations } from '@/lib/i18n';
 import { AuroraText } from '@/registry/magicui/aurora-text';
 
@@ -24,6 +26,13 @@ export default function AboutHero({ lang, children }: AboutHeroProps) {
         </h1>
         <div className="mt-1 flex flex-wrap items-center gap-2">
           <Phonetic ipa={role} className="text-base md:text-lg" />
+          <PDFLink
+            src={author.resumeUrl}
+            title={lang === 'zh' ? 'Miles 的简历' : "Miles's resume"}
+            className="border border-red-500/20 bg-red-500/10 px-2 font-mono text-xs text-red-600 no-underline hover:border-red-500/40 dark:text-red-400"
+          >
+            {lang === 'zh' ? '查看简历（PDF）' : 'View resume (PDF)'}
+          </PDFLink>
         </div>
       </div>
 

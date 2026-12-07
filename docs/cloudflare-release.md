@@ -121,8 +121,8 @@ pnpm release:cf --reconcile-d1 --approve <64位计划摘要>
 
 ## 全量类型检查修复
 
-根配置原先 `include: ["**/*"]` 把 `public/vendor/pdfjs/pdf.worker.min.mjs` 等复制的第三方静态代码也纳入检查。逐文件检查确认内存耗尽发生在压缩 Worker；现在仅将 `public/vendor` 加入 exclude，保留自有 public/sw.js、全部 src 与完整 Pageel 工作台检查。没有修改失败级别、隐藏类型错误、禁用严格检查或使用 continue-on-error。
+全量类型检查覆盖 `public/sw.js`、全部 `src` 与完整 Pageel 工作台。自建 PDF 阅读器移除后，原先导致检查内存耗尽的第三方压缩 Worker 和对应排除项也已移除。
 
-同时修复 type-only imports、匿名 MDX 片段、发布错误码/字段快照契约、后台初始路由、Turnstile Promise、导航计时器、PDF.js 6 参数/页码回调、首页动态模板注释。Dashboard 保持宿主既有“仅文章列表”的行为，不重新开放不可达的上游管理页面。
+同时修复 type-only imports、匿名 MDX 片段、发布错误码/字段快照契约、后台初始路由、Turnstile Promise、导航计时器及首页动态模板注释。Dashboard 保持宿主既有“仅文章列表”的行为，不重新开放不可达的上游管理页面。
 
 CI 仍使用 Node 24.22.1 / pnpm 11.13.1；pnpm/action-setup 更新到 Node24 运行时的 v6，setup-node 使用 v7，runner 固定 ubuntu-24.04，避免无关的弃用警告与 ubuntu-latest 镜像漂移。完整检查继续使用原始 `astro check` 命令。

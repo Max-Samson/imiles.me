@@ -2,19 +2,11 @@
 import { author } from '@/data/author';
 import { resolveLocale, t, localizePathname, type Locale } from '@/lib/i18n';
 
-interface Props {
-  class?: string;
-}
-
-const { class: className } = Astro.props;
 const lang = resolveLocale(Astro.currentLocale as Locale | undefined);
 const path = (url: string) => localizePathname(url, lang);
 ---
 <footer
-  class:list={[
-    "relative border-t border-border/70 bg-background/95 text-foreground transition-colors overflow-hidden",
-    className
-  ]}
+  class="relative border-t border-border/70 bg-background/95 text-foreground transition-colors overflow-hidden"
   role="contentinfo"
 >
   <!-- Ambient top highlight glow line -->
@@ -191,6 +183,20 @@ const path = (url: string) => localizePathname(url, lang);
             >
               <span>Email</span>
               <span class="font-mono text-xs text-muted-foreground/70 truncate">{author.email}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={author.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1.5 max-w-full"
+            >
+              <span>{t('FooterResume', undefined, lang)}</span>
+              <span class="rounded-sm bg-muted text-muted-foreground font-medium px-1.5 py-0.5 text-[10px] font-mono leading-none">
+                PDF
+              </span>
+              <span class="text-[10px] text-muted-foreground/70 shrink-0">↗</span>
             </a>
           </li>
         </ul>
