@@ -18,7 +18,8 @@ import { AdminApiError } from '../../../lib/admin/api-error';
 import { cn } from '../../../lib/utils';
 import type { AdminSession } from '../../../shared/admin/session-contract';
 import FriendCard from '../../friends/FriendCard';
-import { FriendLinkStatusBadge, formatDate, statusLabels } from './FriendLinksTable';
+import { formatDate, friendLinkDisplayName, parseFriendLinkUrl } from './display';
+import { FriendLinkStatusBadge, statusLabels } from './FriendLinksTable';
 import type { AdminFriendLinkDetail, FriendLinkStatus, ReviewAction } from './types';
 
 /** 各友链状态下允许执行的生命周期审核操作集合。 */
@@ -247,6 +248,8 @@ export function FriendLinkDetailPage({ id, session }: { id: string; session: Adm
   const chosenAction = detail
     ? actions[detail.status].find((item) => item.action === confirmAction)
     : null;
+  const submittedUrl = detail ? parseFriendLinkUrl(detail.submittedUrl) : null;
+  const previewUrl = detail && parseFriendLinkUrl(detail.url);
 
   return (
     <div className="space-y-6">
@@ -348,7 +351,7 @@ export function FriendLinkDetailPage({ id, session }: { id: string; session: Adm
           <div className="space-y-6 pb-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-semibold">{detail.name || new URL(detail.url).hostname}</h3>
+                <h3 className="font-semibold">{friendLinkDisplayName(detail.name, detail.url)}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">记录 ID：{detail.id}</p>
               </div>
               <FriendLinkStatusBadge status={detail.status} />
@@ -358,15 +361,19 @@ export function FriendLinkDetailPage({ id, session }: { id: string; session: Adm
               <div className="flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-4">
                 <dt className="w-20 shrink-0 text-xs text-muted-foreground">申请网址</dt>
                 <dd className="min-w-0 break-all">
-                  <a
-                    className="inline-flex items-center gap-1 text-primary hover:underline underline-offset-4"
-                    href={detail.submittedUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {detail.submittedUrl}
-                    <ExternalLink className="size-3 shrink-0" />
-                  </a>
+                  {submittedUrl ? (
+                    <a
+                      className="inline-flex items-center gap-1 text-primary hover:underline underline-offset-4"
+                      href={submittedUrl.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {detail.submittedUrl}
+                      <ExternalLink className="size-3 shrink-0" />
+                    </a>
+                  ) : (
+                    detail.submittedUrl || '—'
+                  )}
                 </dd>
               </div>
 
@@ -512,17 +519,23 @@ export function FriendLinkDetailPage({ id, session }: { id: string; session: Adm
                   </p>
                   <div className="rounded-xl bg-background dark:bg-[#0a0a0c] border border-border/40 dark:border-white/5 p-5 sm:p-6">
                     <div className="max-w-sm">
-                      <FriendCard
-                        key={`${detail.id}-${detail.version}`}
-                        item={{
-                          id: detail.id,
-                          name: detail.name,
-                          url: detail.url,
-                          description: detail.description,
-                          screenshotUrl: detail.screenshotUrl,
-                        }}
-                        lang="zh"
-                      />
+                      {previewUrl ? (
+                        <FriendCard
+                          key={`${detail.id}-${detail.version}`}
+                          item={{
+                            id: detail.id,
+                            name: detail.name,
+                            url: previewUrl.href,
+                            description: detail.description,
+                            screenshotUrl: detail.screenshotUrl,
+                          }}
+                          lang="zh"
+                        />
+                      ) : (
+                        <p className="text-sm text-muted-foreground">
+                          网址无效，无法生成公开卡片预览。
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

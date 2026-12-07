@@ -444,6 +444,7 @@
     flex-direction: column;
     align-items: center;
     gap: 0.35rem;
+    animation: landing-sub-reveal 0.4s ease-out 0.3s both;
   }
 
   .landing-hero-intro {
@@ -542,6 +543,18 @@
       opacity: 1;
       color: var(--foreground);
       text-shadow: 0 0 0 transparent;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes landing-sub-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
       transform: translateY(0);
     }
   }
@@ -751,6 +764,12 @@
     color: var(--foreground);
     text-shadow: 0 0 0 transparent;
     transform: translateY(0);
+  }
+
+  .landing-hero-sub {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
   }
 
   .landing-hero-char:hover {

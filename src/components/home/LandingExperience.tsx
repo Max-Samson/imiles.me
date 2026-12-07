@@ -35,7 +35,7 @@ const NAME_CHARS = [
   { id: 'ming-n', char: 'n' },
   { id: 'ming-g', char: 'g' },
 ];
-const DOCK_PRELOAD_DELAY_MS = 1100;
+const DOCK_PRELOAD_DELAY_MS = 600;
 const SocialDock = lazy(() => import('@/components/layout/SocialDock'));
 
 export default function LandingExperience({ lang = 'en' }: { lang?: Locale }) {
@@ -135,12 +135,7 @@ export default function LandingExperience({ lang = 'en' }: { lang?: Locale }) {
           isPaused={isPaused}
         />
 
-        <motion.div
-          className="final-card-container pointer-events-none z-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-        >
+        <div className="final-card-container pointer-events-none z-10">
           <div className="relative flex flex-col items-center">
             <div className="px-4 sm:px-0">
               <div ref={heroCardRef} className="landing-hero pointer-events-auto">
@@ -168,38 +163,35 @@ export default function LandingExperience({ lang = 'en' }: { lang?: Locale }) {
                   })}
                 </h1>
 
-                <motion.div
+                <div
                   className="landing-hero-sub"
                   style={nameWidth ? { maxWidth: nameWidth } : undefined}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.3 }}
                 >
                   <p className="landing-hero-intro">{intro}</p>
                   <span className="landing-hero-quote" title={currentShapeName}>
                     {quoteText}
                   </span>
                   {authorText && <span className="landing-hero-author">{authorText}</span>}
-                </motion.div>
+                </div>
               </div>
             </div>
-            <motion.div
-              className="pointer-events-auto flex flex-col items-center gap-3 mt-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.6 }}
-            >
-              {shouldMountDock && (
-                <Suspense fallback={null}>
+            {shouldMountDock && (
+              <Suspense fallback={null}>
+                <motion.div
+                  className="pointer-events-auto"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.35 }}
+                >
                   <SocialDock
                     mobileClassName="absolute bottom-4 left-1/2 -translate-x-1/2 z-40"
                     desktopClassName="absolute bottom-16 left-1/2 -translate-x-1/2 z-40"
                   />
-                </Suspense>
-              )}
-            </motion.div>
+                </motion.div>
+              </Suspense>
+            )}
           </div>
-        </motion.div>
+        </div>
       </div>
     </MotionConfig>
   );

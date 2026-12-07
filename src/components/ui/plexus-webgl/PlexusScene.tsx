@@ -1,7 +1,7 @@
 'use client';
 
 import { Canvas, useThree } from '@react-three/fiber';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { getHeroPatternAdapter, type HeroPatternId } from '../hero-pattern-adapters';
 import { ConnectionLines } from './ConnectionLines';
@@ -158,6 +158,7 @@ function SceneContent({
   onEntryChange,
   isPaused,
   onGroupAdvance,
+  onFirstRender,
 }: {
   pattern: HeroPatternId;
   theme: PlexusTheme;
@@ -168,6 +169,7 @@ function SceneContent({
   onEntryChange?: (pattern: HeroPatternId, index: number) => void;
   onGroupAdvance?: () => void;
   isPaused?: boolean;
+  onFirstRender?: () => void;
 }) {
   const adapter = getHeroPatternAdapter(pattern);
   const initialDist =
@@ -199,7 +201,7 @@ function SceneContent({
         connectionDistanceRef={connectionDistanceRef}
       />
 
-      <PostProcessing theme={theme} />
+      <PostProcessing theme={theme} onFirstRender={onFirstRender} />
     </>
   );
 }
@@ -240,6 +242,8 @@ export function PlexusBackground({
 
   const [tier] = useState(getPerformanceTier);
   const particleCount = tier === 'mobile' ? 250 : 800;
+  const [isCanvasReady, setIsCanvasReady] = useState(false);
+  const handleFirstRender = useCallback(() => setIsCanvasReady(true), []);
 
   return (
     <div
@@ -250,7 +254,14 @@ export function PlexusBackground({
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
         camera={{ position: [0, 0, 15], fov: 60, near: 0.1, far: 100 }}
-        style={{ background: 'transparent' }}
+        onCreated={({ gl }) => {
+          gl.setClearColor(0x000000, 0);
+        }}
+        style={{
+          background: 'transparent',
+          opacity: isCanvasReady ? 1 : 0,
+          transition: reducedMotion ? 'none' : 'opacity 250ms ease-out',
+        }}
         frameloop={visible ? 'always' : 'never'}
       >
         <SceneContent
@@ -263,6 +274,7 @@ export function PlexusBackground({
           onEntryChange={onEntryChange}
           onGroupAdvance={onGroupAdvance}
           isPaused={isPaused}
+          onFirstRender={handleFirstRender}
         />
       </Canvas>
     </div>

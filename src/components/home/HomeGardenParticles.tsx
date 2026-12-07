@@ -4,9 +4,7 @@ import { useEffect, useState } from 'react';
 import { Floating3DParticles } from '@/registry/magicui/floating-3d-particles';
 
 export default function HomeGardenParticles() {
-  const [isDark, setIsDark] = useState(
-    () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark'),
-  );
+  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;

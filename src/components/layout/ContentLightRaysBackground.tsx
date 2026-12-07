@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { LightRays } from '@/registry/magicui/light-rays';
 
@@ -9,24 +8,11 @@ interface ContentLightRaysBackgroundProps {
 }
 
 export default function ContentLightRaysBackground({ className }: ContentLightRaysBackgroundProps) {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const updateTheme = () => setIsDark(root.classList.contains('dark'));
-
-    updateTheme();
-
-    const observer = new MutationObserver(updateTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div
       className={cn(
-        'pointer-events-none fixed inset-0 -z-10 h-dvh w-screen overflow-hidden bg-background',
+        // 通过 CSS 变量配合 html.dark 在首像素即解析主题光色，消除 client:idle 水合前的青蓝闪变
+        'pointer-events-none fixed inset-0 -z-10 h-dvh w-screen overflow-hidden bg-background [--ray-c:rgba(14,165,233,0.35)] dark:[--ray-c:rgba(251,191,36,0.15)]',
         className,
       )}
       aria-hidden="true"
@@ -43,7 +29,7 @@ export default function ContentLightRaysBackground({ className }: ContentLightRa
       <LightRays
         count={8}
         speed={12}
-        color={isDark ? 'rgba(251,191,36,0.15)' : 'rgba(14,165,233,0.35)'}
+        color="var(--ray-c)"
         length="120vh"
         blur={40}
         className="opacity-100 dark:opacity-80"

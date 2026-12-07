@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Button } from '@/registry/shadcn/button';
 import { adminApiRequest } from '../../../lib/admin/api-client';
 import { cn } from '../../../lib/utils';
+import { formatDate, friendLinkDisplayName, parseFriendLinkUrl } from './display';
 import type { AdminFriendLink, FriendLinkStatus } from './types';
 /** 友链状态对应的中文展示标签。 */
 export const statusLabels: Record<FriendLinkStatus, string> = {
@@ -29,11 +30,21 @@ const statusDotClasses: Record<FriendLinkStatus, string> = {
   hidden: 'bg-slate-400 dark:bg-slate-400',
   rejected: 'bg-rose-500 dark:bg-rose-400',
 };
-/** 格式化毫秒时间戳为易读的年月日时间格式。 */
-export function formatDate(value: number | null) {
-  return value
-    ? new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(value)
-    : '—';
+function FriendLinkAddress({ value }: { value: string }) {
+  const url = parseFriendLinkUrl(value);
+  if (!url) return <p className="mt-1 truncate text-xs text-muted-foreground">{value || '—'}</p>;
+
+  return (
+    <a
+      className="mt-1 inline-flex max-w-full items-center gap-1 text-xs text-muted-foreground hover:text-primary"
+      href={url.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span className="truncate">{value}</span>
+      <ArrowUpRight className="size-3 shrink-0" />
+    </a>
+  );
 }
 /**
  * 友链状态徽章组件。
@@ -114,7 +125,7 @@ export function FriendLinksTable({
           <div key={item.id} className="space-y-3 p-4 text-sm">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-medium">{item.name || new URL(item.url).hostname}</p>
+                <p className="font-medium">{friendLinkDisplayName(item.name, item.url)}</p>
                 <p className="mt-1 truncate text-xs text-muted-foreground">{item.url}</p>
               </div>
               <FriendLinkStatusBadge status={item.status} />
@@ -217,16 +228,8 @@ export function FriendLinksTable({
             {items.map((item) => (
               <tr key={item.id} className="hover:bg-muted/30">
                 <td className="max-w-56 px-4 py-4 align-top">
-                  <div className="font-medium">{item.name || new URL(item.url).hostname}</div>
-                  <a
-                    className="mt-1 inline-flex max-w-full items-center gap-1 text-xs text-muted-foreground hover:text-primary"
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span className="truncate">{item.url}</span>
-                    <ArrowUpRight className="size-3 shrink-0" />
-                  </a>
+                  <div className="font-medium">{friendLinkDisplayName(item.name, item.url)}</div>
+                  <FriendLinkAddress value={item.url} />
                 </td>
                 <td className="max-w-56 px-4 py-4 align-top text-muted-foreground">
                   <span className="line-clamp-2">{item.description}</span>
