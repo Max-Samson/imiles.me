@@ -1,0 +1,192 @@
+@import "markstream-react/index.css" layer(components);
+
+/**
+ * @milesming/ai-assistant Theme Variables
+ * 适配当前站点的 Tailwind CSS v4 与深色毛玻璃 (Liquid Glass) 视觉体系
+ */
+
+.ai-assistant-root {
+  --ai-bg: var(--card, #141414);
+  --ai-fg: var(--foreground, #ededed);
+  --ai-muted: var(--muted-foreground, #a1a1a1);
+  --ai-border: var(--border, rgba(255, 255, 255, 0.1));
+  --ai-primary: var(--primary, #3b82f6);
+  --ai-primary-fg: var(--primary-foreground, #ffffff);
+  --ai-surface: var(--card, rgba(20, 20, 20, 0.85));
+}
+
+.ai-stream-renderer-root {
+  --markstream-bg: var(--card);
+  --markstream-border: var(--border);
+  --markstream-fg: var(--foreground);
+}
+
+.ai-glass-panel {
+  background: var(--ai-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--ai-border);
+}
+
+/* Markdown 渲染排版样式 */
+.ai-markdown-prose {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: inherit;
+}
+
+.ai-markdown-prose p {
+  margin: 0.5em 0;
+}
+
+.ai-markdown-prose h1,
+.ai-markdown-prose h2,
+.ai-markdown-prose h3,
+.ai-markdown-prose h4 {
+  font-weight: 600;
+  color: inherit;
+  margin: 1.2em 0 0.4em;
+  line-height: 1.4;
+}
+
+.ai-markdown-prose h1 {
+  font-size: 1.35em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3em;
+}
+.ai-markdown-prose h2 {
+  font-size: 1.2em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25em;
+}
+.ai-markdown-prose h3 {
+  font-size: 1.05em;
+}
+.ai-markdown-prose h4 {
+  font-size: 0.95em;
+}
+
+.ai-markdown-prose ul {
+  list-style-type: disc;
+  padding-left: 1.4em;
+  margin: 0.5em 0;
+}
+
+.ai-markdown-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.4em;
+  margin: 0.5em 0;
+}
+
+.ai-markdown-prose li {
+  margin: 0.25em 0;
+}
+
+.ai-markdown-prose blockquote {
+  border-left: 3px solid var(--primary);
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 0.8em 0;
+  color: var(--muted-foreground);
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 0 4px 4px 0;
+}
+
+.dark .ai-markdown-prose blockquote {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ai-markdown-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85em 0;
+  font-size: 0.8125rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ai-markdown-prose th,
+.ai-markdown-prose td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+}
+
+.ai-markdown-prose th {
+  background: var(--muted);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.ai-markdown-prose tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.dark .ai-markdown-prose tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.ai-markdown-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.2em 0;
+}
+
+.ai-markdown-prose code:not(pre code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: var(--muted);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+.ai-markdown-prose pre {
+  margin: 0.75em 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.dark .ai-markdown-prose pre {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.ai-markdown-prose pre code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+
+.ai-markdown-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 流式输出闪烁光标 */
+@keyframes ai-cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.ai-streaming-cursor {
+  display: inline-block;
+  width: 0.4em;
+  height: 1em;
+  margin-left: 0.25em;
+  vertical-align: -0.1em;
+  background-color: var(--primary);
+  border-radius: 1px;
+  animation: ai-cursor-blink 0.9s infinite;
+}

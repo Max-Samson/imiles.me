@@ -1,5 +1,6 @@
 packages:
   - .
+  - packages/ai-assistant
 
 allowBuilds:
   es5-ext: false

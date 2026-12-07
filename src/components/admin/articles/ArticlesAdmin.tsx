@@ -101,6 +101,7 @@ export function ArticlesAdmin({ session }: { session: AdminSession }) {
           user={user}
           gitService={service}
           dark={dark}
+          canUseAiWriting={session.capabilities.includes('admin:write')}
           onDirtyChange={onDirtyChange}
           confirmLeave={confirmLeave}
           registerSaveDraft={registerSaveDraft}

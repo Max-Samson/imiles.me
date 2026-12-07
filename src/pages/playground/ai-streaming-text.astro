@@ -1,0 +1,108 @@
+---
+import PlaygroundDocsLayout from '@/layouts/PlaygroundDocsLayout.astro';
+import { ComponentPreview } from '@/components/playground/ComponentPreview';
+import { StreamingTextShowcase } from '@/components/playground/BeautifulUiShowcase';
+import PropsTable, { type PropItem } from '@/components/playground/PropsTable.astro';
+import ArchitectureFeatures from '@/components/playground/ArchitectureFeatures.astro';
+
+const codeSnippet = `import { StreamingText } from '@/registry/beautiful-ui';
+
+export function StreamingDemo() {
+  return (
+    <StreamingText
+      content="通过引入 Beautiful UI 原生交互规范，AI 助手的输出体验获得了质的飞跃。"
+      isStreaming={false}
+      sources={[
+        { name: 'Beautiful UI Primitives', domain: 'beautifului.dev', href: 'https://www.beautifului.dev/' },
+      ]}
+      followUps={[
+        '将此内容插入文章当前光标处',
+        '为本段生成 SEO Meta 描述',
+      ]}
+      onFollowUp={(action) => console.log('Selected:', action)}
+    />
+  );
+}`;
+
+const propItems: PropItem[] = [
+  {
+    prop: 'content',
+    type: 'string',
+    required: true,
+    description: '流式或静态呈现的 Markdown/纯文本正文内容。',
+  },
+  {
+    prop: 'isStreaming',
+    type: 'boolean',
+    default: 'false',
+    description: '外部受控状态：是否处于活跃流式吐字中。为 true 时尾部显示呼吸脉冲光标。',
+  },
+  {
+    prop: 'simulateTyping',
+    type: 'boolean',
+    default: 'false',
+    description: '是否启用客户端模拟逐词打字演示效果。',
+  },
+  {
+    prop: 'wordIntervalMs',
+    type: 'number',
+    default: '45',
+    description: '模拟打字时的词间隔毫秒数。',
+  },
+  {
+    prop: 'sources',
+    type: 'StreamingSource[]',
+    description: '参考资料来源列表：包含 name (名称), domain (域名), href (链接), image (图标)。',
+  },
+  {
+    prop: 'followUps',
+    type: 'string[]',
+    description: '生成完成后的推荐下一步操作或追问芯片列表。',
+  },
+  {
+    prop: 'onFollowUp',
+    type: '(actionText: string, index: number) => void',
+    description: '点击后续操作或追问芯片时的回调函数。',
+  },
+  {
+    prop: 'onDone',
+    type: '() => void',
+    description: '流式吐字完结时的事件通知回调。',
+  },
+  {
+    prop: 'className',
+    type: 'string',
+    description: '外层容器自定义 CSS 类名合并。',
+  },
+];
+
+const features = [
+  { label: 'Caret Pulse', value: '.stream-caret.is-streaming', description: '高拟真呼吸脉冲光标，伴随文字末端自然闪烁跳动' },
+  { label: 'Citations', value: 'Expandable Sources Tray', description: '内联引用源折叠卡片，支持域名图标与外链直达' },
+  { label: 'Follow-ups', value: 'Actionable Chip Pills', description: '输出完成后自动淡入推荐动作，形成交互闭环' },
+  { label: 'Typing Pace', value: 'Word-by-Word Smoother', description: '基于毫秒级时钟的微缓冲吐字，杜绝机械硬性跳跃' },
+];
+---
+
+<PlaygroundDocsLayout currentId="ai-streaming-text">
+  {/* 1. Magic UI 主视窗 (Preview / Code / ↻ Replay / 📋 Copy) */}
+  <ComponentPreview
+    client:load
+    code={codeSnippet}
+    canvasBackground="dots"
+    minHeight="min-h-[380px]"
+  >
+    <div class="w-full max-w-2xl py-4">
+      <StreamingTextShowcase client:load />
+    </div>
+  </ComponentPreview>
+
+  {/* 2. 声明式 Props 参数表格 */}
+  <PropsTable
+    items={propItems}
+    description="Beautiful UI 原生流式文本原语，专为 LLM 实时生成、引用索引与后续行动引导而生。"
+  />
+
+  {/* 3. 底层规格与技术特性 */}
+  <ArchitectureFeatures items={features} className="pt-4" />
+</PlaygroundDocsLayout>

@@ -1,4 +1,4 @@
-import { FilePenLine, LayoutDashboard, UsersRound } from 'lucide-react';
+import { FilePenLine, LayoutDashboard, Sparkles, UsersRound } from 'lucide-react';
 import type { AdminNavItem } from './types';
 
 /**
@@ -36,6 +36,17 @@ export const adminNavigation: AdminNavItem[] = [
     description: '管理博客收录的友情链接申请，核对截图与控制发布状态',
     category: 'business',
     badge: 'Links 审查',
+    requiredCapability: 'admin:read',
+  },
+  {
+    key: 'ai-assistant',
+    label: 'AI 助手',
+    href: '/admin/ai-assistant',
+    icon: Sparkles,
+    enabled: true,
+    description: 'Cloudflare AI Gateway 驱动的管理智能助手，支持对话答疑与写作辅助',
+    category: 'business',
+    badge: 'AI Gateway',
     requiredCapability: 'admin:read',
   },
 ];

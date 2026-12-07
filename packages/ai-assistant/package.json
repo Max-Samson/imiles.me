@@ -1,0 +1,22 @@
+{
+  "name": "@milesming/ai-assistant",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./core": "./src/core/index.ts",
+    "./server": "./src/server/index.ts",
+    "./client": "./src/client/index.ts",
+    "./adapters": "./src/adapters/index.ts",
+    "./theme.css": "./src/client/theme.css"
+  },
+  "dependencies": {
+    "lucide-react": "^0.562.0",
+    "markstream-react": "^2.0.23",
+    "stream-diffs": "^0.0.6"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  }
+}

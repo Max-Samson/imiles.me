@@ -1,0 +1,8 @@
+---
+import AdminApp from '@/components/admin/AdminApp';
+import AdminLayout from '@/layouts/AdminLayout.astro';
+export const prerender = true;
+---
+<AdminLayout title="AI 助手 · 管理后台 · imiles.me">
+  <AdminApp section="ai-assistant" client:only="react" />
+</AdminLayout>

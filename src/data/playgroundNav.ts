@@ -126,6 +126,56 @@ export const PLAYGROUND_NAVIGATION: PlaygroundNavCategory[] = [
       },
     ],
   },
+  {
+    category: 'AI & Agent Primitives',
+    label: 'AI 交互原语 (Beautiful UI)',
+    items: [
+      {
+        id: 'ai-thinking-state',
+        name: 'ThinkingState',
+        label: '深度思考与思维链',
+        href: '/playground/ai-thinking-state',
+        componentPath: 'src/registry/beautiful-ui/thinking-state.tsx',
+        description:
+          'Beautiful UI 风格阶段化深度思考折叠盒。提供 Steps / Reasoning / Search / Coding 四大模式，贯穿垂直动态时间线、毫秒级展开与耗时结算。',
+        badge: 'Beautiful UI & Reasoning',
+        isNew: true,
+      },
+      {
+        id: 'ai-loading-state',
+        name: 'LoadingState',
+        label: '像素矩阵等待态',
+        href: '/playground/ai-loading-state',
+        componentPath: 'src/registry/beautiful-ui/loading-state.tsx',
+        description:
+          '3×3 矩阵微光波纹加载器。提供 Drive, Dots, Orbit 三种波前几何动效，搭配微光闪烁标签与等宽实时秒表。',
+        badge: 'Beautiful UI & Pacing',
+        isNew: true,
+      },
+      {
+        id: 'ai-streaming-text',
+        name: 'StreamingText',
+        label: '流式输出与后续追问',
+        href: '/playground/ai-streaming-text',
+        componentPath: 'src/registry/beautiful-ui/streaming-text.tsx',
+        description:
+          '带呼吸光标的流式解析文本容器。集成内联 Citation 引用源抽屉，并在生成完结后平滑淡入后续操作与追问芯片。',
+        badge: 'Beautiful UI & Stream',
+        isNew: true,
+      },
+      {
+        id: 'ai-tool-chips',
+        name: 'ToolChips',
+        label: '工具调用状态胶囊',
+        href: '/playground/ai-tool-chips',
+        componentPath: 'src/registry/beautiful-ui/tool-chips.tsx',
+        description:
+          '多步骤 Agent 工具执行与变更状态胶囊。呈现工具调用阶段、代码变更行数统计 (+add -del) 与执行明细卡片。',
+        badge: 'Beautiful UI & Agentic',
+        isNew: true,
+      },
+    ],
+  },
 ];
 
 /** 获取所有组件扁平列表 */

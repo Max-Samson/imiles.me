@@ -1,0 +1,57 @@
+@reference "tailwindcss";
+@reference "tw-animate-css";
+@reference "../../styles/theme.css";
+@source "./";
+@source "../../components/playground/BeautifulUiShowcase.tsx";
+@source "../../pages/playground/ai-*.astro";
+
+@layer utilities {
+  @tailwind utilities source(none);
+}
+
+@keyframes pixel-on {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stream-caret {
+  display: inline-block;
+  width: 6px;
+  height: 1.15em;
+  background-color: var(--primary, currentColor);
+  vertical-align: -0.2em;
+  margin-left: 2px;
+  border-radius: 1px;
+}
+
+.stream-caret.is-streaming {
+  animation: stream-blink 800ms infinite ease-in-out;
+}
+
+@keyframes stream-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

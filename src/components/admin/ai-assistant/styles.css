@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+@reference "tw-animate-css";
+@reference "../../../styles/theme.css";
+@source "./";
+@source "../../../../packages/ai-assistant/src";
+
+@layer utilities {
+  @tailwind utilities source(none);
+}

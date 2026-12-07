@@ -8,6 +8,7 @@ export interface NativePlainEditorProps {
   placeholder?: string;
   className?: string;
   readOnly?: boolean;
+  onSelect?: (textarea: HTMLTextAreaElement) => void;
 }
 
 export function NativePlainEditor({
@@ -17,6 +18,7 @@ export function NativePlainEditor({
   placeholder = '在此编辑 Markdown 源码…',
   className = '',
   readOnly = false,
+  onSelect,
 }: NativePlainEditorProps) {
   const [internalValue, setInternalValue] = useState(initialValue);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -132,6 +134,7 @@ export function NativePlainEditor({
         ref={textareaRef}
         value={currentValue}
         onChange={handleTextChange}
+        onSelect={onSelect ? (event) => onSelect(event.currentTarget) : undefined}
         placeholder={placeholder}
         readOnly={readOnly}
         spellCheck={false}

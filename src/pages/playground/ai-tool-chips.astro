@@ -1,0 +1,94 @@
+---
+import PlaygroundDocsLayout from '@/layouts/PlaygroundDocsLayout.astro';
+import { ComponentPreview } from '@/components/playground/ComponentPreview';
+import { ToolChipsShowcase } from '@/components/playground/BeautifulUiShowcase';
+import PropsTable, { type PropItem } from '@/components/playground/PropsTable.astro';
+import ArchitectureFeatures from '@/components/playground/ArchitectureFeatures.astro';
+
+const codeSnippet = `import { ToolChips } from '@/registry/beautiful-ui';
+
+export function ToolChipsDemo() {
+  return (
+    <ToolChips
+      header="已执行 4 项工具调用与环境自检"
+      isWorking={false}
+      steps={[
+        {
+          type: 'read',
+          label: 'Read context',
+          target: 'content/blog/astro-v5.mdx',
+          mono: true,
+        },
+        {
+          type: 'write',
+          label: 'Draft section',
+          target: 'content/blog/astro-v5.mdx',
+          mono: true,
+          add: 48,
+          del: 12,
+        },
+        {
+          type: 'run',
+          label: 'Run check',
+          target: 'pnpm check',
+          mono: true,
+        },
+      ]}
+    />
+  );
+}`;
+
+const propItems: PropItem[] = [
+  {
+    prop: 'steps',
+    type: 'ToolStep[]',
+    description: '工具调用步骤清单：包含 type (think/read/write/run/search), label (主标题), target (操作目标), mono (等宽字体), add/del (变更行数), detail (展开代码细节)。',
+  },
+  {
+    prop: 'header',
+    type: 'string',
+    description: '顶栏整体状态文案，默认根据 steps 长度及 isWorking 自动生成。',
+  },
+  {
+    prop: 'isWorking',
+    type: 'boolean',
+    default: 'false',
+    description: '是否处于工具执行运行中。为 true 时显示脉冲指示点。',
+  },
+  {
+    prop: 'className',
+    type: 'string',
+    description: '外层卡片自定义 CSS 类名合并。',
+  },
+];
+
+const features = [
+  { label: 'Tool Semantics', value: '5 Preset Tool Categories', description: '原生识别 think / read / write / run / search 五大工具类型' },
+  { label: 'Diff Counter', value: '+Add -Del Line Metric', description: '等宽字符清晰展示代码或正文增删统计' },
+  { label: 'Accordion Code', value: 'Click to Inspect Details', description: '点击工具行即可展开终端日志与代码变更着色明细' },
+  { label: 'Agentic Flow', value: 'Multi-Step Orchestration', description: '直观跟踪自主 Agent 复杂多阶段执行进度' },
+];
+---
+
+<PlaygroundDocsLayout currentId="ai-tool-chips">
+  {/* 1. Magic UI 主视窗 (Preview / Code / ↻ Replay / 📋 Copy) */}
+  <ComponentPreview
+    client:load
+    code={codeSnippet}
+    canvasBackground="dots"
+    minHeight="min-h-[360px]"
+  >
+    <div class="w-full max-w-2xl py-4">
+      <ToolChipsShowcase client:load />
+    </div>
+  </ComponentPreview>
+
+  {/* 2. 声明式 Props 参数表格 */}
+  <PropsTable
+    items={propItems}
+    description="Beautiful UI 代表性 Agentic 原语，用于清晰呈现自主 Agent 多步骤工具执行与代码修改统计。"
+  />
+
+  {/* 3. 底层规格与技术特性 */}
+  <ArchitectureFeatures items={features} className="pt-4" />
+</PlaygroundDocsLayout>

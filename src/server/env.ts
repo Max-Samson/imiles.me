@@ -28,6 +28,7 @@ export function getServerEnv(locals: Partial<App.Locals>): CloudflareEnv {
     DB: runtimeEnv?.DB,
     KV: runtimeEnv?.KV,
     FRIEND_LINK_RATE_LIMITER: runtimeEnv?.FRIEND_LINK_RATE_LIMITER,
+    AI_CHAT_RATE_LIMITER: runtimeEnv?.AI_CHAT_RATE_LIMITER,
     ACCESS_ISSUER: scalar('ACCESS_ISSUER'),
     ACCESS_AUD: scalar('ACCESS_AUD'),
     ADMIN_EMAILS: scalar('ADMIN_EMAILS'),
@@ -65,6 +66,12 @@ export function getServerEnv(locals: Partial<App.Locals>): CloudflareEnv {
     CMS_GITHUB_TOKEN: scalar('CMS_GITHUB_TOKEN'),
     CMS_GITHUB_REPO: scalar('CMS_GITHUB_REPO'),
     CMS_GITHUB_BRANCH: scalar('CMS_GITHUB_BRANCH'),
+    // Cloudflare AI Gateway & Model secrets
+    CF_AI_GATEWAY_ACCOUNT_TAG: scalar('CF_AI_GATEWAY_ACCOUNT_TAG'),
+    CF_AI_GATEWAY_ID: scalar('CF_AI_GATEWAY_ID'),
+    AI_GATEWAY_TOKEN: scalar('AI_GATEWAY_TOKEN'),
+    DEEPSEEK_API_KEY: scalar('DEEPSEEK_API_KEY'),
+    OPENAI_API_KEY: scalar('OPENAI_API_KEY'),
   };
 }
 

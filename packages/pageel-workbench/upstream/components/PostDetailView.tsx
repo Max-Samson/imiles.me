@@ -12,9 +12,10 @@ import { parseSourceDocument } from '../../../../src/lib/content-source';
 import { fieldLabel } from '../../integration/labels';
 import { cn } from '../../../../src/lib/utils';
 import { LiquidGlassButton } from '@/components/ui/liquid-glass-button';
-import { ArrowLeft, SlidersHorizontal, Save, Info, Send, Globe, Copy, Check, ExternalLink, GitBranch, ShieldCheck, AlertTriangle, Database, X } from 'lucide-react';
+import type { WorkbenchEditorTarget } from '@milesming/ai-assistant/adapters';
+import { ArrowLeft, Sparkles, SlidersHorizontal, Save, Info, Send, Globe, Copy, Check, ExternalLink, GitBranch, ShieldCheck, AlertTriangle, Database, X } from 'lucide-react';
 
-import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import React, { lazy, Suspense, useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
@@ -45,6 +46,14 @@ import { cmsImagePreviewUrl } from '../../../../src/lib/content-images';
 import { normalizeTags } from '../../../../src/lib/tags';
 
 
+
+const AiWritingDrawer = lazy(() => import('@/components/admin/ai-assistant/AiWritingDrawer'));
+
+interface WritingSelection {
+  source: string;
+  end: number;
+  text: string;
+}
 
 interface PostData {
   frontmatter: Record<string, any>;
@@ -418,9 +427,18 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
 
   const [externalMarkdownVersion, setExternalMarkdownVersion] = useState(0);
   const editorRef = useRef<any>(null);
+  const writingAreaRef = useRef<HTMLDivElement>(null);
+  const writingSelectionRef = useRef<WritingSelection | undefined>(undefined);
+  const richSelectionRef = useRef('');
+  const [writingContext, setWritingContext] = useState<{
+    cursor?: WritingSelection;
+    selectedText?: string;
+  } | null>(null);
 
   const handleTabChange = (newTab: 'edit' | 'code' | 'preview') => {
       if (imagePendingRef.current) return;
+      writingSelectionRef.current = undefined;
+      richSelectionRef.current = '';
       // 真实正文改动已由 onChange 同步；切换视图不把初始归一化结果强写回原源码。
       if (activeTab !== 'edit' && newTab === 'edit') {
           setExternalMarkdownVersion(v => v + 1);
@@ -488,7 +506,7 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
   const savedFieldsRef = useRef<Record<string, any>>(post.frontmatter);
   const savedBodyRef = useRef(post.body);
   const editSerialRef = useRef(0);
-  const { onDirtyChange, confirmLeave, registerSaveDraft } = useWorkbench();
+  const { dark, canUseAiWriting, onDirtyChange, confirmLeave, registerSaveDraft } = useWorkbench();
   useEffect(() => {
     let active = true;
     cmsDocumentClient.session().then(value => {
@@ -628,6 +646,59 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
       setEditableBody(markdown);
       setIsDirty(true);
   }, [resetSuccessStates]);
+
+  const writingTarget: WorkbenchEditorTarget = {
+    getCurrentBody: () => editableBody,
+    setBody: handleEditorChange,
+    setFrontmatter: (updater) => {
+      editSerialRef.current += 1;
+      resetSuccessStates();
+      setPublication(previous => previous?.status === 'committed' ? null : previous);
+      setEditableFrontmatter(updater);
+    },
+    bumpVersion: () => setExternalMarkdownVersion(value => value + 1),
+    markDirty: () => setIsDirty(true),
+  };
+
+  useEffect(() => {
+    if (!canUseAiWriting) return;
+    const rememberSelection = () => {
+      const selection = window.getSelection();
+      if (selection?.anchorNode && selection.focusNode &&
+          writingAreaRef.current?.contains(selection.anchorNode) &&
+          writingAreaRef.current.contains(selection.focusNode)) {
+        richSelectionRef.current = selection.toString();
+      }
+    };
+    document.addEventListener('selectionchange', rememberSelection);
+    return () => document.removeEventListener('selectionchange', rememberSelection);
+  }, [canUseAiWriting]);
+
+  const rememberSourceSelection = (textarea: HTMLTextAreaElement) => {
+    writingSelectionRef.current = {
+      source: textarea.value,
+      end: textarea.selectionEnd,
+      text: textarea.value.slice(textarea.selectionStart, textarea.selectionEnd),
+    };
+  };
+
+  const aiWritingTrigger = canUseAiWriting && (
+    <LiquidGlassButton
+      type="button"
+      size="sm"
+      variant="default"
+      disabled={isSaving || publishing || imagePending}
+      onClick={() => {
+        const selection = writingSelectionRef.current;
+        const cursor = activeTab === 'code' && selection?.source === editableBody ? selection : undefined;
+        setWritingContext({ cursor, selectedText: cursor?.text || (activeTab === 'edit' ? richSelectionRef.current : undefined) });
+      }}
+      icon={<Sparkles className="size-3.5 shrink-0" />}
+      className="h-8 shrink-0 whitespace-nowrap px-2 text-xs"
+    >
+      AI 写作
+    </LiquidGlassButton>
+  );
 
   const handleAddMissingField = (key: string) => {
       let defaultValue: any = "";
@@ -1682,6 +1753,7 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
                 </button>
               </div>
 
+              {aiWritingTrigger}
               <LiquidGlassButton
                 id="cms-properties-trigger"
                 type="button"
@@ -1728,6 +1800,7 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
 
             {/* Right: Fixed Action Controls & Tabs (Position fixed to right, unaffected by title changes) */}
             <div className="cms-editor-actions gap-2 sm:gap-2.5 lg:flex lg:shrink-0 lg:items-center lg:justify-end">
+                {aiWritingTrigger}
                 {/* View Switcher: Segmented Pill Control */}
                 <div className="cms-editor-view-switcher inline-flex items-center p-1 rounded-xl bg-notion-sidebar border border-notion-border shadow-2xs whitespace-nowrap shrink-0">
                     {hasWysiwygPlugin && (
@@ -1917,6 +1990,20 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
           </div>
         </div>
       </header>
+      {writingContext && (
+        <Suspense fallback={<p role="status" className="px-4 py-2 text-xs">正在加载 AI 写作…</p>}>
+          <AiWritingDrawer
+            target={writingTarget}
+            title={String(editableFrontmatter.title || '')}
+            collection={post.path.startsWith('content/stories/') ? 'stories' : 'blog'}
+            locale={editableFrontmatter.lang === 'zh' || (editableFrontmatter.lang !== 'en' && /[\u3400-\u9fff]/u.test(String(editableFrontmatter.title || ''))) ? 'zh' : 'en'}
+            dark={dark}
+            cursor={writingContext.cursor}
+            selectedText={writingContext.selectedText}
+            onClose={() => setWritingContext(null)}
+          />
+        </Suspense>
+      )}
       <p role={saveError ? 'alert' : 'status'} className="sr-only" aria-atomic="true">{saveMessage}</p>
       <p role={publishNotice?.tone === 'error' ? 'alert' : 'status'} className="sr-only" aria-atomic="true">{publishNotice?.message}</p>
 
@@ -1974,7 +2061,7 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
                     </div>
                   )}
                   {/* Content Area */}
-                  <div className="pb-20">
+                  <div ref={writingAreaRef} className="pb-20">
                     {importError && (
                       <div role="alert" className="p-3 mb-4 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-amber-600 dark:text-amber-400">
                         可视化解析失败，已保留原文并切换源码：{importError}
@@ -2012,7 +2099,7 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
                     />
                 ) : activeTab === 'code' || (activeTab === 'edit' && !hasWysiwygPlugin) ? (
                     <>
-                      <NativePlainEditor value={editableBody} onChange={handleEditorChange} readOnly={imagePending || isSaving || publishing} />
+                      <NativePlainEditor value={editableBody} onChange={handleEditorChange} onSelect={rememberSourceSelection} readOnly={imagePending || isSaving || publishing} />
                       {!post.path.startsWith('content/stories/') && <SourceImagePreview source={editableBody} mdx={post.name.endsWith('.mdx')} resolveUrl={resolvePreviewImageUrl} />}
                     </>
                 ) : (
