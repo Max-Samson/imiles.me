@@ -29,6 +29,13 @@ export interface AdminInfraConfig {
     emailFrom: string | null;
     verifiedDomain: string;
   };
+  aiGateway?: {
+    accountId: string;
+    gatewayId: string;
+    hasGatewayToken: boolean;
+    hasWorkerDeepSeekKey: boolean;
+    rateLimiterBound: boolean;
+  };
   /** 环境标识：development | staging | production */
   environment: string;
   /** 管理员邮箱列表（从 ADMIN_EMAILS 解析） */

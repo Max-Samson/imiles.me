@@ -18,6 +18,7 @@ import { adminApiRequest } from '../../lib/admin/api-client';
 import { cn } from '../../lib/utils';
 import type { AdminInfraConfig } from '../../shared/admin/infra-contract';
 import type { AdminSession } from '../../shared/admin/session-contract';
+import { DEFAULT_MODEL, SUPPORTED_MODELS } from '../../shared/ai/models';
 import { AdminHeader } from './AdminHeader';
 import { useAdminRouter } from './AdminRouterContext';
 import { AdminSidebar } from './AdminSidebar';
@@ -155,6 +156,7 @@ function SpecRow({
   label,
   value,
   mono = true,
+  wrap,
   copyId,
   copyText,
   href,
@@ -165,6 +167,7 @@ function SpecRow({
   label: string;
   value: string;
   mono?: boolean;
+  wrap?: boolean;
   copyId?: string;
   copyText?: string;
   href?: string | null;
@@ -173,12 +176,13 @@ function SpecRow({
   onCopy: (text: string, key: string) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-2 py-0.5">
+    <div className={cn('flex justify-between gap-2 py-0.5', wrap ? 'items-start' : 'items-center')}>
       <span className="shrink-0 text-muted-foreground">{label}</span>
       <div className="flex min-w-0 items-center gap-1.5">
         <span
           className={cn(
-            'truncate text-foreground',
+            'text-foreground',
+            wrap ? 'wrap-anywhere text-right' : 'truncate',
             mono ? 'font-mono text-[11px] font-medium' : 'text-xs',
           )}
           title={value}
@@ -257,6 +261,7 @@ function DashboardView({ session }: { session: AdminSession }) {
   // 构造跳转链接（infra 加载完才有）
   const cf = infra ? cfLinks(infra) : null;
   const sb = infra ? sbLinks(infra) : null;
+  const aiGateway = infra?.aiGateway;
 
   // ---------- 服务卡片定义（依赖 infra） ----------
 
@@ -264,6 +269,7 @@ function DashboardView({ session }: { session: AdminSession }) {
     label: string;
     value: string;
     mono?: boolean;
+    wrap?: boolean;
     copyId?: string;
     copyText?: string;
     href?: string | null;
@@ -282,6 +288,7 @@ function DashboardView({ session }: { session: AdminSession }) {
     dashLink: string | null;
     dashLabel: string;
     specs: SpecItem[];
+    actions?: { label: string; href: string }[];
   };
 
   const services: ServiceCard[] = infra
@@ -528,7 +535,76 @@ function DashboardView({ session }: { session: AdminSession }) {
           ],
         },
 
-        // 7. Resend 邮件通知
+        // 7. Cloudflare AI Gateway
+        {
+          id: 'cf-ai-gateway',
+          name: 'Cloudflare AI Gateway',
+          type: 'Cloudflare Worker → AI Gateway → DeepSeek',
+          iconSlug: 'cloudflare',
+          brandColor: '#f38020',
+          description: '为后台对话和 CMS 写作转发流式回复。请求跳过 AI Gateway 缓存和日志采集。',
+          status: aiGateway ? '连通性未验证' : '配置不可用',
+          statusColor: 'slate',
+          dashLink: aiGateway
+            ? `https://dash.cloudflare.com/${encodeURIComponent(aiGateway.accountId)}/ai/ai-gateway`
+            : 'https://dash.cloudflare.com/?to=/:account/ai/ai-gateway',
+          dashLabel: '打开 AI Gateway',
+          specs: [
+            {
+              label: '网关 ID',
+              value: aiGateway?.gatewayId ?? '—',
+              copyId: 'ai-gateway-id',
+              copyText: aiGateway?.gatewayId,
+              wrap: true,
+            },
+            {
+              label: '默认模型',
+              value: DEFAULT_MODEL.id,
+              wrap: true,
+            },
+            {
+              label: '可切换模型',
+              value: SUPPORTED_MODELS.filter(({ id }) => id !== DEFAULT_MODEL.id)
+                .map(({ id }) => id)
+                .join(' · '),
+              wrap: true,
+            },
+            {
+              label: 'Worker 网关令牌',
+              value: aiGateway ? (aiGateway.hasGatewayToken ? '已设置' : '未设置') : '—',
+              mono: false,
+            },
+            {
+              label: 'DeepSeek 凭据',
+              value: aiGateway
+                ? aiGateway.hasWorkerDeepSeekKey
+                  ? '由 Worker 提供密钥'
+                  : '由网关侧处理'
+                : '—',
+              mono: false,
+            },
+            {
+              label: '边缘限流',
+              value: aiGateway
+                ? aiGateway.rateLimiterBound
+                  ? '每个管理员身份 20 次 / 分钟'
+                  : '未绑定限流器'
+                : '—',
+              mono: false,
+              wrap: true,
+            },
+          ],
+          actions: [
+            ...(session.capabilities.includes('admin:read')
+              ? [{ label: '打开 AI 助手', href: '/admin/ai-assistant' }]
+              : []),
+            ...(session.capabilities.includes('admin:write')
+              ? [{ label: '前往文章工作台', href: '/admin/edit' }]
+              : []),
+          ],
+        },
+
+        // 8. Resend 邮件通知
         {
           id: 'resend-email',
           name: 'Resend 邮件通知',
@@ -729,7 +805,7 @@ function DashboardView({ session }: { session: AdminSession }) {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {infraLoading
             ? // 骨架屏：与真实卡片等数量
-              Array.from({ length: 7 }).map((_, i) => (
+              Array.from({ length: 8 }).map((_, i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: static skeleton
                 <Card key={i} className="animate-pulse shadow-xs">
                   <CardHeader className="pb-3">
@@ -761,7 +837,7 @@ function DashboardView({ session }: { session: AdminSession }) {
             : services.map((svc) => (
                 <Card key={svc.id} className="flex min-w-0 flex-col justify-between shadow-xs">
                   <CardHeader className="pb-3">
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
                       {/* 图标 + 名称 */}
                       <div className="flex items-center gap-2.5">
                         <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/30">
@@ -820,6 +896,7 @@ function DashboardView({ session }: { session: AdminSession }) {
                           label={spec.label}
                           value={spec.value}
                           mono={spec.mono}
+                          wrap={spec.wrap}
                           copyId={spec.copyId}
                           copyText={spec.copyText}
                           href={spec.href}
@@ -829,6 +906,23 @@ function DashboardView({ session }: { session: AdminSession }) {
                         />
                       ))}
                     </div>
+                    {svc.actions && svc.actions.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {svc.actions.map(({ href, label }) => (
+                          <Button
+                            key={href}
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            onClick={() => navigate(href)}
+                            className="gap-1.5 text-xs"
+                          >
+                            {label}
+                            <ArrowRight className="size-3.5" aria-hidden="true" />
+                          </Button>
+                        ))}
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               ))}

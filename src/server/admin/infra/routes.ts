@@ -2,6 +2,7 @@ import type { AdminInfraConfig } from '../../../shared/admin/infra-contract';
 import { defineRestRoute } from '../../rest';
 import { getAdminAccess } from '../../security/access';
 import { jsonSuccess } from '../../types';
+import { getAiGatewayAddress } from '../ai/gateway-config';
 
 /** 安全地提取 URL 的 host 部分，失败时返回 null。 */
 function safeHost(url: string | undefined | null): string | null {
@@ -28,6 +29,7 @@ export const adminInfraRoute = defineRestRoute({
     await getAdminAccess(route.request, context.env);
 
     const env = context.env;
+    const deepSeekKey = env.DEEPSEEK_API_KEY?.trim();
 
     const infra: AdminInfraConfig = {
       cloudflare: {
@@ -54,6 +56,12 @@ export const adminInfraRoute = defineRestRoute({
         configured: Boolean(env.RESEND_API_KEY),
         emailFrom: env.EMAIL_FROM ?? 'imiles <noreply@imiles.me>',
         verifiedDomain: 'imiles.me',
+      },
+      aiGateway: {
+        ...getAiGatewayAddress(env),
+        hasGatewayToken: Boolean(env.AI_GATEWAY_TOKEN?.trim()),
+        hasWorkerDeepSeekKey: Boolean(deepSeekKey && deepSeekKey !== 'managed-by-cf-gateway'),
+        rateLimiterBound: Boolean(env.AI_CHAT_RATE_LIMITER),
       },
       environment: env.ENVIRONMENT ?? 'development',
       adminEmails: parseEmails(env.ADMIN_EMAILS),

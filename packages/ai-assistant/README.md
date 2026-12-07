@@ -177,6 +177,8 @@ host app   → core / client / server / adapters
 
 项目通过 `workspace:*` 引用本包，由站点构建直接打包。两个 AI API 分别需要 `admin:read` 和 `admin:write`。同源用户和授权的机器身份走现有 Cloudflare Access 配置。后台每个身份每分钟最多 20 次 AI 请求，Cloudflare 边缘限流是近似额度。
 
+后台「控制面板 → 全站云基础设施配置」的 Cloudflare AI Gateway 卡片显示生效的网关 ID、模型、Worker 凭据状态和限流绑定。卡片从 Worker 读取配置。显示「由网关侧处理」时，可以通过卡片的控制台入口检查 DeepSeek 托管凭据。「连通性未验证」表示当前还需要通过 AI 助手实际发送一条消息来确认调用。
+
 1. 在 Worker 配置网关账号和实例标识。需要认证的网关配置 `AI_GATEWAY_TOKEN`。DeepSeek 使用网关托管密钥，或配置 Worker 的 `DEEPSEEK_API_KEY`。两个模型 ID 为 `deepseek-flash` 与 `deepseek-v4-pro`。
 2. 确认后台请求跳过 AI Gateway 缓存和日志采集。若网关配置了独立 Logpush 导出，另行核实私有文稿的导出策略，因为 Cloudflare 的采集标头与 Logpush 设置分别生效。参阅 [AI Gateway 日志说明](https://developers.cloudflare.com/ai-gateway/observability/logging/)。
 3. 执行 `pnpm lint`、`pnpm format:check`、`pnpm check`、`pnpm check:server`、`pnpm test:server`、`pnpm test:boundaries`、`pnpm build` 和 `pnpm perf:budget`。按 [站点发布流程](../../docs/cloudflare-release.md) 从已提交的构建产物发布。AI 功能复用现有 D1 草稿和修订表。

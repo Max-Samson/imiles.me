@@ -7,6 +7,7 @@ import { readBoundedBytes } from '../../rest/body';
 import { authorizeAdmin } from '../../security/access';
 import { requireSameOrigin } from '../../security/origin';
 import { extractArticleContext } from './context-adapter';
+import { getAiGatewayAddress } from './gateway-config';
 import { buildSystemPrompt, formatWritingTaskPrompt } from './prompt';
 
 const WRITING_TASKS = ['draft', 'outline', 'polish', 'expand', 'seo-extract', 'translate'] as const;
@@ -88,11 +89,7 @@ function createChatRoute(surface: 'admin' | 'cms') {
       const writing = surface === 'cms' ? readWritingTask(payload.writing) : undefined;
       const { id: model, provider, reasoning } = selectedModel;
       const gateway = new CloudflareAiGatewayDriver({
-        accountId:
-          env.CF_AI_GATEWAY_ACCOUNT_TAG ||
-          env.CLOUDFLARE_ACCOUNT_ID ||
-          '4e43dbdc3855c41ab85cb84837885775',
-        gatewayId: env.CF_AI_GATEWAY_ID || 'astra-stack-ai-gateway',
+        ...getAiGatewayAddress(env),
         apiToken: env.AI_GATEWAY_TOKEN,
         defaultProvider: provider,
       });
