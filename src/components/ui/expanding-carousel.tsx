@@ -404,10 +404,13 @@ export default function ExpandingCarousel({
                             )}
                             {item.links && (
                               <div className="expanding-carousel-links">
-                                {item.links.map((link) => (
+                                {item.links.map((link, linkIndex) => (
                                   <a
                                     key={link.href}
                                     href={link.href}
+                                    data-primary={
+                                      linkIndex === 0 && !link.external ? 'true' : undefined
+                                    }
                                     target={link.external ? '_blank' : undefined}
                                     rel={link.external ? 'noopener noreferrer' : undefined}
                                   >

@@ -16,8 +16,8 @@ export default function AboutHero({ lang, children }: AboutHeroProps) {
   const { t } = useTranslations(lang);
   const role =
     lang === 'zh'
-      ? '全栈 Web 工程师，关注 AI、全栈产品、工程体验与长期写作。'
-      : 'Full-stack web engineer focused on AI, full-stack products, developer experience, and long-form writing.';
+      ? '2026 届计算机本科 · 全栈开发工程师（Vue / Nuxt / Node.js / Cloudflare），关注 AI 产品与工程体验。'
+      : 'Class of 2026 CS graduate & full-stack engineer (Vue, Nuxt, Node.js, Cloudflare) — building AI products and writing long-form.';
   return (
     <main className="relative mx-auto max-w-3xl px-6 pt-24 pb-16">
       <div className="mb-5">

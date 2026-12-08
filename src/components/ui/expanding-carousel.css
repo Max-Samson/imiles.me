@@ -299,21 +299,53 @@
 .expanding-carousel-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: 8px 10px;
 }
 .expanding-carousel-links a {
   display: inline-flex;
   gap: 5px;
   align-items: center;
   font-size: 0.8rem;
-  min-height: 28px;
+  font-weight: 500;
+  min-height: 30px;
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  background: color-mix(in srgb, var(--background) 70%, transparent);
   color: var(--muted-foreground);
-  text-underline-offset: 4px;
-  transition: color 0.15s ease;
+  text-decoration: none;
+  transition:
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    transform 0.16s ease;
+}
+.expanding-carousel-links a[data-primary="true"] {
+  border-color: color-mix(in srgb, var(--foreground) 18%, transparent);
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
+  color: var(--foreground);
+}
+.expanding-carousel-links a span {
+  display: inline-block;
+  font-size: 0.78em;
+  opacity: 0.75;
+  transition:
+    transform 0.16s ease,
+    opacity 0.16s ease;
 }
 .expanding-carousel-links a:hover {
   color: var(--foreground);
-  text-decoration: underline;
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+  background: color-mix(in srgb, var(--brand) 8%, transparent);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+.expanding-carousel-links a:hover span {
+  opacity: 1;
+  transform: translateX(2px);
+}
+.expanding-carousel-links a[target="_blank"]:hover span {
+  transform: translate(1.5px, -1.5px);
 }
 .expanding-carousel-media {
   position: relative;
@@ -571,11 +603,21 @@
 }
 
 .dark .expanding-carousel-links a {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--muted-foreground);
 }
 
+.dark .expanding-carousel-links a[data-primary="true"] {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--foreground);
+}
+
 .dark .expanding-carousel-links a:hover {
-  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--foreground);
 }
 
 .dark .expanding-carousel-media {

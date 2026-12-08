@@ -74,8 +74,8 @@ export default function ProfileCardMiles({
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // 默认文本根据语言自适应
-  const resolvedTitle = title ?? (isZh ? 'Web 全栈工程师' : 'Full-Stack Web Engineer');
-  const resolvedStatus = status ?? (isZh ? '欢迎合作' : 'Open to Collaborate');
+  const resolvedTitle = title ?? (isZh ? '全栈开发工程师' : 'Full-Stack Engineer');
+  const resolvedStatus = status ?? (isZh ? '求职中 · 武汉/杭州' : 'Open to Work');
   const resolvedContactText = contactText ?? (isZh ? '联系我' : 'Contact Me');
 
   const handleContactClick = useCallback(() => {

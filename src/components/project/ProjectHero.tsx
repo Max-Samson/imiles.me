@@ -1,6 +1,6 @@
 'use client';
 
-import { Github } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { motion } from 'motion/react';
 import ShareButton from '@/components/article/actions/ShareButton';
 import BackButton from '@/components/common/BackButton';
@@ -96,7 +96,8 @@ export default function ProjectHero({ project, lang, backHref, backLabel }: Proj
           className={actionButtonClass}
         >
           <Github className="h-4 w-4" />
-          {t('ProjectGithubButton')}
+          <span>{t('ProjectGithubButton')}</span>
+          <ArrowUpRight className="h-3.5 w-3.5 opacity-65" aria-hidden="true" />
         </a>
         <ShareButton
           url={typeof window !== 'undefined' ? window.location.href : ''}
@@ -106,8 +107,9 @@ export default function ProjectHero({ project, lang, backHref, backLabel }: Proj
         />
         {project.pageUrl && (
           <InteractiveHoverButton
-            type="button"
-            onClick={() => window.open(project.pageUrl, '_blank', 'noopener,noreferrer')}
+            href={project.pageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className={interactiveButtonSizeClass}
           >
             {project.pageLabel ??

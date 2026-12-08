@@ -653,6 +653,41 @@ body:has(.home-page) footer {
 .home-xp-prose.prose :where(a):not(:where([class~="not-prose"] *)) {
   color: var(--foreground);
   font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+.home-xp-prose.prose :where(a):not(:where([class~="not-prose"] *)):hover {
+  color: var(--brand);
+  text-decoration-color: var(--brand);
+}
+.home-xp-prose.prose :where(a[target="_blank"])::after,
+.home-xp-prose.prose :where(a[href^="/"])::after {
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.78em;
+  opacity: 0.7;
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+.home-xp-prose.prose :where(a[target="_blank"])::after {
+  content: "↗";
+}
+.home-xp-prose.prose :where(a[href^="/"]:not([target="_blank"]))::after {
+  content: "→";
+}
+.home-xp-prose.prose :where(a[target="_blank"]):hover::after {
+  opacity: 1;
+  transform: translate(1.5px, -1.5px);
+}
+.home-xp-prose.prose :where(a[href^="/"]:not([target="_blank"])):hover::after {
+  opacity: 1;
+  transform: translateX(2px);
 }
 
 /* Language-aware bilingual MDX blocks in experience timeline */

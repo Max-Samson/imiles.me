@@ -46,7 +46,7 @@ export const zh = {
   HomeXpTitle: '航迹所至，自我超越🛩️',
   HomeXpMeetMe: '认识我',
   HomeXpWork: '工作',
-  HomeXpIntro: '工作、教育与里程碑。',
+  HomeXpIntro: '工作经历、教育背景与关键里程碑。',
   HomeXpEducation: '教育',
   HomeXpAward: '荣誉',
   HomeXpProject: '项目',
@@ -61,8 +61,7 @@ export const zh = {
   Headerfriends: '友链',
   Headerdescription: 'Miles 的双语技术博客与数字花园',
   Headercopyright: '© {year} Miles 保留所有权利。',
-  FooterGardenTagline:
-    'Miles 的个人站点、数字花园与技术手记。专注于探索 AI 系统、前端工艺与分布式软件架构。',
+  FooterGardenTagline: 'Miles 的个人站点与数字花园，专注于探索 AI 工作流、前端工程与边缘全栈架构。',
   FooterStatusAvailable: '保持探索 · 开放交流与开源',
   FooterStatusLocation: '中国 / 武汉',
   FooterNavTitle: '站点导航',
@@ -90,7 +89,7 @@ export const zh = {
     'Miles 的技术博客与数字花园，记录前端工程、AI、全栈实践、项目复盘、实践随笔与长期思考。',
   PageBlogDescription:
     '阅读 Miles 的博客文章，主题涵盖前端工程、AI、全栈开发、批判性思维与真实项目实践。',
-  PageAboutDescription: '了解 Miles 的技术背景、当前关注方向，以及博客背后的写作与创作方式。',
+  PageAboutDescription: '了解 Miles 的教育背景、技术栈、全栈工程实践与个人项目经历。',
   PageProjectsDescription:
     '查看 Miles 构建的软件项目，了解产品思路、实现细节、功能亮点与技术栈选择。',
   PageNotesDescription: '浏览 Miles 的日常记录、碎片想法与轻量更新，作为博客之外的个人数字花园。',

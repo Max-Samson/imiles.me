@@ -1,38 +1,38 @@
 ---
 title: "Frontend Engineer — Intern"
-titleZh: "前端开发实习生"
+titleZh: "前端开发工程师（实习）"
 org: "A global software company specializing in SaaS, digital products, and AI-powered applications"
 orgZh: "深圳市某家全球化数字软件产品、SaaS 和 AI 应用的软件科技公司"
-period: "2025.09 — 2026.06"
-periodZh: "2025.09 — 2026.06"
+period: "2025.09 — 2026.04"
+periodZh: "2025.09 — 2026.04"
 year: "2025"
+startDate: "2025-09"
+endDate: "2026-04"
 type: "work"
-tags: ["Vue 3", "Astro", "Lighthouse 95+", "i18n (11 Languages)", "UnoCSS", "mxGraph", "Internship"]
-tagsZh: ["Vue 3", "Astro 岛屿架构", "Lighthouse 95+", "11国语言国际化", "UnoCSS", "mxGraph 重构", "工程实习"]
+tags: ["Astro", "Vue 3", "Vue 2", "TypeScript", "UnoCSS", "draw.io", "i18n (11 Languages)", "Internship"]
+tagsZh: ["Astro 岛屿架构", "Vue 3 / Vue 2", "TypeScript", "UnoCSS", "draw.io 重构", "11 国语言国际化", "工程实习"]
 ---
 
 <div data-lang="en">
-Contributed to production codebases across core product platforms with focus on performance, architecture, and internationalization:
+Contributed to production codebases across AI tool landing pages and collaborative diagramming products, focusing on component reuse, real-time interaction, multilingual SEO, and rendering performance:
 
-- **GitMind AI Tools Platform**:
-  - Implemented Astro island partial hydration: slashed first-screen JS from 350KB to 50KB (**−85%**), cut TTI from 3.2s to **1.5s**, and elevated Lighthouse score from 70 to **95+**.
-  - Built **10+ AI tool pages** (flowchart generation, PDF translation, document-to-mind-map) with SSE streaming and WebSocket progress pushing with heartbeat recovery.
-  - Automated 11-language i18n pipeline via ExcelJS generating **484 static pages**, achieving SEO score **100** and **+300%** Google search indexing; UnoCSS cut CSS from 450KB to 90KB (**−80%**).
-- **GitMind Mind Map Editor**:
-  - Refactored editor UI into a clean 3-layer architecture, unifying **30+ core features** behind a single API bridge.
-  - Built multi-format export pipeline (PNG/SVG/PDF/Word/Excel/Markdown) achieving **99% export success rate**.
-  - Single codebase across PC Web, mobile H5, and APP WebView, raising code reuse rate from **30% to 70%**.
+- **[GitMind](https://www.gitmind.com) AI Tools Platform** (`Astro + Vue 3 + TypeScript + UnoCSS + Pinia + Vite`):
+  - Developed **10+ AI tool pages**: diagram & UML generators sharing reusable prompt, Mermaid, and reference-image inputs; book summarization with SSE streaming; and long-running PDF translation (`pdfjs-dist` Canvas previews + WebSocket heartbeat reconnection and task retry).
+  - Engineered dedicated SEO landing pages with build-time localized metadata and `HowTo` / `FAQPage` JSON-LD, automating an ExcelJS translation pipeline that outputs **484 static pages across 11 languages**.
+  - Applied Astro islands partial hydration and on-demand Element Plus imports, reducing first-screen JS from **350 KB to 50 KB** and cutting TTI from **3.2s to 1.5s**.
+- **[GitMind](https://www.gitmind.com) Mind Map & Flowchart Editor** (`Vue 2 + TypeScript + Vuex + Webpack`):
+  - Refactored the flowchart editor from `draw.io` source with custom toolbars and sidebars, encapsulating **30+ editing actions** behind a unified API and syncing native sidebar state via `MutationObserver` across desktop, mobile H5, and App WebView.
+  - Built an **8+ format export pipeline** (PNG, SVG, PDF, Word, Excel, Markdown, etc.), eliminating intermittent blank exports via parallel image preloading and switching watermark contrast based on background luminance.
 </div>
 
 <div data-lang="zh">
-深度参与核心产品平台研发，聚焦前端性能极限优化、编辑器架构重构与大规模国际化：
+深度参与 AI 工具平台与在线协作编辑产品研发，聚焦组件复用、流式实时交互、多语言 SEO 与首屏性能优化：
 
-- **GitMind AI 工具平台官网**：
-  - 基于 Astro 岛屿架构实现部分水合（`client:load/visible/idle`）：首屏 JS 从 350KB 降至 50KB（**−85%**），TTI 从 3.2s 缩短至 **1.5s**，Lighthouse 分数从 70 提升至 **95+**。
-  - 开发 **10+ 个 AI 工具功能页**（AI 流程图、PDF 翻译、文档转导图、音视频摘要），支持 SSE 流式渲染与带有断线心跳恢复机制的 WebSocket 实时进度推送。
-  - 研发 11 种语言国际化方案与 ExcelJS 翻译流水线，自动生成 **484 个静态页面**，SEO 得分 **100**，Google 收录率提升 **300%**；UnoCSS 将 CSS 从 450KB 压缩至 90KB（**−80%**）。
-- **GitMind 思维脑图核心编辑器**：
-  - 重构 mxGraph 流程图编辑器 UI，确立“Vue 组件层 → API 封装层 → 原生编辑器”三层解耦结构，统一封装 **30+ 项核心功能**。
-  - 打造多格式导出系统（PNG/SVG/PDF/Word/Excel/Markdown），导出成功率达 **99%**，支持动态水印与离屏画布渲染。
-  - 一套代码多端同构复用（PC Web、移动端 H5 与 APP WebView），代码复用率从 30% 跃升至 **70%**。
+- **[GitMind](https://www.gitmind.cn) AI 工具平台官网**（`Astro + Vue 3 + TypeScript + UnoCSS + Pinia + Vite`）：
+  - 负责 **10 余个 AI 工具页**开发与联调：为流程图、类图、时序图与 UML 生成器复用输入预览组件（支持提示词、Mermaid 与参考图）；对接书籍总结（SSE 流式展示）与耗时较长的 PDF 翻译（`pdfjs-dist` 解析、Canvas 原文预览及 WebSocket 心跳重连与任务重试）。
+  - 为各工具设计独立 SEO 落地页，构建期写入本地化元数据与 `HowTo` / `FAQPage` JSON-LD，并通过 ExcelJS 批量维护译文生成覆盖 **11 种语言的 484 个静态页面**。
+  - 采用 Astro 岛屿架构按需水合与 Element Plus 按需引入，将首屏 JS 从 **350 KB 降至 50 KB**，页面可交互时间（TTI）从 **3.2 秒缩短至 1.5 秒**。
+- **[GitMind](https://www.gitmind.cn) 思维导图与流程图编辑器**（`Vue 2 + TypeScript + Vuex + Webpack`）：
+  - 基于 `draw.io` 源码重构流程图编辑页，实现自定义工具栏与侧边栏，封装 **30 余项编辑操作**为统一接口，并通过 `MutationObserver` 同步原生侧边栏状态，适配桌面浏览器、移动 H5 与 App WebView。
+  - 支持 **8 种以上格式导出**（PNG、SVG、PDF、Word、Excel、Markdown 等），通过 Canvas 绘制前并行预加载图片解决含图导图偶发空白问题，并按背景亮度自适应切换水印颜色。
 </div>

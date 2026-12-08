@@ -1,4 +1,5 @@
 import { buildBoundaries } from './scripts/build-boundaries.mjs';
+import rehypeExternalLinks from './scripts/rehype-external-links.mjs';
 // @ts-check
 import { appConfig } from './src/config/app';
 import { defineConfig } from 'astro/config';
@@ -24,7 +25,7 @@ export default defineConfig({
   integrations: [react(), mdx()],
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex, rehypeSlug],
+    rehypePlugins: [rehypeKatex, rehypeSlug, rehypeExternalLinks],
   },
   vite: {
     plugins: [tailwindcss(), buildBoundaries()],

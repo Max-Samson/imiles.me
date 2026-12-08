@@ -66,8 +66,8 @@ export default function LandingExperience({ lang = 'en' }: { lang?: Locale }) {
   const quoteText = useTextScramble(activeEntry.quote);
   const authorText = useTextScramble(activeEntry.author ?? '');
   const intro = isZh
-    ? 'Miles技术博客，记录前端工程、AI时代感受、全栈实践、项目复盘与长期思考。'
-    : 'A tech blog on frontend engineering, AI, full-stack building, project breakdowns, and long-form thinking.';
+    ? 'Miles 的技术博客与数字花园，记录前端工程、全栈实践、AI 工作流与项目复盘。'
+    : 'A tech blog & digital garden on frontend craft, full-stack systems, AI workflows, and project breakdowns.';
 
   const currentShapeName =
     pattern === 'codex'

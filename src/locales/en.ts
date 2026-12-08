@@ -46,7 +46,7 @@ export const en = {
   HomeXpTitle: 'Voyage & Evolution🛩️',
   HomeXpMeetMe: 'Meet Me',
   HomeXpWork: 'Jobs & Work',
-  HomeXpIntro: 'Work, education, and milestones — in order.',
+  HomeXpIntro: 'Education, engineering experience, and milestones.',
   HomeXpEducation: 'Education',
   HomeXpAward: 'Award',
   HomeXpProject: 'Project',
@@ -62,7 +62,7 @@ export const en = {
   Headerdescription: "Miles's bilingual tech blog and digital garden",
   Headercopyright: '© {year} Miles. All rights reserved.',
   FooterGardenTagline:
-    'Personal digital garden & engineering lab. Exploring AI systems, frontend craft, and distributed software.',
+    'Personal digital garden & engineering lab. Exploring AI workflows, full-stack craft, and edge software.',
   FooterStatusAvailable: 'Available for collaboration & ideas',
   FooterStatusLocation: 'China / Wuhan',
   FooterNavTitle: 'Navigation',
@@ -92,7 +92,7 @@ export const en = {
   PageBlogDescription:
     'Bilingual essays and technical notes on frontend engineering, AI, full-stack development, critical thinking, and real-world project practice.',
   PageAboutDescription:
-    "Background, interests, and current focus behind Miles's engineering work, writing, and bilingual digital garden.",
+    "Background, engineering stack, work experience, and projects behind Miles's bilingual digital garden.",
   PageProjectsDescription:
     'Selected software projects by Miles with product context, implementation details, and the tech stacks behind them.',
   PageNotesDescription:
