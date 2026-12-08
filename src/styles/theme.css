@@ -88,11 +88,13 @@
   --font-sans:
     "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-serif: "Geist Serif", "Noto Serif", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: "Noto Serif", Georgia, Cambria, "Times New Roman", Times, serif;
   --font-serif-zh:
     "Noto Serif TC", "Songti SC", "Songti TC", "Source Han Serif SC", "Source Han Serif TC",
     "SimSun", "STSong", serif;
-  --font-serif-en: "Geist Serif", "Noto Serif", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-openmono:
+    "OpenMono", "IBM Plex Mono", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-monospace,
+    monospace;
   --font-mono: "IBM Plex Mono", monospace;
   --font-script: "Great Vibes", cursive;
   --z-index-header: var(--z-header);

@@ -87,43 +87,11 @@ const shouldHideLanguage =
     <link rel="alternate" type="application/rss+xml" title="imiles.me RSS Feed" href="/rss.xml" />
     <link
       rel="preload"
-      href="/fonts/Inter-Regular.woff2"
+      href={lang === 'en' ? '/fonts/openmono/OpenMono-Regular.woff2' : '/fonts/Inter-Regular.woff2'}
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="/fonts/Inter-Bold.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/google/ibm-plex-mono-latin-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/google/permanent-marker-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    {
-      lang === 'en' && (
-        <link
-          rel="preload"
-          href="/fonts/geist/GeistSerifVF.woff2"
-          as="font"
-          type="font/woff2"
-          crossorigin
-        />
-      )
-    }
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png" />

@@ -76,14 +76,45 @@
   src: url("/fonts/google/rock-salt-latin.woff2") format("woff2");
 }
 
+/* Latin web subsets from OpenMono 1.001. The upstream license ships with the fonts. */
 @font-face {
-  font-family: "Geist Serif";
+  font-family: "OpenMono";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: swap;
-  src:
-    url("/fonts/geist/GeistSerifVF.woff2") format("woff2-variations"),
-    url("/fonts/geist/GeistSerifVF.woff2") format("woff2");
+  src: url("/fonts/openmono/OpenMono-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "OpenMono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/openmono/OpenMono-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "OpenMono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/openmono/OpenMono-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "OpenMono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/openmono/OpenMono-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "OpenMono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/openmono/OpenMono-Italic.woff2") format("woff2");
 }
 
 /*
@@ -96,7 +127,8 @@
  *   Achromatic grays (0 chroma) for all neutral surfaces.
  *
  * Fonts
- *   --font-sans   "Inter"          — body copy, headings
+ *   --font-sans   "Inter"          — default UI and Chinese body text
+ *   --font-openmono "OpenMono"    — English page text
  *   --font-serif  Georgia stack    — quote and literary accents
  *   --font-mono   "IBM Plex Mono"  — code, terminals
  *   --font-script "Great Vibes"    — decorative name treatment
@@ -266,19 +298,8 @@
     font-family: var(--font-sans);
   }
 
-  /* 英文站点全局默认应用 Geist Serif 衬线字体 */
-  :lang(en) body,
-  html:not([lang="zh"]) body,
-  :lang(en) :is(input, button, select, textarea):not([style*="font-family"], code, pre, .font-mono),
-  html:not([lang="zh"])
-    :is(input, button, select, textarea):not([style*="font-family"], code, pre, .font-mono) {
-    font-family: var(--font-serif-en);
-  }
-
-  /* 中文站点保持原有中文字体排版堆栈 */
-  :lang(zh) body,
-  html[lang="zh"] body {
-    font-family: var(--font-sans);
+  html:lang(en) body {
+    font-family: var(--font-openmono);
   }
 
   body.mobile-menu-open {
@@ -295,65 +316,18 @@
     scroll-margin-top: 6rem;
   }
 
-  /* 统一站点字体规范：
-   * zh 一级标题使用 Noto Serif TC，无法加载则回退到系统自有衬线字体
-   * en 一级标题使用 Noto Serif，无法加载则回退到系统自有衬线字体
-   * 页面其他部分保持 Inter，无法加载则回退到系统自有无衬线字体
-   * 明确特意使用其他字体的文案（如 .landing-hero-name 或内联样式的特定文案）保持原有字体不覆盖
-   */
-  :lang(zh) h1:not(.landing-hero-name, [data-keep-font]),
-  :lang(zh) .prose h1:not(.landing-hero-name, [data-keep-font]) {
+  /* 中文一级标题使用中文衬线字体。单独指定字体的文案保持原样。 */
+  html:lang(zh) h1:not(.landing-hero-name, [data-keep-font]) {
     font-family: var(--font-serif-zh);
   }
 
-  :lang(en)
-    :is(h1, h2, h3, h4):not(
+  html:lang(en)
+    :is(h1, h2, h3, h4, .prose, .story-prose, .home-xp-title, .home-essay-title):not(
       .landing-hero-name,
       [data-keep-font],
-      code,
-      pre,
-      .font-mono,
-      [style*="font-family"]
-    ),
-  :lang(en)
-    .prose
-    :is(h1, h2, h3, h4):not(
-      .landing-hero-name,
-      [data-keep-font],
-      code,
-      pre,
-      .font-mono,
-      [style*="font-family"]
-    ),
-  html:not([lang="zh"])
-    :is(h1, h2, h3, h4):not(
-      .landing-hero-name,
-      [data-keep-font],
-      code,
-      pre,
-      .font-mono,
-      [style*="font-family"]
-    ),
-  html:not([lang="zh"])
-    .prose
-    :is(h1, h2, h3, h4):not(
-      .landing-hero-name,
-      [data-keep-font],
-      code,
-      pre,
-      .font-mono,
-      [style*="font-family"]
-    ),
-  html:not([lang="zh"]) .home-xp-title,
-  html:not([lang="zh"]) .home-essay-title {
-    font-family: var(--font-serif-en);
-  }
-
-  /* 英文正文页（博客、故事集等）正文叙述内容应用 Geist Serif */
-  :lang(en) .prose:not([data-keep-font]),
-  html:not([lang="zh"]) .prose:not([data-keep-font]),
-  html:not([lang="zh"]) .story-prose:not([data-keep-font]) {
-    font-family: var(--font-serif-en);
+      .font-mono
+    ) {
+    font-family: var(--font-openmono);
   }
 
   /* 严格保护正文及各区域中的代码、等宽与特定已处理字体不受覆盖 */
