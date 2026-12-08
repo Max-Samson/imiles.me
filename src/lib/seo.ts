@@ -95,15 +95,18 @@ export function getLocalizedArticleUrl(slug: string, locale: Locale): string {
 
 export function getProjectSchema(project: Project, locale: Locale): Record<string, unknown> {
   const url = getAbsoluteUrl(localizePathname(`/projects/${project.slug}`, locale));
+  const isContribution = project.role === 'contributor';
   return {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    '@id': `${url}#software`,
+    '@type': isContribution ? 'Article' : 'SoftwareApplication',
+    '@id': `${url}${isContribution ? '#article' : '#software'}`,
     name: project.title,
     description: project.description,
     url,
     inLanguage: locale === 'zh' ? 'zh-CN' : 'en-US',
-    creator: { '@id': `${siteUrl}/#person` },
+    ...(isContribution
+      ? { author: { '@id': `${siteUrl}/#person` }, about: { '@id': project.githubUrl } }
+      : { creator: { '@id': `${siteUrl}/#person` } }),
     isPartOf: { '@id': `${siteUrl}/#website` },
     ...(project.coverImage ? { image: getAbsoluteUrl(project.coverImage) } : {}),
   };

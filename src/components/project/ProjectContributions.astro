@@ -1,0 +1,29 @@
+---
+import type { ProjectContributionSection } from '@/data/projectContributions';
+
+interface Props {
+  section: ProjectContributionSection;
+}
+const { section } = Astro.props;
+---
+
+<section class="container mx-auto px-4 py-12" aria-labelledby="project-contributions">
+  <h2 id="project-contributions" class="mb-6 text-2xl font-bold">{section.title}</h2>
+  <ul class="max-w-3xl divide-y divide-border border-y border-border">
+    {section.entries.map((entry) => (
+      <li class="py-6">
+        <h3 class="mb-2 text-lg font-semibold">{entry.title}</h3>
+        <p class="text-muted-foreground leading-relaxed">{entry.description}</p>
+        <ul class="mt-2 flex flex-wrap gap-x-5">
+          {entry.links.map((link) => (
+            <li>
+              <a href={link.href} class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4 hover:text-primary">
+                {link.label}<span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>

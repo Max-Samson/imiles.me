@@ -3,11 +3,14 @@ export const prerender = true;
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ContentLightRaysBackground from '@/components/layout/ContentLightRaysBackground';
 import ProjectHero from '@/components/project/ProjectHero';
+import ProjectContributions from '@/components/project/ProjectContributions.astro';
+import RomeOverview from '@/components/project/RomeOverview.astro';
 import TerminalDemo from '@/components/common/TerminalDemo';
 import ImageShowcase from '@/components/common/ImageShowcase';
 import LiveComponentDemo from '@/components/common/LiveComponentDemo';
 import FeatureGrid from '@/components/common/FeatureGrid';
 import TechStackGrid from '@/components/common/TechStackGrid';
+import { projectContributions } from '@/data/projectContributions';
 import { projects, getProject } from '@/data/projects';
 import { getLocaleFromPathname, useTranslations, localizePathname } from '@/lib/i18n';
 import { getProjectSchema } from '@/lib/seo';
@@ -27,6 +30,7 @@ const project = getProject(slug!, lang);
 if (!project) {
   return Astro.redirect('/projects');
 }
+const contributions = projectContributions[project.slug]?.[lang];
 ---
 
 <BaseLayout title={`${project.title} | Miles`} description={project.tagline} ogImage={project.coverImage} structuredData={[getProjectSchema(project, lang)]}>
@@ -48,11 +52,17 @@ if (!project) {
       </p>
     </section>
 
-{project.demo?.kind === 'terminal' && <TerminalDemo title={project.demo.title} lines={project.demo.lines} client:visible />}
+    {project.demo?.kind === 'terminal' && <TerminalDemo title={project.demo.title} lines={project.demo.lines} client:visible />}
     {project.demo?.kind === 'image' && <ImageShowcase images={project.demo.images} title={t('ProjectDetailsTitle')} client:visible />}
     {project.demo?.kind === 'live' && <LiveComponentDemo componentSlug={project.demo.componentSlug} client:visible />}
 
-    <FeatureGrid features={project.features} lang={lang} className={project.demo?.kind === 'image' ? 'pt-4 lg:pt-6' : undefined} client:visible />
+    {project.slug === 'rome' && <RomeOverview {lang} />}
+
+    {contributions && <ProjectContributions section={contributions} />}
+
+    {project.features.length > 0 && (
+      <FeatureGrid features={project.features} lang={lang} className={project.demo?.kind === 'image' ? 'pt-4 lg:pt-6' : undefined} client:visible />
+    )}
     <TechStackGrid tech={project.tech} lang={lang} client:visible />
   </main>
 </BaseLayout>

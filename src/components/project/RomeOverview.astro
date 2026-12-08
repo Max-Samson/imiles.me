@@ -1,0 +1,160 @@
+---
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = {
+  en: {
+    heading: 'How Rome works',
+    steps: [
+      {
+        title: 'Start with an outcome',
+        description: 'Describe what you need and review the result. For example, ask for a daily briefing based on the information you follow.',
+      },
+      {
+        title: 'Keep what works',
+        description: 'Save the procedure as a skill or workflow and schedule it as a routine. Future runs can reuse saved actions and context, with model calls where needed.',
+      },
+      {
+        title: 'Give repeat work an app',
+        description: 'When a task needs its own views, controls, or editable data, Rome can build an app that you can refine, keep private, or share in the App Store.',
+      },
+    ],
+    appHeading: 'What a Rome App contains',
+    appIntro: 'An app starts with an app.yaml manifest. Its source can be tracked in Git, so people can inspect, adapt, and share the implementation.',
+    capabilities: [
+      ['Actions', 'Typed operations shared by agents, routines, and app code.'],
+      ['Agents and skills', 'App-specific collaborators and reusable instructions for carrying out work.'],
+      ['Hooks', 'Extensions that respond to messages, events, and agent turns.'],
+      ['Web UI and APIs', 'Interfaces for people and HTTP endpoints for the app.'],
+      ['Database and files', 'App-private state that persists between runs.'],
+    ],
+    sdk: '@rome-os/app-runtime supports backend capabilities. @rome-os/app-web-sdk supports embedded interfaces and supplies the build CLI.',
+    architectureHeading: 'Runtime and repository',
+    architectureIntro: 'Rome is a TypeScript monorepo managed with pnpm. Development uses Node.js 24 or later and Docker Compose to run the runtime, web server, routing, and observability services together.',
+    packages: [
+      ['packages/core', 'The agent runtime manages sessions, actions, events, channel integrations, policies, memory, and persistence.'],
+      ['packages/web', 'The React dashboard for people operating their Rome instance.'],
+      ['packages/desktop', 'The Mac client opens a Rome Cloud instance and connects the Mac as a device.'],
+      ['rome_apps', 'First-party apps use the same manifest and SDKs as community apps.'],
+    ],
+    architectureLink: 'Upstream architecture docs',
+    getStarted: 'Ways to use Rome',
+    hosting: 'Rome Cloud provides a private hosted instance in preview. Docker is the self-hosted option. The Mac app connects to Rome Cloud and can make the Mac available as a device.',
+    channels: 'Use Rome through its web interface or connected chat channels such as Telegram, Discord, and WhatsApp.',
+    links: [
+      { label: 'Official README', href: 'https://github.com/rome-os/rome/blob/main/README.md' },
+      { label: 'Build an app', href: 'https://romeos.cc/docs/building-apps' },
+      { label: 'Browse the App Store', href: 'https://romeos.cc/store' },
+      { label: 'Self-hosting guide', href: 'https://github.com/rome-os/rome/blob/main/docs/self-hosting.md' },
+    ],
+  },
+  zh: {
+    heading: 'Rome 如何工作',
+    steps: [
+      {
+        title: '从具体目标开始',
+        description: '描述需要的结果，由你确认输出。例如，请 Rome 根据关注的信息整理每日简报。',
+      },
+      {
+        title: '保留有效的做法',
+        description: '把验证过的步骤保存为技能或工作流，再用定时例程触发。后续执行可以复用已有操作和上下文，并在需要时调用模型。',
+      },
+      {
+        title: '把长期任务做成应用',
+        description: '如果工作需要专用视图、操作界面或可编辑数据，可以让 Rome 创建应用，再继续修改、私下使用或通过 App Store 分享。',
+      },
+    ],
+    appHeading: '一个 Rome App 由什么组成',
+    appIntro: 'Rome App 从 app.yaml 清单开始。应用源代码可用 Git 管理，便于查看实现、继续修改和共享。',
+    capabilities: [
+      ['Actions · 操作', '带类型的操作，可供 Agent、例程与应用代码共同调用。'],
+      ['Agents 与 Skills', '应用内的协作 Agent，以及可反复使用的任务执行说明。'],
+      ['Hooks · 生命周期扩展', '响应消息、事件或 Agent 轮次的扩展点。'],
+      ['Web 界面与 API', '面向用户的专用界面，以及应用自己的 HTTP 接口。'],
+      ['数据库与文件', '在多次运行之间保留的应用私有状态。'],
+    ],
+    sdk: '@rome-os/app-runtime 用于开发后端能力。@rome-os/app-web-sdk 提供嵌入式界面支持与构建命令行工具。',
+    architectureHeading: '运行时与仓库结构',
+    architectureIntro: 'Rome 的 TypeScript 代码采用 pnpm monorepo 管理。开发环境使用 Node.js 24 或更新版本及 Docker Compose，将运行时、Web 服务、路由和可观测性服务一并启动。',
+    packages: [
+      ['packages/core', 'Agent 运行时负责会话、操作、事件、渠道接入、策略、记忆和持久化。'],
+      ['packages/web', '使用 React 构建的 Web 控制台，供用户操作自己的 Rome 实例。'],
+      ['packages/desktop', 'Mac 客户端用于打开 Rome Cloud 实例，并将 Mac 接入为可用设备。'],
+      ['rome_apps', '官方应用与社区应用使用相同的清单格式和 SDK。'],
+    ],
+    architectureLink: '上游架构文档',
+    getStarted: '如何使用 Rome',
+    hosting: 'Rome Cloud 目前以预览形式提供私有托管实例。也可以用 Docker 自托管。Mac 应用连接到 Rome Cloud，并可将 Mac 接入为可用设备。',
+    channels: '除了 Web 界面，也可通过已连接的 Telegram、Discord 和 WhatsApp 等聊天渠道使用 Rome。',
+    links: [
+      { label: '官方 README', href: 'https://github.com/rome-os/rome/blob/main/README.md' },
+      { label: '应用开发指南', href: 'https://romeos.cc/docs/building-apps' },
+      { label: '浏览应用商店', href: 'https://romeos.cc/store' },
+      { label: '自托管指南', href: 'https://github.com/rome-os/rome/blob/main/docs/self-hosting.md' },
+    ],
+  },
+}[lang];
+---
+
+<div class="container mx-auto space-y-12 px-4 py-12">
+  <section aria-labelledby="rome-workflow" class="max-w-5xl">
+    <h2 id="rome-workflow" class="mb-5 text-2xl font-bold">{copy.heading}</h2>
+    <ol class="grid gap-x-6 gap-y-5 sm:grid-cols-3">
+      {copy.steps.map((step) => (
+        <li class="border-t border-border pt-4">
+          <h3 class="mb-2 text-lg font-semibold">{step.title}</h3>
+          <p class="leading-relaxed text-foreground/80">{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="rome-apps" class="max-w-3xl">
+    <h2 id="rome-apps" class="mb-3 text-2xl font-bold">{copy.appHeading}</h2>
+    <p class="leading-relaxed text-foreground/80">{copy.appIntro}</p>
+    <dl class="my-5 divide-y divide-border border-y border-border">
+      {copy.capabilities.map(([name, description]) => (
+        <div class="grid gap-1 py-3 sm:grid-cols-[13rem_1fr] sm:gap-4">
+          <dt class="font-semibold">{name}</dt>
+          <dd class="leading-relaxed text-foreground/80">{description}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="break-words leading-relaxed text-foreground/80">{copy.sdk}</p>
+  </section>
+
+  <section aria-labelledby="rome-architecture" class="max-w-3xl">
+    <h2 id="rome-architecture" class="mb-3 text-2xl font-bold">{copy.architectureHeading}</h2>
+    <p class="leading-relaxed text-foreground/80">{copy.architectureIntro}</p>
+    <dl class="mt-5 divide-y divide-border border-y border-border">
+      {copy.packages.map(([name, description]) => (
+        <div class="grid gap-1 py-3 sm:grid-cols-[13rem_1fr] sm:gap-4">
+          <dt><code>{name}</code></dt>
+          <dd class="leading-relaxed text-foreground/80">{description}</dd>
+        </div>
+      ))}
+    </dl>
+    <a href="https://github.com/rome-os/rome/blob/main/docs/architecture/index.md" class="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4 hover:text-primary">
+      {copy.architectureLink}<span aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="rome-start" class="max-w-3xl">
+    <h2 id="rome-start" class="mb-3 text-2xl font-bold">{copy.getStarted}</h2>
+    <p class="leading-relaxed text-foreground/80">{copy.hosting}</p>
+    <p class="mt-3 leading-relaxed text-foreground/80">{copy.channels}</p>
+    <ul class="mt-2 flex flex-wrap gap-x-5">
+      {copy.links.map((link) => (
+        <li>
+          <a href={link.href} class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4 hover:text-primary">
+            {link.label}<span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>

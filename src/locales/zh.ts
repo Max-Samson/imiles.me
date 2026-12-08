@@ -14,6 +14,9 @@ export const zh = {
   HomeProjectsIntro: '把技术转化为日常可用的产品与工具。',
   HomeAllProjects: '查看全部项目（{count}）',
   HomeProjectDetail: '查看项目详情',
+  ProjectViewContributions: '项目与贡献',
+  ProjectRoleMaintainer: '开源项目作者',
+  ProjectRoleContributor: '开源贡献者',
   HomeVisit: '访问项目网站',
   HomeBlogTitle: '长文 & 思考',
   HomeBlogIntro: '公开记录前端工程、AI 时代感受与全栈实践。',
@@ -91,7 +94,7 @@ export const zh = {
     '阅读 Miles 的博客文章，主题涵盖前端工程、AI、全栈开发、批判性思维与真实项目实践。',
   PageAboutDescription: '了解 Miles 的教育背景、技术栈、全栈工程实践与个人项目经历。',
   PageProjectsDescription:
-    '查看 Miles 构建的软件项目，了解产品思路、实现细节、功能亮点与技术栈选择。',
+    '这里收录我开发的工具和参与的开源项目，记录它们解决的问题、关键设计和实现细节。',
   PageNotesDescription: '浏览 Miles 的日常记录、碎片想法与轻量更新，作为博客之外的个人数字花园。',
   PageFriendsTitle: '友链 - {site}',
   PageFriendsDescription: '数字邻居与好友链接，穿行于万维网上的独立博客与数字花园。',

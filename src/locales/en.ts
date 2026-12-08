@@ -14,6 +14,9 @@ export const en = {
   HomeProjectsIntro: 'Turning ideas into tools for everyday work.',
   HomeAllProjects: 'All projects ({count})',
   HomeProjectDetail: 'Explore the project',
+  ProjectViewContributions: 'Project & contributions',
+  ProjectRoleMaintainer: 'Author & maintainer',
+  ProjectRoleContributor: 'Open-source contributor',
   HomeVisit: 'Visit website',
   HomeBlogTitle: 'Essays & Insights',
   HomeBlogIntro: 'Notes from building, learning, and living with technology.',
@@ -94,7 +97,7 @@ export const en = {
   PageAboutDescription:
     "Background, engineering stack, work experience, and projects behind Miles's bilingual digital garden.",
   PageProjectsDescription:
-    'Selected software projects by Miles with product context, implementation details, and the tech stacks behind them.',
+    'Tools I’ve built and open-source projects I’ve contributed to. Explore the problems they solve, the design decisions, and how they work.',
   PageNotesDescription:
     "Short notes, daily logs, and in-progress thoughts from Miles's personal digital garden.",
   PageFriendsTitle: 'Friends - {site}',

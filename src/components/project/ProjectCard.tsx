@@ -36,7 +36,13 @@ export default function ProjectCard({ project, index, lang = 'en' }: ProjectCard
         shineColor={['#A07CFE', '#FE8FB5', '#FFBE7B']}
       />
       <div className="mb-4 flex items-center justify-between">
-        <StatusBadge status={project.status} lang={lang} />
+        {project.role ? (
+          <span className="rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium">
+            {t(project.role === 'maintainer' ? 'ProjectRoleMaintainer' : 'ProjectRoleContributor')}
+          </span>
+        ) : (
+          <StatusBadge status={project.status} lang={lang} />
+        )}
         {project.hasDetailPage ? (
           <ArrowRight className="h-4 w-4 text-muted-foreground/70 transition-all group-hover:translate-x-0.5 group-hover:text-foreground" />
         ) : (
@@ -67,7 +73,15 @@ export default function ProjectCard({ project, index, lang = 'en' }: ProjectCard
 
       <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-border/60 pt-3.5 text-xs">
         <span className="inline-flex items-center gap-1 font-medium text-muted-foreground transition-colors group-hover:text-foreground">
-          <span>{project.hasDetailPage ? t('HomeProjectDetail') : t('ProjectGithubButton')}</span>
+          <span>
+            {t(
+              project.role === 'contributor'
+                ? 'ProjectViewContributions'
+                : project.hasDetailPage
+                  ? 'HomeProjectDetail'
+                  : 'ProjectGithubButton',
+            )}
+          </span>
           <span aria-hidden="true">{project.hasDetailPage ? '→' : '↗'}</span>
         </span>
 

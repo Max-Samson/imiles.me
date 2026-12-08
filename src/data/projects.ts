@@ -1,5 +1,7 @@
 import type { Locale } from '@/lib/i18n';
 
+const romeCoverImage = 'https://romeos.cc/public-og-20260825.jpg';
+
 /** 项目状态:进行中 / 已完结 / 开发中 / 已归档 */
 export type ProjectStatus = 'active' | 'completed' | 'wip' | 'archived';
 
@@ -53,6 +55,7 @@ export interface ProjectLocalization {
   description?: string;
   category?: string;
   features?: ProjectFeature[];
+  highlights?: string[];
   demo?: DemoConfig;
   tags?: string[];
   pageLabel?: string;
@@ -81,6 +84,7 @@ export interface Project {
   description: string;
   category?: ProjectCategory | string;
   status: ProjectStatus;
+  role?: 'maintainer' | 'contributor';
   githubUrl: string;
   pageUrl?: string;
   pageLabel?: string;
@@ -88,6 +92,7 @@ export interface Project {
   mobileCoverImage?: string;
   tech: ProjectTech[];
   features: ProjectFeature[];
+  highlights?: string[];
   hasDetailPage: boolean;
   demo?: DemoConfig;
   locales?: Partial<Record<Locale, ProjectLocalization>>;
@@ -291,11 +296,13 @@ export const projects: Project[] = [
   {
     slug: 'dsh-usage-chart',
     title: 'dsh-usage-chart',
-    tagline: 'Real-time token usage, cost, and balance dashboard plugin for DeepSeek Harness Web',
+    tagline:
+      'See live token usage, per-turn cost estimates, and your account balance in DeepSeek Harness Web.',
     description:
       'dsh-usage-chart is an open-source usage, cost, and account-balance dashboard plugin engineered for DeepSeek Harness (DSH) Web. It mounts an active metric indicator directly below the conversation composer and unfolds into an interactive, zero-dependency SVG chart dashboard. The plugin tracks input (uncached and cache-hit) and output tokens, context pressure, and DeepSeek account balance in real time. It calculates costs using official dual-currency (CNY / USD) list prices across peak and off-peak billing tiers without inaccurate FX conversions, supports custom pricing.json overrides, and provides detailed per-round attribution for duration, TTFT, TPS, cost anomalies, and compaction diagnostics.',
     category: 'dshplugin',
     status: 'active',
+    role: 'maintainer',
     githubUrl: 'https://github.com/Max-Samson/dsh-usage-chart',
     pageUrl: 'https://www.npmjs.com/package/dsh-usage-chart',
     pageLabel: 'View on npm',
@@ -368,7 +375,7 @@ export const projects: Project[] = [
         coverImage: '/projects/dsh-usage-chart/dsh-usage-chart-cover-zh.jpeg',
         mobileCoverImage: '/projects/dsh-usage-chart/dsh-usage-chart-ph-zh.webp',
         category: 'DSH 插件',
-        tagline: 'DeepSeek 用量 / 成本 / 余额仪表盘 · Deepseek Harness Web 插件',
+        tagline: '在 DeepSeek Harness Web 聊天界面查看实时 Token 用量、逐轮成本估算和账户余额。',
         description:
           'dsh-usage-chart 是专为 DeepSeek Harness (DSH) Web 设计的高性能用量、成本与账户余额监控插件。它在输入框下方嵌入紧凑的实时指标指示器，并支持展开零依赖手绘 SVG 用量可视化面板。插件直接消费官方 adapter 投影数据，精准展示未命中/命中输入 Token、输出 Token、缓存命中率与上下文占用；内置官方高峰/空闲双时段刊例价，支持 CNY/USD 双币种直接计费与 pricing.json 覆盖；提供逐轮耗时、TTFT、TPS、成本突增异常标记、输入来源归因（人工/Agent/续跑）以及上下文构成与折叠压缩诊断，余额查询直连官方接口并由宿主安全代理。',
         features: [
@@ -409,6 +416,58 @@ export const projects: Project[] = [
             icon: 'Cpu',
           },
         ],
+      },
+    },
+  },
+  {
+    slug: 'rome',
+    title: 'Rome OS',
+    tagline: 'An open-source Agent OS that turns work into reusable tools, workflows, and apps.',
+    description:
+      'Rome is an open-source operating system for recursive agents. People guide the work while agents use tools, retain context, and build capabilities that can be reused on future tasks. A one-time request can become a saved workflow, a recurring routine, or an app with its own interface and data.',
+    category: 'web',
+    status: 'active',
+    role: 'contributor',
+    githubUrl: 'https://github.com/rome-os/rome',
+    pageUrl: 'https://romeos.cc/docs/rome',
+    pageLabel: 'Rome Docs',
+    highlights: ['Agent OS', 'Rome Apps', 'Self-hosting'],
+    demo: {
+      kind: 'image',
+      images: [
+        {
+          src: romeCoverImage,
+          alt: 'Official Rome OS artwork with the Rome logo and a grid of app icons.',
+          fit: 'contain',
+        },
+      ],
+    },
+    tech: [
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'Node.js 24+', icon: 'nodedotjs' },
+      { name: 'pnpm', icon: 'pnpm' },
+      { name: 'React', icon: 'react' },
+      { name: 'Docker Compose', icon: 'docker' },
+    ],
+    features: [],
+    hasDetailPage: true,
+    locales: {
+      zh: {
+        tagline: '开源 Agent OS，将任务沉淀为可复用的工具、工作流和应用。',
+        description:
+          'Rome 是面向递归式 AI Agent 的开源操作系统。人在协作中给出目标和反馈，Agent 使用工具、保留上下文，并把验证过的能力复用到后续任务中。一次性的需求可以演变成可重复执行的工作流、定时例程，或拥有独立界面和数据的应用。',
+        pageLabel: 'Rome 官方文档',
+        highlights: ['Agent OS', '可安装应用', 'Docker 自托管'],
+        demo: {
+          kind: 'image',
+          images: [
+            {
+              src: romeCoverImage,
+              alt: 'Rome OS 官网配图，展示 Rome 标识和应用图标。',
+              fit: 'contain',
+            },
+          ],
+        },
       },
     },
   },

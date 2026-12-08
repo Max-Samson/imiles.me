@@ -380,7 +380,16 @@
 }
 .expanding-carousel-media > .expanding-carousel-image > img[data-fit="contain"] {
   object-fit: contain;
-  padding: 10px;
+}
+.expanding-carousel-media:has(img[data-fit="contain"]) {
+  background: transparent;
+}
+@container (min-width: 600px) {
+  .expanding-carousel-content:has(.expanding-carousel-media img[data-fit="contain"])
+    .expanding-carousel-copy {
+    justify-content: center;
+    gap: 24px;
+  }
 }
 .expanding-carousel-terminal {
   padding: 24px;
@@ -623,6 +632,9 @@
 .dark .expanding-carousel-media {
   border: 0;
   background: rgba(0, 0, 0, 0.35);
+}
+.dark .expanding-carousel-media:has(img[data-fit="contain"]) {
+  background: transparent;
 }
 
 .dark .expanding-carousel-terminal {

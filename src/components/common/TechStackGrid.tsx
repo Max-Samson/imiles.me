@@ -8,6 +8,7 @@ import SiGooglechrome from '@icons-pack/react-simple-icons/icons/SiGooglechrome.
 import SiKeras from '@icons-pack/react-simple-icons/icons/SiKeras.mjs';
 import SiNodedotjs from '@icons-pack/react-simple-icons/icons/SiNodedotjs.mjs';
 import SiOpencv from '@icons-pack/react-simple-icons/icons/SiOpencv.mjs';
+import SiPnpm from '@icons-pack/react-simple-icons/icons/SiPnpm.mjs';
 import SiPostgresql from '@icons-pack/react-simple-icons/icons/SiPostgresql.mjs';
 import SiPython from '@icons-pack/react-simple-icons/icons/SiPython.mjs';
 import SiPytorch from '@icons-pack/react-simple-icons/icons/SiPytorch.mjs';
@@ -37,6 +38,7 @@ const iconMap: Record<string, React.ReactNode> = {
   rust: <SiRust className="h-8 w-8" />,
   python: <SiPython className="h-8 w-8" />,
   nodedotjs: <SiNodedotjs className="h-8 w-8" />,
+  pnpm: <SiPnpm className="h-8 w-8" />,
   sqlite: <SiSqlite className="h-8 w-8" />,
   githubactions: <SiGithubactions className="h-8 w-8" />,
   pytorch: <SiPytorch className="h-8 w-8" />,

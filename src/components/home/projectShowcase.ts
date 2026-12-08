@@ -7,8 +7,16 @@ export function getProjectShowcaseItems(
   lang: Locale,
 ): ExpandingCarouselItem[] {
   const { t } = useTranslations(lang);
+  const featuredSlugs = ['dsh-usage-chart', 'rome'];
+  const featured = featuredSlugs.flatMap((slug) =>
+    projects.filter((project) => project.slug === slug),
+  );
+  const ordered = [
+    ...featured,
+    ...projects.filter((project) => !featuredSlugs.includes(project.slug)),
+  ];
 
-  return projects.slice(0, 6).map<ExpandingCarouselItem>((project) => {
+  return ordered.slice(0, 6).map<ExpandingCarouselItem>((project) => {
     const status = t(
       project.status === 'completed'
         ? 'HomeCompleted'
@@ -22,7 +30,7 @@ export function getProjectShowcaseItems(
     const links: NonNullable<ExpandingCarouselItem['links']> = [];
     if (project.hasDetailPage) {
       links.push({
-        label: t('HomeProjectDetail'),
+        label: t(project.role === 'contributor' ? 'ProjectViewContributions' : 'HomeProjectDetail'),
         href: localizePathname(`/projects/${project.slug}`, lang),
       });
     }
@@ -31,7 +39,9 @@ export function getProjectShowcaseItems(
         project.pageLabel ?? (project.pageUrl.includes('npmjs.com') ? 'npm' : t('HomeVisit'));
       links.push({ label: pageLabel, href: project.pageUrl, external: true });
     }
-    links.push({ label: 'GitHub', href: project.githubUrl, external: true });
+    if (project.role !== 'maintainer' || !project.pageUrl) {
+      links.push({ label: 'GitHub', href: project.githubUrl, external: true });
+    }
 
     const coverSrc =
       project.coverImage ??
@@ -46,12 +56,14 @@ export function getProjectShowcaseItems(
 
     return {
       id: project.slug,
-      category,
-      status,
+      category: project.role
+        ? t(project.role === 'maintainer' ? 'ProjectRoleMaintainer' : 'ProjectRoleContributor')
+        : category,
+      status: project.role ? undefined : status,
       eyebrow: category ? `${category} · ${status}` : status,
       title: project.title,
       description: project.tagline,
-      badges: project.tech.slice(0, 5).map((tech) => tech.name),
+      badges: (project.highlights ?? project.tech.map((tech) => tech.name)).slice(0, 5),
       links,
       image: coverSrc
         ? {

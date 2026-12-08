@@ -1,8 +1,8 @@
 /**
  * 第三方图片版权登记表。
  *
- * 项目规范(见 AGENTS.md):所有第三方图片必须在此登记版权,键为 public/ 下的
- * 图片路径,值为摄影者/作者姓名与来源链接。原创图片无需登记。
+ * 项目规范(见 AGENTS.md):所有第三方图片必须在此登记版权。键为 public/ 下的
+ * 图片路径或来源站托管的图片 URL，值为摄影者/作者姓名与来源链接。原创图片无需登记。
  *
  * 示例:
  * '/images/example.webp': {
@@ -15,4 +15,9 @@ interface ImageCredit {
   url: string;
 }
 
-export const imageCredits: Record<string, ImageCredit> = {};
+export const imageCredits: Record<string, ImageCredit> = {
+  'https://romeos.cc/public-og-20260825.jpg': {
+    photographer: 'Rome',
+    url: 'https://romeos.cc/',
+  },
+};
