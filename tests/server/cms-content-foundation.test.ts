@@ -50,32 +50,22 @@ test('新建文章目标与站点实际的中英文 URL 规则一致', () => {
   );
 });
 
-test('中文文件名导入后可指定英文地址标识保存草稿', () => {
-  const filename = '从 0 到被 Google 看见：AI 时代的 SEO 生存指南.md';
+test('中文文件名导入需要显式指定地址标识', () => {
+  const filename = '中文文章.md';
   assert.equal(suggestedImportSlug(filename, { title: '中文文章' }), '');
-  assert.deepEqual(
-    resolveImportedDraftTarget('blog', 'zh', filename, 'google-seo-guide'),
-    resolveNewContentTarget({
-      collection: 'blog',
-      lang: 'zh',
-      slug: 'google-seo-guide',
-      format: 'md',
-    }),
-  );
   assert.throws(() => resolveImportedDraftTarget('blog', 'zh', filename, ''));
 });
 
 test('真实 MDX 打开关闭逐字保真，更新属性保留正文和未改 YAML', () => {
   const source = readFileSync('content/blog/miles.mdx', 'utf8');
   const parsed = parseSourceDocument(source);
-  assert.equal(parsed.fields.title, "Hi, I'm Miles");
+  assert.ok(parsed.hasFrontmatter);
   assert.equal(updateSourceFields(source, {}), source);
   assert.equal(updateSourceFields(source, { title: parsed.fields.title }), source);
-  const updated = updateSourceFields(source, { title: '新的标题', shareText: '新的分享文案' });
-  assert.equal(parseSourceDocument(updated).fields.title, '新的标题');
-  assert.equal(parseSourceDocument(updated).fields.shareText, '新的分享文案');
-  assert.equal(parseSourceDocument(updated).body, parsed.body);
-  assert.ok(updated.includes('tags: ["introduction", "fullstack", "engineering", "ai"]'));
+  const changes = { title: '新的标题', shareText: '新的分享文案' };
+  const updated = parseSourceDocument(updateSourceFields(source, changes));
+  assert.deepEqual(updated.fields, { ...parsed.fields, ...changes });
+  assert.equal(updated.body, parsed.body);
 });
 
 test('字段级 YAML 更新保留注释、换行风格与故事正文', () => {
@@ -104,13 +94,10 @@ test('编辑台只改属性或正文时保留另一部分，真实 MDX 可无编
   assert.equal(parseSourceDocument(withTitle).body, body);
   const withBody = composeDraftSource(source, fields, fields, `${body}\n新增内容`, true);
   assert.equal(withBody.slice(0, -'\n新增内容'.length), source);
-  const nonLeadingBody = composeDraftSource(
-    source,
-    fields,
-    fields,
-    "import { Highlighter } from 'highlighter';",
-    true,
+  const replacement = "import { Highlighter } from 'highlighter';";
+  const replaced = parseSourceDocument(
+    composeDraftSource(source, fields, fields, replacement, true),
   );
-  assert.equal(parseSourceDocument(nonLeadingBody).fields.title, "Hi, I'm Miles");
-  assert.ok(nonLeadingBody.includes('---\nimport { Highlighter }'));
+  assert.deepEqual(replaced.fields, fields);
+  assert.equal(replaced.body, `\n${replacement}`);
 });

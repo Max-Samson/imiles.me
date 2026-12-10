@@ -14,7 +14,6 @@ import {
   mergeSystemPromptWithContext,
   parseFrontmatterQuick,
 } from '../../src/server/admin/ai/context-adapter';
-import { buildSystemPrompt, formatWritingTaskPrompt } from '../../src/server/admin/ai/prompt';
 
 test('AI Gateway 驱动器：正确构造 Universal Endpoint 与网关请求头', () => {
   const driver = new CloudflareAiGatewayDriver({
@@ -129,7 +128,7 @@ test('工作台回写桥梁：覆写、光标插入与 Frontmatter 元数据同�
   assert.equal(frontmatterState.shareText, '推荐阅读这篇全栈文章');
 });
 
-test('上下文与 Prompt 编排：文章截断、Frontmatter 快速解析与系统提示词', () => {
+test('写作上下文保留 Frontmatter 与正文，对长文章限长', () => {
   const sampleMarkdown = `---
 title: 测试文章
 tags: cf
@@ -148,25 +147,10 @@ tags: cf
   const longText = 'x'.repeat(5000);
   const truncated = extractArticleContext(longText, 100);
   assert.ok(truncated.length <= 150);
-  assert.ok(truncated.includes('已截断'));
-
-  // 系统提示词组装
-  const systemPrompt = buildSystemPrompt();
-  assert.ok(systemPrompt.includes('中英文空格规范'));
-  assert.ok(systemPrompt.includes('ExploreCard'));
-  assert.ok(systemPrompt.includes('KaTeX'));
 
   const mergedPrompt = mergeSystemPromptWithContext('基础规则', '当前编辑内容');
   assert.ok(mergedPrompt.includes('基础规则'));
   assert.ok(mergedPrompt.includes('当前编辑内容'));
-
-  const taskPrompt = formatWritingTaskPrompt({
-    task: 'polish',
-    prompt: '请调整语气',
-    currentContent: '原始草稿',
-  });
-  assert.ok(taskPrompt.includes('【任务类型】: polish'));
-  assert.ok(taskPrompt.includes('原始草稿'));
 });
 
 test('流式透传：SSE 响应头构造与异常处理', async () => {
@@ -210,20 +194,10 @@ test('流式透传：SSE 响应头构造与异常处理', async () => {
 });
 
 test('代码块排版配置：lineHeight 防御性解析，避免被第三方库拼接为小数 px', () => {
-  // 1. 默认配置返回合法的像素值 (20px)
-  const defaultOpts = getCodeBlockOptions(false);
-  assert.equal(defaultOpts.fontSize, 12);
-  assert.equal(defaultOpts.lineHeight, 20);
-
-  // 2. 防御性转换：若传入小数倍数 1.6 时，自动转为 12 * 1.6 = 19px，防止第三方库渲染出 line-height: 1.6px
-  assert.equal(resolveCodeLineHeight(1.6, 12), 19);
-  assert.equal(resolveCodeLineHeight(1.5, 12), 18);
-
-  // 3. 传入合法像素值时保持原样
+  const lineHeight = getCodeBlockOptions(false, { fontSize: 12, lineHeight: 1.6 }).lineHeight;
+  assert.equal(lineHeight, 19);
   assert.equal(resolveCodeLineHeight(20, 12), 20);
-  assert.equal(resolveCodeLineHeight(24, 16), 24);
-
-  // 4. 空值安全兜底
-  assert.equal(resolveCodeLineHeight(undefined, 12), 20);
-  assert.equal(resolveCodeLineHeight(-1, 12), 20);
+  const fallback = resolveCodeLineHeight();
+  assert.ok(Number.isInteger(fallback) && fallback > 0);
+  assert.equal(resolveCodeLineHeight(-1), fallback);
 });

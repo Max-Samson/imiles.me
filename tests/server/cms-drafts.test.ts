@@ -6,7 +6,6 @@ import { composeDraftSource } from '../../packages/pageel-workbench/integration/
 import {
   inspectImportedContent,
   resolveImportedDraftTarget,
-  suggestedImportSlug,
 } from '../../packages/pageel-workbench/integration/import-content';
 import { documentService } from '../../src/server/admin/cms/document-service';
 import { snapshotRepository } from '../../src/server/admin/cms/repository';
@@ -105,11 +104,10 @@ test('已有仓库文章以同次读取的 blob SHA 建立二次编辑草稿', a
 });
 
 test('中文文件名导入后指定地址标识，草稿可保存并重开', async () => {
-  const filename = '从 0 到被 Google 看见：AI 时代的 SEO 生存指南.md';
-  const original = '---\ntitle: "从 0 到被 Google 看见"\n---\n\n正文';
+  const filename = '中文文章.md';
+  const original = '---\ntitle: "中文文章"\n---\n\n正文';
   const inspected = inspectImportedContent(filename, original, 'blog');
-  assert.equal(suggestedImportSlug(filename, inspected.frontmatter), '');
-  const target = resolveImportedDraftTarget('blog', 'zh', filename, 'google-seo-guide');
+  const target = resolveImportedDraftTarget('blog', 'zh', filename, 'imported-draft');
   const source = composeDraftSource(
     inspected.rawContent,
     inspected.frontmatter,
@@ -128,7 +126,8 @@ test('中文文件名导入后指定地址标识，草稿可保存并重开', as
     },
     'user:test',
   );
-  assert.equal(created.targetPath, 'content/blog/google-seo-guide-zh.md');
+  assert.equal(created.targetPath, 'content/blog/imported-draft-zh.md');
+  assert.equal(created.publicPath, '/zh/blog/imported-draft');
   assert.equal((await service.getDraft(created.id)).source, source);
   assert.match(source, /lang: "zh"/);
 });

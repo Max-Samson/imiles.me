@@ -77,12 +77,16 @@ test('迁移输出只能是明确无迁移，或完整且无重复的文件表�
   }
 });
 
-test('没有 SQL 变化时连迁移查询都不运行', async () => {
+test('无 SQL 变化时跳过迁移查询和执行，并拒绝无效变更清单', async () => {
   const { service, calls } = fixture([]);
-  const prepared = await service.prepare({ migrationChanged: false, added: [] }, revision);
+  const prepared = await service.prepare(
+    { migrationChanged: false, added: [], modified: [] },
+    revision,
+  );
+  assert.equal(prepared.reason, 'no-migration-changes');
   await service.apply(prepared);
-  assert.equal(calls.length, 0);
   await assert.rejects(service.prepare({}, revision));
+  assert.equal(calls.length, 0);
 });
 
 test('待迁移已应用时不重复执行', async () => {
@@ -223,17 +227,6 @@ test('新增与修改混合时须逐项核实，不能用其他 pending 掩盖�
     { code: 'D1_APPLIED_MIGRATION_CHANGED' },
   );
   assert.equal(f.calls.filter(([, args]) => args.includes('apply')).length, 0);
-});
-
-test('无 SQL 变化不查 pending、不 apply，不能顺便自动补齐历史', async () => {
-  const f = fixture([]);
-  const prepared = await f.service.prepare(
-    { migrationChanged: false, added: [], modified: [] },
-    revision,
-  );
-  assert.equal(prepared.reason, 'no-migration-changes');
-  await f.service.apply(prepared);
-  assert.equal(f.calls.length, 0);
 });
 
 test('历史 reconcile 即使全为兼容 SQL 也不自动批准', async () => {
