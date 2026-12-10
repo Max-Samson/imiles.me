@@ -96,7 +96,7 @@ const typeLabel: Record<string, string> = {
       const period = isZh ? d.periodZh : d.period;
       const tags   = (isZh && d.tagsZh && d.tagsZh.length > 0) ? d.tagsZh : d.tags;
       return (
-        <li class="home-xp-item" data-home-reveal data-type={d.type}>
+        <li class="home-xp-item" data-home-reveal="slide" data-type={d.type}>
 
           {/* ── LEFT: sticky date + square type-badge ── */}
           <div class="home-xp-left">

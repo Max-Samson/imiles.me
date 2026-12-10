@@ -74,12 +74,11 @@ export default function HomeInteractions({ lang, items }: { lang: Locale; items:
         entries.forEach((entry, index) => {
           if (!entry.isIntersecting) return;
           if (!preference.matches) {
+            const element = entry.target as HTMLElement;
+            const slide = element.dataset.homeReveal === 'slide';
+            const keyframes = slide ? { y: [24, 0] } : { opacity: [0, 1], y: [24, 0] };
             controls.add(
-              animate(
-                entry.target as HTMLElement,
-                { opacity: [0, 1], y: [24, 0] },
-                { duration: 0.55, delay: index * 0.08 },
-              ),
+              animate(element, keyframes, { duration: 0.55, delay: slide ? 0 : index * 0.08 }),
             );
           }
           reveal.unobserve(entry.target);
@@ -88,24 +87,17 @@ export default function HomeInteractions({ lang, items }: { lang: Locale; items:
       { threshold: 0.1 },
     );
 
-    const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+    const revealStart = window.innerHeight * 0.85;
     for (const element of Array.from(
       document.querySelectorAll<HTMLElement>('[data-home-reveal]'),
     )) {
-      if (preference.matches) {
-        element.style.opacity = '1';
-        element.style.transform = 'none';
-      } else {
-        const top = element.getBoundingClientRect().top;
-        if (top < vh * 0.85) {
-          element.style.opacity = '1';
-          element.style.transform = 'none';
-        } else {
-          element.style.opacity = '0';
-          element.style.transform = 'translateY(24px)';
-          reveal.observe(element);
-        }
+      const shouldReveal =
+        !preference.matches && element.getBoundingClientRect().top >= revealStart;
+      if (element.dataset.homeReveal !== 'slide') {
+        element.style.opacity = shouldReveal ? '0' : '1';
       }
+      element.style.transform = shouldReveal ? 'translateY(24px)' : 'none';
+      if (shouldReveal) reveal.observe(element);
     }
 
     if (finePointer.matches && !preference.matches) {
