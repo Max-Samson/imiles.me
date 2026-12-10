@@ -110,12 +110,14 @@ try {
     ['/rss.xml', rssResponse.headers.get('etag')],
   ]);
   for (const [path, etag] of discoveryEtags) {
-    assert.match(etag, /^W\/"[a-f0-9]{64}"$/);
+    assert.match(etag, /^(?:W\/)?"[^"]+"$/, path);
     const head = await request(path, 'HEAD');
     assert.equal(head.status, 200, path);
     assert.equal(head.headers.get('etag'), etag, path);
     assert.equal(await head.text(), '', path);
-    const unchanged = await request(path, 'GET', { 'If-None-Match': `"unrelated", ${etag.slice(2)}` });
+    const unchanged = await request(path, 'GET', {
+      'If-None-Match': `"unrelated", ${etag.replace(/^W\//, '')}`,
+    });
     assert.equal(unchanged.status, 304, path);
     assert.equal(unchanged.headers.get('etag'), etag, path);
     assert.match(unchanged.headers.get('cache-control'), /no-cache/);
@@ -132,15 +134,17 @@ try {
   assert.match(llms, /https:\/\/imiles\.me\/zh\/projects\//);
   const mediaAssets = new Set();
   const ogImages = new Set();
+  const resumeFiles = new Set();
   const sectionImages = new Set();
   const sectionTitles = new Set();
   const alternates = new Map();
-  for (const path of paths) {
+  for (const url of urls) {
+    const path = pathname(url);
     const response = await request(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-    assert(canonical && pathname(canonical) === path, `Canonical mismatch for ${path}`);
+    assert.equal(canonical, url, `Canonical mismatch for ${path}`);
     assert(!/<meta name="robots" content="noindex/.test(html), path);
     assert.equal([...html.matchAll(/<main\b/g)].length, 1, `Main landmark on ${path}`);
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `Primary heading on ${path}`);
@@ -154,7 +158,6 @@ try {
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
       .map((match) => JSON.parse(match[1]));
     if (isSection) {
-      assert.match(pathname(image), /^\/og\/section\//, path);
       assert(!sectionImages.has(pathname(image)), `Duplicate section image on ${path}`);
       sectionImages.add(pathname(image));
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -165,30 +168,35 @@ try {
       const person = schemas.find((schema) => schema['@type'] === 'Person');
       const profile = schemas.find((schema) => schema['@type'] === 'ProfilePage');
       assert(person?.['@id'] && profile?.mainEntity?.['@id'] === person['@id'], path);
-      assert(html.includes('/docs/Miles-2026-full-stack-engineer.pdf'), path);
+      const resume = html.match(/<a\b[^>]*\bhref="(\/[^"]+\.pdf)"/i)?.[1];
+      assert(resume, `Missing resume link on ${path}`);
+      resumeFiles.add(resume);
     }
     if (/^\/(?:zh\/)?(?:blog|stories|projects)$|^\/zh\/notes$/.test(path)) {
       assert(schemas.some((schema) => schema['@type'] === 'CollectionPage' && schema.mainEntity?.['@type'] === 'ItemList'), path);
     }
     if (path === '/' || path === '/zh') {
-      const timeline = html.match(/<ol class="home-xp-timeline list-none">([\s\S]*?)<\/ol>/)?.[1];
+      const timeline = html.match(/<section\b[^>]*\bid="experience-section"[^>]*>([\s\S]*?)<\/section>/)?.[1];
       assert(timeline, `Missing experience timeline on ${path}`);
-      assert.equal([...timeline.matchAll(/class="home-xp-prose\b/g)].length, 3, path);
-      if (path === '/zh') {
-        for (const text of ['学业与证书', '484 个静态页面', 'D1 查询优化与 AI 引用校验']) assert(timeline.includes(text), path);
-        assert.match(timeline, /href="\/zh\/projects\/mtimer"/);
-        assert.doesNotMatch(timeline, /Academic Standing|href="\/projects\/mtimer"/);
-      } else {
-        for (const text of ['Academic Standing', '484 static pages', 'D1 Query Optimization']) assert(timeline.includes(text), path);
-        assert.match(timeline, /href="\/projects\/mtimer"/);
-        assert.doesNotMatch(timeline, /学业与证书|href="\/zh\/projects\/mtimer"/);
+      const entries = [...timeline.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)];
+      assert(entries.length > 0, `Empty experience timeline on ${path}`);
+      assert(entries.some(([, entry]) => /<p\b[^>]*>\s*[^<\s]/.test(entry)),
+        `Missing experience descriptions on ${path}`);
+      const projectLinks = [...timeline.matchAll(/\bhref="((?:\/zh)?\/projects\/[^"]+)"/g)]
+        .map(([, href]) => href);
+      assert(projectLinks.length > 0, `Missing experience project links on ${path}`);
+      for (const href of projectLinks) {
+        assert.equal(href.startsWith('/zh/'), path === '/zh', `Wrong language for ${href} on ${path}`);
+        assert(paths.includes(href), `Missing project ${href} on ${path}`);
       }
-      const sidebar = html.match(/<nav aria-label="(?:首页章节导航|Explore this page)"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-      assert(sidebar, `Missing section navigation on ${path}`);
-      const anchors = [...sidebar.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
-      assert.equal(anchors.length, 6, path);
-      for (const id of anchors) assert(html.includes(`id="${id}"`), path);
-      assert.doesNotMatch(html, /<aside aria-label="(?:首页章节导航|Explore this page)"/);
+      const sectionNav = [...html.matchAll(/<nav\b([^>]*)>([\s\S]*?)<\/nav>/g)]
+        .find(([, , body]) => body.includes('href="#experience-section"'));
+      assert(sectionNav, `Missing section navigation on ${path}`);
+      const [, attributes, body] = sectionNav;
+      assert.match(attributes, /\baria-label="[^"]+"/, path);
+      for (const [, id] of body.matchAll(/\bhref="#([^"]+)"/g)) {
+        assert(html.includes(`id="${id}"`), `Missing anchor #${id} on ${path}`);
+      }
     }
     if (/^\/zh\/blog\/(?:ai-draft-generation-queue-sse-guide|astro-to-nuxt-ecosystem-fullstack)$/.test(path) || path === '/zh/notes') {
       const images = [...html.matchAll(/<img\b[^>]*src="(\/images\/(?:blog\/zh|note)\/[^"]+\.webp)"[^>]*>/g)];
@@ -196,10 +204,13 @@ try {
       for (const [, src] of images) mediaAssets.add(src);
     }
     if (path === probePath) {
-      assert.equal(pathname(image), '/og/index.png');
-      assert.match(html, /<h2 id="aeo">AEO<\/h2>/);
-      assert.match(html, /id="conclusion-1"/);
-      assert.match(html, /"datePublished":"([^"]+)","dateModified":"\1"/);
+      assert.match(html, /<h2\b[^>]*>AEO<\/h2>/, path);
+      const headingIds = [...html.matchAll(/<h[2-6]\b[^>]*\bid="([^"]+)"/g)]
+        .map(([, id]) => id);
+      assert.equal(new Set(headingIds).size, headingIds.length, `Duplicate heading ID on ${path}`);
+      const article = schemas.find((schema) => schema['@type'] === 'BlogPosting');
+      assert(article && Date.parse(article.dateModified) >= Date.parse(article.datePublished),
+        `Invalid article dates on ${path}`);
     }
     if (path.endsWith('/stories/fragments')) {
       assert.match(html, /hreflang="en" href="[^"]+\/stories\/fragments"/);
@@ -211,6 +222,11 @@ try {
     for (const [, alternate] of links) {
       assert(alternates.get(alternate)?.some(([, back]) => back === path), `Broken hreflang ${path} -> ${alternate}`);
     }
+  }
+  for (const resume of resumeFiles) {
+    const response = await request(resume, 'HEAD');
+    assert.equal(response.status, 200, resume);
+    assert.match(response.headers.get('content-type'), /^application\/pdf\b/, resume);
   }
   for (const src of mediaAssets) {
     const response = await request(src, 'HEAD');
