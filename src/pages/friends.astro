@@ -1,13 +1,34 @@
 ---
+import { getSectionSeo } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ContentFlickeringBackground from '@/components/layout/ContentFlickeringBackground';
 import { FriendsContainer } from '@/components/friends';
 import { getLocaleFromPathname, useTranslations } from '@/lib/i18n';
 import { getServerEnv } from '@/server/env';
+import { friendLinkRepository } from '@/server/friend-links/repository';
+import { friendLinkService } from '@/server/friend-links/service';
+import { createObjectStorage } from '@/server/storage';
+import type { FriendLinkItem } from '@/components/friends/FriendCard';
 
 const lang = getLocaleFromPathname(Astro.url.pathname);
 const { t } = useTranslations(lang);
-const turnstileSiteKey = getServerEnv(Astro.locals).TURNSTILE_SITE_KEY ?? '';
+const env = getServerEnv(Astro.locals);
+const turnstileSiteKey = env.TURNSTILE_SITE_KEY ?? '';
+let initialItems: FriendLinkItem[] | undefined;
+if (env.DB) {
+  try {
+    const service = friendLinkService(friendLinkRepository(env), createObjectStorage(env));
+    const items: FriendLinkItem[] = [];
+    for (let page = 1; ; page++) {
+      const result = await service.listPublished(page, 100);
+      items.push(...result.items);
+      if (!result.hasNextPage) break;
+    }
+    initialItems = items;
+  } catch (error) {
+    console.warn('Could not render the public friend links', error);
+  }
+}
 
 Astro.response.headers.set(
   'Cache-Control',
@@ -16,14 +37,13 @@ Astro.response.headers.set(
 ---
 
 <BaseLayout
-  title={t('PageFriendsTitle', { site: 'Miles' })}
-  description={t('PageFriendsDescription')}
+  {...getSectionSeo('friends', lang)}
 >
   <div class="relative min-h-screen isolate overflow-hidden">
     <ContentFlickeringBackground client:idle />
 
-    <main class="relative z-10 pt-20 pb-16">
-      <FriendsContainer client:load lang={lang} turnstileSiteKey={turnstileSiteKey} />
-    </main>
+    <div class="relative z-10 pt-20 pb-16">
+      <FriendsContainer client:load lang={lang} turnstileSiteKey={turnstileSiteKey} initialItems={initialItems} />
+    </div>
   </div>
 </BaseLayout>

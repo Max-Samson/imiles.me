@@ -11,12 +11,17 @@ import FriendsHero from './FriendsHero';
 interface FriendsContainerProps {
   lang: Locale;
   turnstileSiteKey: string;
+  initialItems?: FriendLinkItem[];
 }
 
-export default function FriendsContainer({ lang, turnstileSiteKey }: FriendsContainerProps) {
+export default function FriendsContainer({
+  lang,
+  turnstileSiteKey,
+  initialItems,
+}: FriendsContainerProps) {
   const { t } = useTranslations(lang);
-  const [items, setItems] = useState<FriendLinkItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [items, setItems] = useState<FriendLinkItem[]>(initialItems ?? []);
+  const [loading, setLoading] = useState(initialItems === undefined);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
@@ -48,8 +53,8 @@ export default function FriendsContainer({ lang, turnstileSiteKey }: FriendsCont
   }, []);
 
   useEffect(() => {
-    fetchFriendLinks();
-  }, [fetchFriendLinks]);
+    if (initialItems === undefined) void fetchFriendLinks();
+  }, [fetchFriendLinks, initialItems]);
 
   const filtered = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();

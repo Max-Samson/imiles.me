@@ -4,8 +4,9 @@ import { join } from 'node:path';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import satori from 'satori';
 import sharp from 'sharp';
-import { resolveContentPublicPath } from '../../lib/content-routing';
+import { resolveContentPublicPath } from '../../config/content-collections';
 import { calculateReadTime } from '../../lib/readTime';
+import { getSectionOgEntries } from '../../lib/seo';
 
 // OG 图片在构建期生成静态资源，Worker 请求阶段不读取本地字体文件。
 export const prerender = true;
@@ -57,7 +58,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
     },
   };
 
-  return [indexPath, ...blogPaths, ...storyPaths];
+  const sectionPaths = getSectionOgEntries().map(({ title, description, ogImage }) => ({
+    params: { slug: ogImage.slice('/og/'.length, -'.png'.length) },
+    props: { title, description },
+  }));
+  return [indexPath, ...sectionPaths, ...blogPaths, ...storyPaths];
 };
 
 interface OGImageProps {

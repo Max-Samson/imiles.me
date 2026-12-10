@@ -1,12 +1,12 @@
 ---
+import { getSectionSeo } from '@/lib/seo';
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import AboutHero from '@/components/about/AboutHero';
 import ContentFlickeringBackground from '@/components/layout/ContentFlickeringBackground';
-import { getLocaleFromPathname, useTranslations } from '@/lib/i18n';
+import { getLocaleFromPathname } from '@/lib/i18n';
 
 const lang = getLocaleFromPathname(Astro.url.pathname);
-const { t } = useTranslations(lang);
 const introduction = await getEntry('blog', lang === 'zh' ? 'miles-zh' : 'miles');
 if (!introduction) throw new Error(`Missing About introduction for locale: ${lang}`);
 const { Content } = await render(introduction);
@@ -18,8 +18,8 @@ Astro.response.headers.set(
 ---
 
 <BaseLayout
-  title={t('PageAboutTitle', { site: 'Miles' })}
-  description={t('PageAboutDescription')}
+  {...getSectionSeo('about', lang)}
+  profilePage
 >
   <Fragment slot="head">
     <link

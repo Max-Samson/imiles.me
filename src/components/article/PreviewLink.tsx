@@ -27,7 +27,7 @@ export default function PreviewLink({
       height={height}
       triggerAsChild
     >
-      <a href={href} target="_blank" rel="noreferrer">
+      <a href={href} target="_blank" rel="noopener noreferrer">
         {children}
         <ArrowUpRight className="inline-block ml-0.5 h-4 w-4" />
       </a>

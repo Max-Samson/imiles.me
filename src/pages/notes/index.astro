@@ -1,4 +1,5 @@
 ---
+import { getSectionSeo } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NoteCard from '@/components/note/NoteCard';
 import { research as notes } from '@/data/notes';
@@ -7,6 +8,7 @@ import { getLocaleFromPathname } from '@/lib/i18n';
 import { useTranslations } from '@/lib/i18n';
 const lang = getLocaleFromPathname(Astro.url.pathname);
 const { t } = useTranslations(lang);
+if (lang !== 'zh') return Astro.redirect(`/zh/notes${Astro.url.search}`, 308);
 
 Astro.response.headers.set(
   'Cache-Control',
@@ -14,14 +16,13 @@ Astro.response.headers.set(
 );
 ---
 
-<BaseLayout
-  title={t('PageDailyTitle', { site: 'Miles' })}
-  description={t('PageNotesDescription')}
+<BaseLayout alternateLocales={['zh']} collectionItems={notes.filter((item) => item.hasDetailPage).map((item) => ({ name: item.title, path: `/zh/notes/${item.slug}` }))}
+  {...getSectionSeo('notes', lang)}
 >
   <div class="relative min-h-screen isolate overflow-hidden">
     <ContentFlickeringBackground client:idle />
 
-    <main class="container mx-auto px-4 pt-24 pb-16 relative z-10">
+    <div class="container mx-auto px-4 pt-24 pb-16 relative z-10">
       <h1 class="mb-2 text-4xl font-bold tracking-tight text-foreground/90">{t('NoteTitle')}</h1>
       <p class="mb-10 max-w-2xl text-muted-foreground">{t('PageNotesDescription')}</p>
 
@@ -30,6 +31,6 @@ Astro.response.headers.set(
           <NoteCard item={item} index={i} lang={lang} client:visible />
         ))}
       </div>
-    </main>
+    </div>
   </div>
 </BaseLayout>

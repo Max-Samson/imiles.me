@@ -5,6 +5,8 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 interface ShowcaseImage {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
   caption?: string;
 }
 
@@ -137,7 +139,10 @@ export default function ImageShowcase({ images, title = 'Details' }: ImageShowca
           <img
             src={image.src}
             alt={image.alt}
+            width={image.width}
+            height={image.height}
             loading="lazy"
+            decoding="async"
             className="w-full rounded-xl object-contain"
           />
         </div>
@@ -218,6 +223,8 @@ export default function ImageShowcase({ images, title = 'Details' }: ImageShowca
                     <img
                       src={img.src}
                       alt={img.alt}
+                      width={img.width}
+                      height={img.height}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       decoding="async"
                       className="h-full w-full object-contain"
@@ -257,7 +264,10 @@ export function ImageShowcaseMobileFallback({ images, title = 'Details' }: Image
             <img
               src={img.src}
               alt={img.alt}
+              width={img.width}
+              height={img.height}
               loading="lazy"
+              decoding="async"
               className="w-full rounded-xl object-contain"
             />
           </div>

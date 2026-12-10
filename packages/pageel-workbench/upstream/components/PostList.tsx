@@ -29,7 +29,8 @@ import FilterBar, { matchesFilter, type FilterValue } from './FilterBar';
 import { usePostActions, type PostData } from '../hooks/usePostActions';
 import { cmsDocumentClient, type CmsDeletionResult, type CmsDraftSummary } from '../../../../src/lib/admin/cms-document-client';
 import { parseSourceDocument } from '../../../../src/lib/content-source';
-import { resolveNewContentTarget, resolveContentPublicPath } from '../../../../src/lib/content-routing';
+import { resolveContentPublicPath } from '../../../../src/config/content-collections';
+import { resolveNewContentTarget } from '../../../../src/lib/content-routing';
 
 // TD-09: Simplified props — PostList reads settings from CollectionStore (SSoT)
 interface PostListProps {

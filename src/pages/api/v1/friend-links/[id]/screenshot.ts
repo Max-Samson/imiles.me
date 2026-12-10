@@ -6,8 +6,8 @@ import { screenshotRoute } from '../../../../../server/friend-links/routes';
  * 路径: GET /api/v1/friend-links/:id/screenshot
  * 权限: 公开无需鉴权
  *
- * 仅允许获取已发布（published）状态的友链截图，未发布或待审核的友链将被拒绝。
- * 从对象存储（S3/R2）中流式传输截图文件，带有缓存响应头。
+ * 仅允许获取已公开（active）状态的友链截图，未发布或待审核的友链将被拒绝。
+ * 每次验证公开状态。ETag 匹配时直接返回 304。
  */
 export const prerender = false;
 

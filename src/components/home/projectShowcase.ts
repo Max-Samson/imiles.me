@@ -43,9 +43,20 @@ export function getProjectShowcaseItems(
       links.push({ label: 'GitHub', href: project.githubUrl, external: true });
     }
 
-    const coverSrc =
-      project.coverImage ??
-      (project.demo?.kind === 'image' ? project.demo.images[0]?.src : undefined);
+    const demoImage = project.demo?.kind === 'image' ? project.demo.images[0] : undefined;
+    const coverSrc = project.coverImage ?? demoImage?.src;
+    const coverSize =
+      project.coverImage && ['mtimer', 'dsh-usage-chart'].includes(project.slug)
+        ? { width: 1086, height: 1448 }
+        : { width: demoImage?.width, height: demoImage?.height };
+    const mobileSizes =
+      project.slug === 'mtimer'
+        ? lang === 'zh'
+          ? { width: 1349, height: 1166 }
+          : { width: 2208, height: 1920 }
+        : lang === 'zh'
+          ? { width: 2208, height: 1920 }
+          : { width: 1104, height: 960 };
     const coverAlt =
       project.demo?.kind === 'image' ? project.demo.images[0]?.alt : `${project.title} cover`;
     const fit = project.coverImage
@@ -69,9 +80,10 @@ export function getProjectShowcaseItems(
         ? {
             src: coverSrc,
             sources: project.mobileCoverImage
-              ? [{ media: '(max-width: 599px)', srcSet: project.mobileCoverImage }]
+              ? [{ media: '(max-width: 599px)', srcSet: project.mobileCoverImage, ...mobileSizes }]
               : undefined,
             alt: coverAlt,
+            ...coverSize,
             fit,
           }
         : undefined,

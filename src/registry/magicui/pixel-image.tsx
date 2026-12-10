@@ -21,6 +21,9 @@ type PredefinedGridKey = keyof typeof DEFAULT_GRIDS;
 
 interface PixelImageProps {
   src: string;
+  alt: string;
+  width?: number;
+  height?: number;
   grid?: PredefinedGridKey;
   customGrid?: Grid;
   grayscaleAnimation?: boolean;
@@ -32,6 +35,9 @@ interface PixelImageProps {
 
 export const PixelImage = ({
   src,
+  alt,
+  width,
+  height,
   grid = '6x4',
   grayscaleAnimation = true,
   pixelFadeInDuration = 1000,
@@ -41,6 +47,7 @@ export const PixelImage = ({
   className,
 }: PixelImageProps) => {
   const [isVisible, setIsVisible] = useState(false);
+  const [animate, setAnimate] = useState(false);
   const [showColor, setShowColor] = useState(false);
 
   const MIN_GRID = 1;
@@ -64,12 +71,20 @@ export const PixelImage = ({
   }, [customGrid, grid]);
 
   useEffect(() => {
-    setIsVisible(true);
-    const colorTimeout = setTimeout(() => {
-      setShowColor(true);
-    }, colorRevealDelay);
-    return () => clearTimeout(colorTimeout);
-  }, [colorRevealDelay]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setAnimate(true);
+    const frame = requestAnimationFrame(() => setIsVisible(true));
+    const colorTimeout = setTimeout(() => setShowColor(true), colorRevealDelay);
+    const finishTimeout = setTimeout(
+      () => setAnimate(false),
+      Math.max(colorRevealDelay, maxAnimationDelay) + pixelFadeInDuration,
+    );
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(colorTimeout);
+      clearTimeout(finishTimeout);
+    };
+  }, [colorRevealDelay, maxAnimationDelay, pixelFadeInDuration]);
 
   const pieces = useMemo(() => {
     const total = rows * cols;
@@ -84,7 +99,7 @@ export const PixelImage = ({
         ${col * (100 / cols)}% ${(row + 1) * (100 / rows)}%
       )`;
 
-      const delay = Math.random() * maxAnimationDelay;
+      const delay = (((index * 31) % 101) / 100) * maxAnimationDelay;
       return {
         clipPath,
         delay,
@@ -94,35 +109,34 @@ export const PixelImage = ({
 
   return (
     <div className={cn('relative aspect-square w-full select-none overflow-hidden', className)}>
-      {pieces.map((piece, index) => (
-        <div
-          key={index}
-          className={cn(
-            'absolute inset-0 transition-all ease-out',
-            isVisible ? 'opacity-100' : 'opacity-0',
-          )}
-          style={{
-            clipPath: piece.clipPath,
-            transitionDelay: `${piece.delay}ms`,
-            transitionDuration: `${pixelFadeInDuration}ms`,
-          }}
-        >
-          <img
-            src={src}
-            alt={`Pixel image piece ${index + 1}`}
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+        className={cn('h-full w-full rounded-[2.5rem] object-cover', animate && 'opacity-0')}
+        draggable={false}
+      />
+      {animate &&
+        pieces.map((piece) => (
+          <div
+            key={piece.clipPath}
+            aria-hidden="true"
             className={cn(
-              'z-1 h-full w-full rounded-[2.5rem] object-cover',
-              grayscaleAnimation && (showColor ? 'grayscale-0' : 'grayscale'),
+              'absolute inset-0 rounded-[2.5rem] bg-cover bg-center transition-all ease-out',
+              isVisible ? 'opacity-100' : 'opacity-0',
+              grayscaleAnimation && !showColor && 'grayscale',
             )}
             style={{
-              transition: grayscaleAnimation
-                ? `filter ${pixelFadeInDuration}ms cubic-bezier(0.4, 0, 0.2, 1)`
-                : 'none',
+              backgroundImage: `url(${JSON.stringify(src)})`,
+              clipPath: piece.clipPath,
+              transitionDelay: `${piece.delay}ms`,
+              transitionDuration: `${pixelFadeInDuration}ms`,
             }}
-            draggable={false}
           />
-        </div>
-      ))}
+        ))}
     </div>
   );
 };

@@ -18,6 +18,34 @@ export function contentReadRepository(env: CloudflareEnv) {
       });
     },
 
+    async listPublishedSummary(
+      collection: 'blog' | 'stories',
+      { lang, includeBody = true }: { lang?: 'en' | 'zh'; includeBody?: boolean } = {},
+    ) {
+      const t = schema.cmsPosts;
+      const conditions = [eq(t.status, 'published'), eq(t.collection, collection)];
+      if (lang) conditions.push(eq(t.lang, lang));
+
+      const columns = {
+        lang: t.lang,
+        slug: t.slug,
+        publicPath: t.publicPath,
+        title: t.title,
+        description: t.description,
+        pubDate: t.pubDate,
+        updatedDate: t.updatedDate,
+        updatedAt: t.updatedAt,
+        tags: t.tags,
+        heroImage: t.heroImage,
+      };
+      const selection = includeBody ? { ...columns, contentRaw: t.contentRaw } : columns;
+      return db
+        .select(selection)
+        .from(t)
+        .where(and(...conditions))
+        .orderBy(desc(t.pubDate), desc(t.updatedAt), t.publicPath);
+    },
+
     async findByPath(
       publicPath: string,
       options?: { includeArchived?: boolean },

@@ -2,7 +2,7 @@
 
 import { Icon } from '@iconify/react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { type Locale, useTranslations } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import FriendCard from './FriendCard';
@@ -13,6 +13,36 @@ interface FriendApplyModalProps {
   onClose: () => void;
   lang: Locale;
   turnstileSiteKey: string;
+}
+
+async function compactScreenshot(file: File): Promise<File> {
+  try {
+    const image = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 1280 / Math.max(image.width, image.height));
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    try {
+      const context = canvas.getContext('2d');
+      if (!context) return file;
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    } finally {
+      image.close();
+    }
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/webp', 0.86),
+    );
+    if (
+      blob?.type === 'image/webp' &&
+      (scale < 1 || blob.size < file.size) &&
+      blob.size <= 2 * 1024 * 1024
+    ) {
+      return new File([blob], 'screenshot.webp', { type: blob.type });
+    }
+  } catch {
+    // Browsers without WebP encoding can still submit the selected file.
+  }
+  return file;
 }
 
 export default function FriendApplyModal({
@@ -28,6 +58,7 @@ export default function FriendApplyModal({
   const [description, setDescription] = useState('');
   const [email, setEmail] = useState('');
   const [screenshot, setScreenshot] = useState<File | null>(null);
+  const screenshotUploads = useRef(new WeakMap<File, Promise<File>>());
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'form' | 'preview'>('form');
 
@@ -125,7 +156,14 @@ export default function FriendApplyModal({
       fd.append('description', description.trim());
       fd.append('email', email.trim());
       fd.append('turnstileToken', turnstileToken);
-      if (screenshot) fd.append('screenshot', screenshot);
+      if (screenshot) {
+        let upload = screenshotUploads.current.get(screenshot);
+        if (!upload) {
+          upload = compactScreenshot(screenshot);
+          screenshotUploads.current.set(screenshot, upload);
+        }
+        fd.append('screenshot', await upload);
+      }
 
       const res = await fetch('/api/v1/friend-link-applications', {
         method: 'POST',

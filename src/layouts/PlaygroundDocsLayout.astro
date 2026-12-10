@@ -1,4 +1,5 @@
 ---
+import { publicDocumentCache } from '@/lib/content-dates';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BackButton from '@/components/common/BackButton';
 import PlaygroundAccentPicker from '@/components/playground/PlaygroundAccentPicker.astro';
@@ -42,14 +43,21 @@ const { current, prev, next, category } = getPrevAndNextPlaygroundItem(detectedI
 const resolvedTitle = Astro.props.title ?? fm.title ?? current?.name ?? 'Component';
 const resolvedDescription = Astro.props.description ?? fm.description ?? current?.description ?? '';
 const resolvedPath = Astro.props.componentPath ?? fm.componentPath ?? current?.componentPath ?? 'src/components/ui';
+Astro.response.headers.set('Cache-Control', publicDocumentCache);
+const breadcrumb = isOverview ? undefined : [
+  { name: '组件演练场', path: '/playground' },
+  { name: resolvedTitle, path: pathname },
+];
 const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Primitive';
 ---
 
 <BaseLayout
-  title={`${resolvedTitle} | UI Playground`}
+  title={`${resolvedTitle} | 组件演练场`}
   description={resolvedDescription}
   hideLanguageSwitcher={true}
-  alternateLocales={['en']}
+  contentLocale="zh"
+  alternateLocales={['zh']}
+  breadcrumb={breadcrumb}
 >
   {/* 统一全页背景色 (bg-background)，彻底移除仅覆盖第一屏的绝对定位光线层，消除滚动色差 */}
   <div
@@ -62,11 +70,11 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
       {/* ─── 顶部面包屑与全局导航栏 ─── */}
       <header class="w-full flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border/60">
         <div class="flex items-center gap-3">
-          <BackButton client:load href="/" label="Home" className="mb-0" />
+          <BackButton client:load href="/zh" label="首页" className="mb-0" />
           <span class="text-muted-foreground/40">/</span>
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-mono">
+          <nav aria-label="面包屑导航" class="flex items-center gap-2 text-xs font-mono">
             <a href="/playground" class="text-muted-foreground hover:text-foreground transition-colors">
-              Playground
+              组件演练场
             </a>
             <span class="text-muted-foreground/40">/</span>
             {category !== 'Getting Started' && (
@@ -86,7 +94,7 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
       </header>
 
       {/* ─── 移动端水平滚动导航胶囊 ─── */}
-      <div class="md:hidden w-full overflow-x-auto pb-2 scrollbar-none">
+      <nav aria-label="组件列表" class="md:hidden w-full overflow-x-auto pb-2 scrollbar-none">
         <div class="flex items-center gap-1.5 min-w-max">
           {
             allItems.map((item) => {
@@ -112,18 +120,18 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
             })
           }
         </div>
-      </div>
+      </nav>
 
       {/* ─── 核心左右双栏布局 (解除 max-w-4xl 瓶颈，允许主体在宽屏自然展开) ─── */}
       <div class="flex gap-8 lg:gap-12 items-start">
         {/* ─── 左侧固钉导航栏 (Left Sticky Sidebar) ─── */}
-        <aside class="w-56 lg:w-60 shrink-0 hidden md:block sticky top-24 lg:top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-4 space-y-8 select-none">
+        <nav aria-label="组件文档导航" class="w-56 lg:w-60 shrink-0 hidden md:block sticky top-24 lg:top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-4 space-y-8 select-none">
           {
             PLAYGROUND_NAVIGATION.map((group) => (
               <div class="space-y-2">
-                <h3 class="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground/70 px-3">
+                <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground/70 px-3">
                   {group.category}
-                </h3>
+                </p>
                 <ul class="space-y-1">
                   {group.items.map((item) => {
                     const isActive = item.id === detectedId;
@@ -165,10 +173,10 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
               </div>
             ))
           }
-        </aside>
+        </nav>
 
         {/* ─── 右侧主体内容区 ─── */}
-        <main class="flex-1 min-w-0 w-full pb-16">
+        <div class="flex-1 min-w-0 w-full pb-16">
           {/* 文档头部 */}
           <div class="space-y-3 mb-8">
             <div class="flex items-start justify-between gap-4">
@@ -190,8 +198,8 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
                   prev && (
                     <a
                       href={prev.href}
-                      title={`Previous: ${prev.name}`}
-                      aria-label="Previous component"
+                      title={`上一个组件：${prev.name}`}
+                      aria-label="上一个组件"
                       class="flex size-8 items-center justify-center rounded-lg border border-border/60 bg-card/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-all shadow-xs"
                     >
                       <ArrowLeft className="size-4" />
@@ -202,8 +210,8 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
                   next && (
                     <a
                       href={next.href}
-                      title={`Next: ${next.name}`}
-                      aria-label="Next component"
+                      title={`下一个组件：${next.name}`}
+                      aria-label="下一个组件"
                       class="flex size-8 items-center justify-center rounded-lg border border-border/60 bg-card/60 text-muted-foreground hover:text-foreground hover:bg-muted transition-all shadow-xs"
                     >
                       <ArrowRight className="size-4" />
@@ -228,7 +236,7 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
           ]}>
             <slot />
           </div>
-        </main>
+        </div>
       </div>
     </div>
   </div>

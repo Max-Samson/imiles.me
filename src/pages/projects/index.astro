@@ -1,4 +1,5 @@
 ---
+import { getSectionSeo } from '@/lib/seo';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProjectCard from '@/components/project/ProjectCard';
 import { getProjects } from '@/data/projects';
@@ -14,14 +15,13 @@ Astro.response.headers.set(
 );
 ---
 
-<BaseLayout
-  title={t('PageProjectsTitle', { site: 'Miles' })}
-  description={t('PageProjectsDescription')}
+<BaseLayout collectionItems={projects.filter((project) => project.hasDetailPage).map((project) => ({ name: project.title, path: `${lang === 'zh' ? '/zh' : ''}/projects/${project.slug}` }))}
+  {...getSectionSeo('projects', lang)}
 >
   <div class="relative min-h-screen isolate overflow-hidden">
     <ContentFlickeringBackground client:idle />
 
-    <main class="container mx-auto px-4 pt-24 pb-16 relative z-10">
+    <div class="container mx-auto px-4 pt-24 pb-16 relative z-10">
       <h1 class="mb-2 text-4xl font-bold tracking-tight text-foreground/90">{t('Headerprojects')}</h1>
       <p class="mb-10 max-w-2xl text-muted-foreground">{t('PageProjectsDescription')}</p>
 
@@ -30,6 +30,6 @@ Astro.response.headers.set(
           <ProjectCard project={project} index={i} lang={lang} client:visible />
         ))}
       </div>
-    </main>
+    </div>
   </div>
 </BaseLayout>

@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { type Locale, useTranslations, localizePathname, formatDate } from '@/lib/i18n';
+import { type Locale, useTranslations, localizePathname } from '@/lib/i18n';
 import ProfileCardMiles from './ProfileCardMiles';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -61,8 +61,7 @@ const entries = rawEntries.sort((a, b) => {
   // 3. 结束时间较晚的排在前面
   return pB.endTimestamp - pA.endTimestamp;
 });
-// Pre-render all MDX bodies
-const rendered = await Promise.all(
+const timelineEntries = await Promise.all(
   entries.map(async (entry) => {
     const { Content } = await render(entry);
     return { entry, Content };
@@ -89,15 +88,15 @@ const typeLabel: Record<string, string> = {
   </header>
 
   <!-- Timeline — mirrors changelog-template layout exactly -->
-  <div class="home-xp-timeline">
-    {rendered.map(({ entry, Content }, _idx) => {
+  <ol class="home-xp-timeline list-none">
+    {timelineEntries.map(({ entry, Content }) => {
       const d = entry.data;
       const title  = isZh ? d.titleZh  : d.title;
       const org    = isZh ? d.orgZh    : d.org;
       const period = isZh ? d.periodZh : d.period;
       const tags   = (isZh && d.tagsZh && d.tagsZh.length > 0) ? d.tagsZh : d.tags;
       return (
-        <div class="home-xp-item" data-home-reveal data-type={d.type}>
+        <li class="home-xp-item" data-home-reveal data-type={d.type}>
 
           {/* ── LEFT: sticky date + square type-badge ── */}
           <div class="home-xp-left">
@@ -151,28 +150,16 @@ const typeLabel: Record<string, string> = {
                 )}
               </div>
 
-              {/* MDX prose — Tailwind Typography, matches template exactly */}
               <div class="home-xp-prose prose dark:prose-invert max-w-none prose-headings:scroll-mt-8 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-balance prose-p:tracking-tight prose-p:text-balance">
                 <Content />
               </div>
-
             </div>
           </div>
-
-        </div>
+        </li>
       );
     })}
-  </div>
-
-  <!-- CTA -->
-  <!-- <a
-    href={localizePathname('/about', lang)}
-    class={cn(
-      rainbowButtonVariants({ size: 'default' }),
-      'home-section-more rounded-xl font-medium shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]',
-    )}
-  >
-    <span>{t('HomeXpViewAbout')}</span>
-    <span aria-hidden="true">→</span>
-  </a> -->
+  </ol>
+  <a class="home-section-more home-link inline-flex" href={localizePathname('/about', lang)}>
+    {t('HomeXpViewAbout')} <span aria-hidden="true">→</span>
+  </a>
 </section>

@@ -3,6 +3,8 @@ import {
   type ContentCollection,
   type ContentLanguage,
   contentCollections,
+  englishFragments,
+  resolveContentPublicPath,
 } from '../config/content-collections';
 
 export interface ContentTarget {
@@ -22,16 +24,6 @@ function assertSlug(slug: string): void {
   }
 }
 
-/** Astro collection entry.id 到公开路径的唯一映射。 */
-export function resolveContentPublicPath(
-  collection: ContentCollection,
-  lang: ContentLanguage,
-  entryId: string,
-): string {
-  const routeId = collection === 'blog' && lang === 'zh' ? entryId.replace(/-zh$/, '') : entryId;
-  return `${contentCollections[collection].route[lang]}/${routeId}`;
-}
-
 /** 新建文章的 slug 指最终 URL 尾段；中文 Blog 的 -zh 只加在文件名。 */
 export function resolveNewContentTarget(input: {
   collection: ContentCollection;
@@ -45,15 +37,21 @@ export function resolveNewContentTarget(input: {
   const extension = `.${input.format ?? definition.defaultExtension.slice(1)}` as '.md' | '.mdx';
   if (!(definition.extensions as readonly string[]).includes(extension))
     throw new Error('该集合不支持此文件格式');
-  const entryId =
-    input.collection === 'blog' && input.lang === 'zh' ? `${input.slug}-zh` : input.slug;
+  const slug =
+    input.collection === 'stories' && /^(?:fragment|fragments-en)$/.test(input.slug)
+      ? englishFragments.slug
+      : input.slug;
+  let entryId = slug;
+  if (input.collection === 'blog' && input.lang === 'zh') entryId = `${slug}-zh`;
+  if (input.collection === 'stories' && input.lang === 'en' && slug === englishFragments.slug)
+    entryId = englishFragments.entryId;
   const path = `${definition.directory}/${entryId}${extension}`;
   const publicPath = resolveContentPublicPath(input.collection, input.lang, entryId);
   return {
     collection: input.collection,
     lang: input.lang,
     format: extension.slice(1) as 'md' | 'mdx',
-    slug: input.slug,
+    slug,
     path,
     entryId,
     publicPath,

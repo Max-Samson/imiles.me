@@ -175,7 +175,11 @@ export function screenshotRoute(scope: 'public' | 'admin') {
     GET: async (ctx, route) => {
       if (scope === 'admin') await authorizeAdmin(route.request, ctx.env, 'admin:read');
       const id = entityIdSchema.parse(route.params.id);
-      return createFriendLinks(ctx.env).screenshot(id, scope);
+      return createFriendLinks(ctx.env).screenshot(
+        id,
+        scope,
+        route.request.headers.get('If-None-Match'),
+      );
     },
   });
 }

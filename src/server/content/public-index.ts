@@ -1,5 +1,10 @@
 import { getCollection } from 'astro:content';
-import { resolveContentPublicPath } from '@/lib/content-routing';
+import {
+  englishFragments,
+  isRetiredStoryPath,
+  resolveContentPublicPath,
+} from '@/config/content-collections';
+import { getContentUpdatedDate } from '@/lib/content-dates';
 import type { Locale } from '@/lib/i18n';
 import { normalizeTags } from '@/lib/tags';
 import { getServerEnv } from '../env';
@@ -32,7 +37,15 @@ function parseTags(value: string): string[] {
 export async function getPublicContentEntries(
   locals: Partial<App.Locals>,
   collection: PublicCollection,
-  lang?: Locale,
+  {
+    lang,
+    requireComplete = false,
+    includeBody = true,
+  }: {
+    lang?: Locale;
+    requireComplete?: boolean;
+    includeBody?: boolean;
+  } = {},
 ): Promise<PublicContentEntry[]> {
   const entries = new Map<string, PublicContentEntry>();
 
@@ -51,7 +64,7 @@ export async function getPublicContentEntries(
         pubDate: post.data.pubDate,
         updatedDate: post.data.updatedDate,
         tags: post.data.tags,
-        body: post.body ?? '',
+        body: includeBody ? (post.body ?? '') : '',
         heroImage:
           collection === 'blog'
             ? 'heroImage' in post.data
@@ -60,30 +73,60 @@ export async function getPublicContentEntries(
             : undefined,
       });
     }
-  } catch {
+  } catch (error) {
+    if (requireComplete) throw error;
     // Keep D1 content available if the bundled collection cannot be read.
   }
 
   try {
     const env = getServerEnv(locals);
-    const dbPosts = await contentReadRepository(env).listPublished(collection, lang);
+    const dbPosts = env.DB
+      ? await contentReadRepository(env).listPublishedSummary(collection, { lang, includeBody })
+      : [];
+    const hasCanonicalFragments = dbPosts.some(
+      (post) => post.publicPath === englishFragments.canonicalPath,
+    );
     for (const post of dbPosts) {
-      entries.set(post.publicPath, {
+      const fromFormerPath =
+        collection === 'stories' && post.publicPath === englishFragments.formerPath;
+      if (fromFormerPath ? hasCanonicalFragments : isRetiredStoryPath(post.publicPath)) continue;
+      const publicPath = fromFormerPath ? englishFragments.canonicalPath : post.publicPath;
+      entries.set(publicPath, {
         id: post.slug,
-        publicPath: post.publicPath,
+        publicPath,
         lang: post.lang,
         title: post.title,
         description: post.description ?? '',
         pubDate: new Date(post.pubDate),
-        updatedDate: new Date(post.updatedDate ?? post.updatedAt),
+        updatedDate: getContentUpdatedDate(
+          new Date(post.pubDate),
+          new Date(post.updatedDate ?? post.updatedAt),
+        ),
         tags: parseTags(post.tags),
-        body: post.contentRaw,
+        body: 'contentRaw' in post && typeof post.contentRaw === 'string' ? post.contentRaw : '',
         heroImage: post.heroImage ?? undefined,
       });
     }
-  } catch {
+  } catch (error) {
+    if (requireComplete) throw error;
     // Preserve bundled content when D1 is temporarily unavailable.
   }
 
   return Array.from(entries.values()).sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+}
+
+/** A transient source failure must not publish a sitemap or feed that appears to remove pages. */
+export async function getDiscoveryEntries(locals: App.Locals) {
+  try {
+    return await Promise.all([
+      getPublicContentEntries(locals, 'blog', { requireComplete: true, includeBody: false }),
+      getPublicContentEntries(locals, 'stories', { requireComplete: true, includeBody: false }),
+    ]);
+  } catch (error) {
+    console.error('Public content discovery unavailable', error);
+    return new Response(null, {
+      status: 503,
+      headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' },
+    });
+  }
 }

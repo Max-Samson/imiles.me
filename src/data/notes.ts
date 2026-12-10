@@ -33,12 +33,16 @@ export interface ResearchItem {
 export interface NotePicItems {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
   caption?: string;
 }
 
 const NotePicItems: NotePicItems[] = [
   {
-    src: '/images/note/javascript-package-managers-comparison.png',
+    src: '/images/note/javascript-package-managers-comparison.webp',
+    width: 1536,
+    height: 1024,
     alt: 'javascript-package-managers-comparison',
     caption: 'javascript-package-managers-comparison',
   },

@@ -1,9 +1,11 @@
+import { freshContentCache } from '@/lib/content-dates';
 import { generateEntityId } from '../db/schema/common';
 import type { FriendLinkStatus } from '../db/schema/friend-links';
 import { ConflictError, InternalServerError, NotFoundError } from '../errors';
 import { createImageService } from '../media/image-service';
 import { sha256 } from '../security/hash';
 import type { ObjectStorage } from '../storage';
+import { formatEtag, matchesEtag } from '../types/etag';
 import type { FriendLinkRepository } from './repository';
 import type { Submission } from './upload';
 import { canonicalizeUrl, type ReviewAction } from './validation';
@@ -126,7 +128,7 @@ export function friendLinkService(repo: FriendLinkRepository, images: ObjectStor
         url: deleted.canonicalUrl,
       };
     },
-    async screenshot(id: string, scope: ScreenshotScope) {
+    async screenshot(id: string, scope: ScreenshotScope, ifNoneMatch?: string | null) {
       const row = await repo.detail(id);
       if (
         (scope === 'public' && row.status !== 'active') ||
@@ -136,12 +138,24 @@ export function friendLinkService(repo: FriendLinkRepository, images: ObjectStor
         throw new NotFoundError();
       if (!row.screenshotBytes || !row.screenshotSha256)
         throw new InternalServerError('图片元信息不完整');
-      return imageService.read({
+      const publicHeaders =
+        scope === 'public'
+          ? { 'Cache-Control': freshContentCache, ETag: formatEtag(row.screenshotSha256) }
+          : undefined;
+      if (publicHeaders && ifNoneMatch && matchesEtag(ifNoneMatch, publicHeaders.ETag)) {
+        return new Response(null, { status: 304, headers: publicHeaders });
+      }
+      const response = await imageService.read({
         key: row.screenshotKey,
         mime: row.screenshotMime,
         size: row.screenshotBytes,
         hash: row.screenshotSha256,
       });
+      if (publicHeaders) {
+        for (const [name, value] of Object.entries(publicHeaders))
+          response.headers.set(name, value);
+      }
+      return response;
     },
     async cleanup(cursor?: string) {
       const now = Date.now();

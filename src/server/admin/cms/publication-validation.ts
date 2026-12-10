@@ -1,6 +1,8 @@
 import remarkMdx from 'remark-mdx';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
+import imageAliases from '../../../config/public-image-aliases.json';
+import { getContentUpdatedDate } from '../../../lib/content-dates';
 import { collectContentImages } from '../../../lib/content-images';
 import { parseSourceDocument, type SourceDocument } from '../../../lib/content-source';
 import type { CmsDraft } from '../../db/schema/cms';
@@ -31,6 +33,12 @@ export function preparePublication(draft: CmsDraft): { source: string; assetPath
   if (!validDate(fields.pubDate)) issues.push('pubDate 必须是有效日期');
   if (fields.updatedDate !== undefined && !validDate(fields.updatedDate))
     issues.push('updatedDate 必须是有效日期');
+  else if (
+    fields.updatedDate !== undefined &&
+    validDate(fields.pubDate) &&
+    !getContentUpdatedDate(new Date(String(fields.pubDate)), new Date(String(fields.updatedDate)))
+  )
+    issues.push('updatedDate 不能早于 pubDate');
   if (!Array.isArray(fields.tags) || fields.tags.some((tag) => typeof tag !== 'string'))
     issues.push('tags 必须是字符串数组');
   if (fields.lang !== undefined && fields.lang !== draft.lang)
@@ -68,7 +76,7 @@ export function preparePublication(draft: CmsDraft): { source: string; assetPath
     if (!url.startsWith('/images/') || url.includes('..') || /[?#\\]/.test(url)) {
       throw new ValidationError('文章图片必须引用公开 /images/ 路径；请先完成受控上传');
     }
-    assets.add(`public${url}`);
+    assets.add(`public${imageAliases[url as keyof typeof imageAliases] ?? url}`);
   };
   const walk = (node: AstNode) => {
     if (

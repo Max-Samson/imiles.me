@@ -1,6 +1,6 @@
 import type { Locale } from '@/lib/i18n';
 
-const romeCoverImage = 'https://romeos.cc/public-og-20260825.jpg';
+const romeCoverImage = '/images/projects/rome-cover.jpg';
 
 /** 项目状态:进行中 / 已完结 / 开发中 / 已归档 */
 export type ProjectStatus = 'active' | 'completed' | 'wip' | 'archived';
@@ -34,7 +34,14 @@ export interface TerminalDemoConfig {
 /** 图片墙演示配置(kind: 'image') */
 export interface ImageShowcaseConfig {
   kind: 'image';
-  images: { src: string; alt: string; caption?: string; fit?: 'cover' | 'contain' }[];
+  images: {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+    caption?: string;
+    fit?: 'cover' | 'contain';
+  }[];
 }
 
 /** 活体组件演示配置(kind: 'live') — componentSlug 对应 LiveComponentDemo 内部注册表 */
@@ -437,6 +444,8 @@ export const projects: Project[] = [
       images: [
         {
           src: romeCoverImage,
+          width: 1200,
+          height: 630,
           alt: 'Official Rome OS artwork with the Rome logo and a grid of app icons.',
           fit: 'contain',
         },
@@ -463,6 +472,8 @@ export const projects: Project[] = [
           images: [
             {
               src: romeCoverImage,
+              width: 1200,
+              height: 630,
               alt: 'Rome OS 官网配图，展示 Rome 标识和应用图标。',
               fit: 'contain',
             },
@@ -606,6 +617,12 @@ export function localizeProject(project: Project, locale: Locale = 'en'): Projec
 
 export function getProjects(locale: Locale = 'en'): Project[] {
   return projects.map((project) => localizeProject(project, locale));
+}
+
+export function getProjectStaticPaths() {
+  return projects
+    .filter((project) => project.hasDetailPage)
+    .map((project) => ({ params: { slug: project.slug } }));
 }
 
 export function getProject(slug: string, locale: Locale = 'en'): Project | undefined {

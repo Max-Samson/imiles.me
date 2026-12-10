@@ -1,6 +1,5 @@
 ---
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { locales, stripLocaleFromPathname, type Locale } from '@/lib/i18n';
+import { locales, localizePathname, stripLocaleFromPathname, type Locale } from '@/lib/i18n';
 
 const currentLocale = (Astro.currentLocale ?? 'en') as Locale;
 const currentPath = stripLocaleFromPathname(Astro.url.pathname);
@@ -10,7 +9,7 @@ const showSwitcher = locales.length > 1;
 
 const alternateLocale: Locale = currentLocale === 'zh' ? 'en' : 'zh';
 const alternateLabel = alternateLocale === 'zh' ? '中文' : 'EN';
-const targetHref = getRelativeLocaleUrl(alternateLocale, currentPath);
+const targetHref = localizePathname(currentPath, alternateLocale);
 ---
 
 {

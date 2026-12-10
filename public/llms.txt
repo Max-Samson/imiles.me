@@ -21,7 +21,7 @@ Official links:
 - Blog: https://imiles.me/blog
 - Chinese blog: https://imiles.me/zh/blog
 - Projects index: https://imiles.me/projects
-- Notes index: https://imiles.me/notes
+- Notes index: https://imiles.me/zh/notes
 - Stories index: https://imiles.me/stories
 - GitHub: https://github.com/Max-Samson
 - X: https://x.com/y7732772614744
@@ -102,38 +102,31 @@ The initial submission carried 22 configurable props — particle counts, color,
 Yeom-JinHo also flagged the prop surface: 22 props is the highest count in the Magic UI registry, and any prop published becomes a breaking-change boundary. Several could be collapsed — background and zIndex are reachable via the style prop; the three raw projection parameters had combinations that produced a near-zero denominator in the perspective divide. After I committed to revising, the reviewer pushed seven small follow-up commits directly to the branch: the reduced-motion fix using a staticDirty flag so the rAF loop keeps running without repainting on every frame; the bi-directional respawn so negative drift falls instead of draining; colorRef so theme switches repaint in place without rebuilding the field; and theme-aware default colors in the plain demo. The three projection parameters were collapsed into a single 0–1 depth knob backed by deriveProjection(), which maps the scalar to safe fov/perspectiveDistance/depthRange values with a guaranteed positive denominator. The final API is six props. The component merged on Sep 4, 2026.
 - Keywords: React, TypeScript, Canvas 2D
 
-## English Projects
+## Chinese Projects
 
 ### MTimer
-- URL: https://imiles.me/projects/mtimer
-- Description: MTimer is a cross-platform desktop focus app built around the Pomodoro Technique. It packages a Go backend and Vue 3 frontend into a native desktop experience with Wails, combining standard Pomodoro and custom focus modes, task management, focus session history, white noise and background music, analytics dashboards, and an AI planning assistant that can connect to DeepSeek or any OpenAI-compatible API. SQLite stores tasks, sessions, daily stats, and event stats, while Pinia coordinates timer, task, and settings state on the frontend and ECharts powers the visual reports.
+- URL: https://imiles.me/zh/projects/mtimer
+- Description: MTimer 是一个围绕番茄工作法构建的跨平台桌面专注工具。项目使用 Wails 将 Go 后端与 Vue 3 前端打包为原生桌面应用，提供番茄/自定义双专注模式、任务清单、专注会话记录、白噪音与背景音乐、统计可视化，以及可接入 DeepSeek 或自定义 OpenAI-compatible API 的 AI 时间规划助手。后端通过 SQLite 保存任务、会话、每日统计与事件统计，并在会话完成时用事务同步更新统计数据；前端用 Pinia 管理计时器、任务和设置状态，用 ECharts 展示每日汇总、番茄趋势、任务完成率与时段分布。
 - Keywords: Go, Wails, Vue 3, TypeScript, SQLite, ECharts, Tailwind CSS, Vite
 
 ### dsh-usage-chart
-- URL: https://imiles.me/projects/dsh-usage-chart
-- Description: dsh-usage-chart is an open-source usage, cost, and account-balance dashboard plugin engineered for DeepSeek Harness (DSH) Web. It mounts an active metric indicator directly below the conversation composer and unfolds into an interactive, zero-dependency SVG chart dashboard. The plugin tracks input (uncached and cache-hit) and output tokens, context pressure, and DeepSeek account balance in real time. It calculates costs using official dual-currency (CNY / USD) list prices across peak and off-peak billing tiers without inaccurate FX conversions, supports custom pricing.json overrides, and provides detailed per-round attribution for duration, TTFT, TPS, cost anomalies, and compaction diagnostics.
+- URL: https://imiles.me/zh/projects/dsh-usage-chart
+- Description: dsh-usage-chart 是专为 DeepSeek Harness (DSH) Web 设计的高性能用量、成本与账户余额监控插件。它在输入框下方嵌入紧凑的实时指标指示器，并支持展开零依赖手绘 SVG 用量可视化面板。插件直接消费官方 adapter 投影数据，精准展示未命中/命中输入 Token、输出 Token、缓存命中率与上下文占用；内置官方高峰/空闲双时段刊例价，支持 CNY/USD 双币种直接计费与 pricing.json 覆盖；提供逐轮耗时、TTFT、TPS、成本突增异常标记、输入来源归因（人工/Agent/续跑）以及上下文构成与折叠压缩诊断，余额查询直连官方接口并由宿主安全代理。
 - Keywords: TypeScript, React 18, Cordis, Node.js, esbuild, SVG
 
 ### Rome OS
-- URL: https://imiles.me/projects/rome
-- Description: Rome is an open-source operating system for recursive agents. People guide the work while agents use tools, retain context, and build capabilities that can be reused on future tasks. A one-time request can become a saved workflow, a recurring routine, or an app with its own interface and data.
+- URL: https://imiles.me/zh/projects/rome
+- Description: Rome 是面向递归式 AI Agent 的开源操作系统。人在协作中给出目标和反馈，Agent 使用工具、保留上下文，并把验证过的能力复用到后续任务中。一次性的需求可以演变成可重复执行的工作流、定时例程，或拥有独立界面和数据的应用。
 - Keywords: TypeScript, Node.js 24+, pnpm, React, Docker Compose
 
 ### Floating 3D Particles
-- URL: https://imiles.me/projects/floating-3d-particles
-- Description: Floating 3D Particles started as an observation: the particle field behind GitMind's hero section had a quality that most canvas backgrounds lack — genuine depth. Particles near the viewer appeared larger and brighter; those far away shrank and faded. The effect used no WebGL, no Three.js, just a Canvas 2D context and a single perspective-divide formula. I rebuilt it from scratch as a self-contained React component and opened PR #1002 against Magic UI on Aug 17, 2026.
+- URL: https://imiles.me/zh/projects/floating-3d-particles
+- Description: Floating 3D Particles 的起点是一个观察：GitMind 官网 hero 区域的粒子场有一种大多数 canvas 背景所缺少的质感——真实的景深。靠近观察者的粒子更大更亮，远处的粒子缩小并褪色。这个效果不使用 WebGL，不依赖 Three.js，只有 Canvas 2D 和一个透视除法公式。我从零重写了这个效果，封装成独立的 React 组件，于 2026 年 8 月 17 日向 Magic UI 提交了 PR #1002。
 
-The initial submission carried 22 configurable props — particle counts, color, size and opacity ranges, rotation and float speeds, raw perspective parameters (fov, perspectiveDistance, depthRange), mouse interaction, DPI scaling, and visibility hooks. Reviewer Yeom-JinHo ran it locally and found three bugs that did not surface in demos. First: with prefers-reduced-motion enabled, the component rendered a blank canvas on every frame. The reduced-motion branch drew one static frame and stopped re-queuing rAF; ResizeObserver then fired its mandatory initial callback, reassigned canvas.width — which clears the bitmap — and the canvas stayed empty for the lifetime of the component, with zero painted pixels against the ~37,000 in the normal path. Second: a negative drift value (particles falling instead of rising) drained the particle field entirely, because only the top boundary triggered a respawn. Third: color lived in the useEffect dependency array, so every theme switch tore down the animation loop and respawned all 400 particles.
+初版提交包含 22 个可配置 prop——粒子数量、颜色、大小和透明度范围、旋转与漂浮速度、原始透视参数（fov、perspectiveDistance、depthRange）、鼠标交互、DPI 缩放和可见性钩子。审查者 Yeom-JinHo 在本地运行后发现了三个在演示中没有暴露的 bug。第一：开启 prefers-reduced-motion 时，组件在每帧都渲染出空白 canvas——reduced-motion 分支绘制一帧静态画面后停止了 rAF 循环，ResizeObserver 随即触发初始回调，重新赋值 canvas.width 清空位图，此后 canvas 在组件生命周期内始终为空，绘制像素数为 0，而正常路径约有 37,000 个。第二：负值 drift（粒子向下漂落）会悄悄抽空整个粒子场，因为只有顶部边界触发了重生逻辑。第三：color 在 useEffect 依赖数组里，每次主题切换都会销毁动画循环并重新生成全部 400 个粒子。
 
-Yeom-JinHo also flagged the prop surface: 22 props is the highest count in the Magic UI registry, and any prop published becomes a breaking-change boundary. Several could be collapsed — background and zIndex are reachable via the style prop; the three raw projection parameters had combinations that produced a near-zero denominator in the perspective divide. After I committed to revising, the reviewer pushed seven small follow-up commits directly to the branch: the reduced-motion fix using a staticDirty flag so the rAF loop keeps running without repainting on every frame; the bi-directional respawn so negative drift falls instead of draining; colorRef so theme switches repaint in place without rebuilding the field; and theme-aware default colors in the plain demo. The three projection parameters were collapsed into a single 0–1 depth knob backed by deriveProjection(), which maps the scalar to safe fov/perspectiveDistance/depthRange values with a guaranteed positive denominator. The final API is six props. The component merged on Sep 4, 2026.
+Yeom-JinHo 还指出了 prop 数量问题：22 个 prop 是 Magic UI registry 中最多的，任何已发布的 prop 都构成破坏性变更边界；background 和 zIndex 可以通过 style 传入；三个原始透视参数存在使投影分母趋近于零的组合。在我承诺修订后，审查者直接向分支推送了 7 个小提交：用 staticDirty 标志修复 reduced-motion（rAF 循环继续运行，只在画面真正失效时重绘）；双向边界重生修复负 drift 下的粒子场流失；colorRef 让主题切换就地重绘而非重建粒子场；plain demo 加入主题感知默认色。三个透视参数被收敛为单一的 0–1 depth 旋钮，由 deriveProjection() 派生出保证分母为正的安全值。最终 API 只有六个 prop。组件于 2026 年 9 月 4 日合并。
 - Keywords: React, TypeScript, Canvas 2D
-
-## English Notes
-
-### Bun、pnpm、npm、Yarn 全面对比学习笔记
-- URL: https://imiles.me/notes/javascript-package-managers-comparison
-- Description: 这篇笔记梳理 npm、Yarn、pnpm 与 Bun 的演进脉络：npm 作为 Node.js 官方标准解决基础依赖安装；Yarn 推动锁文件、并行下载和缓存能力；pnpm 通过内容寻址存储、硬链接、符号链接与严格依赖管理，解决磁盘浪费和幽灵依赖；Bun 则把运行时、包管理、构建和测试整合成一体化工具链。结论是：小项目优先 npm，现代企业项目和 Monorepo 优先 pnpm + Node.js，老项目继续沿用 Yarn，新工具、脚本和 Serverless 场景可渐进尝试 Bun。
-- Keywords: javascript, package-manager, nodejs, pnpm, bun, monorepo
 
 ## Chinese Notes
 

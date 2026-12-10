@@ -66,3 +66,6 @@ jobs:
           test -s .astro/release-build.json
           test -s .astro/build-server-audit.json
           test -s .astro/build-client-audit.json
+
+      - name: 公开页面与 SEO 回归检查
+        run: node scripts/check-public-seo.mjs

@@ -13,7 +13,9 @@ tags: ["Nuxt 4", "Nitro", "Cloudflare Workers", "D1 / Drizzle ORM", "Queues & Cr
 tagsZh: ["Nuxt 4 全栈", "Nitro", "Cloudflare Workers", "D1 / Drizzle ORM", "Queues & Cron", "Stripe 支付", "SSE 流式"]
 ---
 
-<div data-lang="en">
+import ExperienceLanguage from '@/components/home/ExperienceLanguage.astro';
+
+<ExperienceLanguage lang="en">
 Leading end-to-end full-stack delivery for AI products across frontend architecture, Cloudflare edge services, async pipelines, payments, and internal tooling:
 
 - **[AskSoul.me](https://asksoul.me/en)** (4-language AI assessment & content platform: EN, JA, ZH-Hans, ZH-Hant):
@@ -21,9 +23,9 @@ Leading end-to-end full-stack delivery for AI products across frontend architect
   - **D1 Query Optimization & AI Citation Validation**: Eliminated N+1 snapshot reads spotted in D1 Insights via SQL `JOIN`s, collapsing recommendation lists and per-locale Sitemaps into single queries. Integrated the company AI gateway with prompt versioning, primary/fallback models, server-side calculations, and section-level citation verification with partial retries.
   - **Async Queues & Lease-Checked Recovery**: Decoupled long report generation from checkout callbacks into a dedicated Cloudflare Queue with SSE progress streaming and a per-minute Cron recovery worker that verifies task leases before writing back.
   - **Stripe Checkout, SEO & Admin Workbench**: Built Stripe Checkout with fixed bundle pricing, webhook signature verification, per-chapter authorization, prepaid quizzes saved for later completion, verified-email guest order recovery, and Browser Rendering PDF export. Verified 130 URLs across 4 locales and built an operations workbench featuring 6-template AI drafting and USD net-revenue analytics.
-</div>
+</ExperienceLanguage>
 
-<div data-lang="zh">
+<ExperienceLanguage lang="zh">
 端到端主导 AI 产品的全栈研发与上线运维，贯通前端架构、Cloudflare 边缘服务、异步任务、支付交付与运营后台：
 
 - **[AskSoul.me](https://asksoul.me)**（多语言 AI 测评与内容平台 —— 简中 / 繁中 / 英语 / 日语）：
@@ -31,4 +33,4 @@ Leading end-to-end full-stack delivery for AI products across frontend architect
   - **D1 查询优化与 AI 引用校验**：通过 D1 Insights 排查出文章快照高频 N+1 读取，改用 SQL `JOIN` 关联当前发布版本，将推荐列表与单语言 Sitemap 读取各收敛为一条 SQL；对接公司 AI 网关管理提示词版本与主备模型，服务端计算基础数据并逐项校验章节引用依据，支持仅补全缺失/无效字段的局部重试。
   - **异步队列与故障恢复**：将长报告生成移出支付回调，使用独立 Cloudflare Queue 配合 SSE 推送进度，并以每分钟 Cron 巡检待恢复任务、写回前校验租约，防止超时旧任务覆盖新结果。
   - **Stripe 支付、多语言 SEO 与运营后台**：接入 Stripe Checkout（固定组合报价、Webhook 验签分章节授权、预付稍后答题、游客凭已验证付款邮箱找回订单、Browser Rendering 按权限导出 PDF）；逐页核验四语 130 个 URL 的 200 状态、canonical 与 Sitemap 收录，并搭建 6 类模板 AI 初稿工作台、订单管理与美元净额销售看板。
-</div>
+</ExperienceLanguage>

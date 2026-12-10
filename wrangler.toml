@@ -12,6 +12,7 @@ custom_domain = true
 [assets]
 directory = "./dist"
 binding = "ASSETS"
+html_handling = "drop-trailing-slash"
 
 # ----------------------------------------------------
 # 非敏感元数据变量 (明文，无安全风险，可安全进入 git)

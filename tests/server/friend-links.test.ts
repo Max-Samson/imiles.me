@@ -36,11 +36,13 @@ after(async () => {
 });
 function memoryImages() {
   const files = new Map<string, Uint8Array<ArrayBuffer>>();
+  let reads = 0;
   const images: ObjectStorage = {
     async put(key, image) {
       files.set(key, image.bytes);
     },
     async get(key) {
+      reads++;
       const image = files.get(key);
       if (!image) throw new Error('missing');
       return image;
@@ -54,7 +56,7 @@ function memoryImages() {
       };
     },
   };
-  return { files, images };
+  return { files, images, readCount: () => reads };
 }
 const input = (suffix: string, screenshot?: Screenshot) => ({
   url: `https://${suffix}.real-blog.net/`,
@@ -211,7 +213,7 @@ test('图片审核门禁、摘要验证与拒绝/孤立对象清理', async () =
       .toBuffer(),
   );
   const image = await validateScreenshot(bytes, 'image/png');
-  const { images, files } = memoryImages();
+  const { images, files, readCount } = memoryImages();
   const service = friendLinkService(repo, images);
   const row = await service.submit(input('images', image), crypto.randomUUID(), noVerify);
   await assert.rejects(service.screenshot(row.id, 'public'), { code: 'NOT_FOUND' });
@@ -220,9 +222,23 @@ test('图片审核门禁、摘要验证与拒绝/孤立对象清理', async () =
     'no-store',
   );
   await repo.transition(row.id, 'approve', 1, 'owner');
-  assert.equal((await service.screenshot(row.id, 'public')).status, 200);
+  const published = await service.screenshot(row.id, 'public');
+  assert.equal(published.status, 200);
+  assert.equal(published.headers.get('Cache-Control'), 'public, no-cache, must-revalidate');
+  const etag = published.headers.get('ETag');
+  assert.equal(etag, `"${image.hash}"`);
+  const previousReads = readCount();
+  const unchanged = await service.screenshot(row.id, 'public', `W/${etag}`);
+  assert.equal(unchanged.status, 304);
+  assert.equal(unchanged.headers.get('ETag'), etag);
+  assert.equal(unchanged.body, null);
+  assert.equal(readCount(), previousReads);
+  const admin = await service.screenshot(row.id, 'admin', etag);
+  assert.equal(admin.status, 200);
+  assert.equal(admin.headers.get('Cache-Control'), 'no-store');
+  assert.equal(admin.headers.get('ETag'), null);
   await repo.transition(row.id, 'hide', 2, 'owner');
-  await assert.rejects(service.screenshot(row.id, 'public'), { code: 'NOT_FOUND' });
+  await assert.rejects(service.screenshot(row.id, 'public', etag), { code: 'NOT_FOUND' });
   const rejected = await service.submit(
     input('reject-image', image),
     crypto.randomUUID(),

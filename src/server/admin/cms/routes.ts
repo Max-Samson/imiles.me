@@ -274,9 +274,6 @@ export const cmsDeletionDetailRoute = defineRestRoute({
   },
 });
 
-/** @deprecated 旧名称兼容别名，推荐使用 cmsRepositoryRoute */
-export const cmsGitRoute = cmsRepositoryRoute;
-
 export const cmsSessionRoute = defineRestRoute({
   GET: async ({ env }, route) => {
     const session = await getAdminAccess(route.request, env);

@@ -14,6 +14,7 @@ interface ResearchCardProps {
 }
 
 export default function ResearchCard({ item, index, lang }: ResearchCardProps) {
+  const cover = item.notePicItems?.[index] ?? item.notePicItems?.[0];
   const detailHref = item.hasDetailPage ? localizePathname(`/notes/${item.slug}`, lang) : undefined;
 
   return (
@@ -55,7 +56,7 @@ export default function ResearchCard({ item, index, lang }: ResearchCardProps) {
       </div>
       <div className="note-content pointer-events-none relative z-10 flex flex-col gap-6 md:flex-row md:items-center">
         <div className="note-text w-full md:w-2/3">
-          <h3 className="mb-1 text-lg font-semibold text-foreground">{item.title}</h3>
+          <h2 className="mb-1 text-lg font-semibold text-foreground">{item.title}</h2>
           <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
           <div className="mb-4 flex flex-wrap gap-1.5">
             {item.tags.map((tag) => (
@@ -102,13 +103,18 @@ export default function ResearchCard({ item, index, lang }: ResearchCardProps) {
             </a> */}
           </div>
         </div>
-        <PixelImage
-          src={item.notePicItems?.[index]?.src || ''}
-          grayscaleAnimation={false}
-          grid="8x8"
-          pixelFadeInDuration={1500}
-          className="h-52 w-52 md:h-58 md:w-58 note-pic w-full md:w-1/3"
-        />
+        {cover && (
+          <PixelImage
+            src={cover.src}
+            alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
+            grayscaleAnimation={false}
+            grid="8x8"
+            pixelFadeInDuration={1500}
+            className="h-52 w-52 md:h-58 md:w-58 note-pic w-full md:w-1/3"
+          />
+        )}
       </div>
     </motion.div>
   );

@@ -1,59 +1,9 @@
 ---
-export const prerender = true;
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import ContentLightRaysBackground from '@/components/layout/ContentLightRaysBackground';
-import NoteHero from '@/components/note/NoteHero';
-import MarqueeImage from '@/components/note/MarqueeImage';
-import FeatureGrid from '@/components/common/FeatureGrid';
-import TechStackGrid from '@/components/common/TechStackGrid';
-import { research, getResearchItem } from '@/data/notes';
-import { getLocaleFromPathname, localizePathname } from '@/lib/i18n';
-import { getNoteSchema } from '@/lib/seo';
+import { getResearchItem } from '@/data/notes';
 
-export function getStaticPaths() {
-  return research
-    .filter((r) => r.hasDetailPage)
-    .map((r) => ({ params: { slug: r.slug } }));
+const slug = Astro.params.slug;
+if (!slug || !getResearchItem(slug)?.hasDetailPage) {
+  return new Response(null, { status: 404 });
 }
-
-const lang = getLocaleFromPathname(Astro.url.pathname);
-
-const { slug } = Astro.params;
-const item = getResearchItem(slug!);
-
-if (!item) {
-  return Astro.redirect('/notes');
-}
+return Astro.redirect(`/zh/notes/${slug}${Astro.url.search}`, 308);
 ---
-
-<BaseLayout
-  title={`${item.title} | Miles`}
-  description={item.tagline}
-  ogImage={item.notePicItems?.[0]?.src}
-  structuredData={lang === 'zh' ? [getNoteSchema(item, lang)] : []}
-  alternateLocales={['zh']}
-  noindex={lang === 'en'}
->
-  <main class="relative isolate min-h-screen overflow-hidden pb-16">
-    <ContentLightRaysBackground client:idle />
-
-    <NoteHero
-      item={item}
-      backHref={localizePathname('/notes', lang)}
-      backLabel="src/notes"
-      client:load
-    />
-
-    <section class="container mx-auto px-4 py-12">
-      <h2 class="mb-4 text-2xl font-bold">Overview</h2>
-      <p class="max-w-3xl leading-relaxed text-muted-foreground">
-        {item.description}
-      </p>
-    </section>
-
-    {item.demo?.kind === 'image' && <MarqueeImage images={item.demo.images} client:visible />}
-
-    {item.features && <FeatureGrid features={item.features} client:visible />}
-    {item.detailTech && <TechStackGrid tech={item.detailTech} client:visible />}
-  </main>
-</BaseLayout>

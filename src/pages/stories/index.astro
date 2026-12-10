@@ -1,4 +1,6 @@
 ---
+import { getSectionSeo } from '@/lib/seo';
+import { freshContentCache } from '@/lib/content-dates';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { calculateReadTime } from '@/lib/readTime';
 import ContentFlickeringBackground from '@/components/layout/ContentFlickeringBackground';
@@ -13,19 +15,19 @@ import { getPublicContentEntries } from '@/server/content/public-index';
 const lang = getLocaleFromPathname(Astro.url.pathname);
 const { t } = useTranslations(lang);
 
-const sortedStories = await getPublicContentEntries(Astro.locals, 'stories', lang);
+const sortedStories = await getPublicContentEntries(Astro.locals, 'stories', { lang });
 
 Astro.response.headers.set(
   'Cache-Control',
-  'public, max-age=60, s-maxage=300, stale-while-revalidate=1800',
+  freshContentCache,
 );
 ---
 
-<BaseLayout title={t('PagestoriesTitle', { site: 'Miles' })} description={t('PageStoriesDescription')}>
+<BaseLayout collectionItems={sortedStories.map((entry) => ({ name: entry.title, path: entry.publicPath }))} {...getSectionSeo('stories', lang)}>
   <div class="relative min-h-screen isolate overflow-hidden">
     <ContentFlickeringBackground client:idle />
 
-    <main class="container mx-auto px-4 pt-24 pb-16 relative z-10">
+    <div class="container mx-auto px-4 pt-24 pb-16 relative z-10">
       <h1 class="mb-2 text-4xl font-bold tracking-tight text-foreground/90">{t('Headerstories')}</h1>
       <p class="mb-8 max-w-2xl text-muted-foreground">{t('PageStoriesDescription')}</p>
       <div class="flex flex-col gap-6">
@@ -44,14 +46,14 @@ Astro.response.headers.set(
                   </h2>
                   <p class="mt-2 text-muted-foreground">{story.description}</p>
                   <div class="mt-2 flex flex-col gap-1 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-2">
-                    <time>{formatDate(story.pubDate, lang)}</time>
+                    <time datetime={story.pubDate.toISOString()}>{formatDate(story.pubDate, lang)}</time>
                     <span class="hidden sm:inline">|</span>
                     <span>{calculateReadTime(story.body).text}</span>
                   </div>
                   {
                     story.updatedDate && (
                       <div class="mt-1 text-xs text-muted-foreground/70">
-                        {t('Labelupdated')}: <time>{formatDate(story.updatedDate, lang)}</time>
+                        {t('Labelupdated')}: <time datetime={story.updatedDate.toISOString()}>{formatDate(story.updatedDate, lang)}</time>
                       </div>
                     )
                   }
@@ -70,6 +72,6 @@ Astro.response.headers.set(
           ))
         }
       </div>
-    </main>
+    </div>
   </div>
 </BaseLayout>

@@ -83,24 +83,24 @@ export const en = {
   FooterCopyEmail: 'Copy Email',
   FooterEmailCopied: 'Copied!',
   PageHomeTitle: "Miles's Tech Blog and Digital Garden",
-  PageblogTitle: 'Blog - {site}',
-  PagestoriesTitle: 'Stories - {site}',
+  PageblogTitle: 'Frontend Engineering, Full-Stack Architecture & AI | {site}',
+  PagestoriesTitle: 'Short Fiction and Narrative Experiments | {site}',
   PageStoriesDescription:
     "Short fiction and narrative experiments from Miles, alongside the site's engineering writing.",
   PageDailyTitle: 'Notes - {site}',
-  PageAboutTitle: 'About - {site}',
-  PageProjectsTitle: 'Projects - {site}',
+  PageAboutTitle: '{site} | Full-Stack Web Engineer and Résumé',
+  PageProjectsTitle: 'Software Projects and Open-Source Contributions | {site}',
   PageHomeDescription:
     "Miles's bilingual tech blog and digital garden on frontend engineering, AI, full-stack building, project breakdowns, research notes, and long-form thinking.",
   PageBlogDescription:
-    'Bilingual essays and technical notes on frontend engineering, AI, full-stack development, critical thinking, and real-world project practice.',
+    'Read Miles’s notes on building web products, from frontend engineering and full-stack architecture to AI workflows, with more case studies in the Chinese edition.',
   PageAboutDescription:
-    "Background, engineering stack, work experience, and projects behind Miles's bilingual digital garden.",
+    'Meet Miles, a full-stack engineer working with Vue, Nuxt, and Cloudflare. Explore his work, education, open-source projects, résumé, and contact details.',
   PageProjectsDescription:
-    'Tools I’ve built and open-source projects I’ve contributed to. Explore the problems they solve, the design decisions, and how they work.',
+    'Explore MTimer, contributions to the DSH usage chart and Rome OS, and UI experiments. Each project explains what it does, how it works, and what Miles contributed.',
   PageNotesDescription:
     "Short notes, daily logs, and in-progress thoughts from Miles's personal digital garden.",
-  PageFriendsTitle: 'Friends - {site}',
+  PageFriendsTitle: 'Independent Blogs and Digital Gardens | {site}',
   PageFriendsDescription: 'Fellow travelers and digital neighbors across the open web.',
   FriendsEyebrow: 'FELLOW TRAVELERS · DIGITAL NEIGHBORS',
   FriendsHeroTitlePre: 'Independent Minds in the ',

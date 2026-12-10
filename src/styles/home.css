@@ -52,9 +52,6 @@
   flex-wrap: wrap;
   gap: 1rem 1.25rem;
 }
-#projects-section .home-section-heading {
-  scroll-margin-top: 2rem;
-}
 .home-eyebrow {
   font-size: 0.7rem;
   letter-spacing: 0.2em;
@@ -690,13 +687,6 @@ body:has(.home-page) footer {
   transform: translateX(2px);
 }
 
-/* Language-aware bilingual MDX blocks in experience timeline */
-html[lang="zh"] .home-xp-prose [data-lang="en"] {
-  display: none !important;
-}
-html:not([lang="zh"]) .home-xp-prose [data-lang="zh"] {
-  display: none !important;
-}
 /* Mobile: left border replaces spine line */
 @media (max-width: 767px) {
   .home-xp-right {

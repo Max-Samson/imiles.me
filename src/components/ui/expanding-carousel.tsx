@@ -19,6 +19,8 @@ export interface ExpandingCarouselImageSource {
   media?: string;
   type?: string;
   sizes?: string;
+  width?: number;
+  height?: number;
 }
 
 export interface ExpandingCarouselImage {
@@ -26,6 +28,8 @@ export interface ExpandingCarouselImage {
   alt: string;
   srcSet?: string;
   sizes?: string;
+  width?: number;
+  height?: number;
   /** Ordered picture sources. The browser uses the first supported, matching source. */
   sources?: ExpandingCarouselImageSource[];
   /** Explicit static preview override; otherwise previews share responsive sources. */
@@ -80,6 +84,8 @@ function CarouselImage({
             media={source.media}
             type={source.type}
             sizes={source.sizes ?? image.sizes}
+            width={source.width}
+            height={source.height}
           />
         ))}
       <img
@@ -87,6 +93,8 @@ function CarouselImage({
         srcSet={staticPreview ? undefined : image.srcSet}
         sizes={staticPreview ? undefined : image.sizes}
         alt={preview ? '' : image.alt}
+        width={staticPreview ? undefined : image.width}
+        height={staticPreview ? undefined : image.height}
         loading="lazy"
         decoding="async"
         draggable={false}
@@ -346,7 +354,21 @@ export default function ExpandingCarousel({
                   {renderPreview ? (
                     renderPreview(item)
                   ) : item.image ? (
-                    <CarouselImage image={item.image} preview />
+                    item.image.srcSet ||
+                    item.image.sources?.some((source) => source.media !== '(max-width: 599px)') ? (
+                      <CarouselImage image={item.image} preview />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="expanding-carousel-preview-image"
+                        style={
+                          {
+                            '--carousel-preview': `url(${JSON.stringify(item.image.previewSrc ?? item.image.src)})`,
+                            '--carousel-preview-mobile': `url(${JSON.stringify(item.image.previewSrc ?? item.image.sources?.[0]?.srcSet ?? item.image.src)})`,
+                          } as CSSProperties
+                        }
+                      />
+                    )
                   ) : (
                     <span>{item.title}</span>
                   )}

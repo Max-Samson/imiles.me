@@ -50,7 +50,7 @@ export default function ProjectCard({ project, index, lang = 'en' }: ProjectCard
         )}
       </div>
 
-      <h3 className="mb-1 text-lg font-semibold text-foreground">
+      <h2 className="mb-1 text-lg font-semibold text-foreground">
         <a
           href={primaryHref}
           target={project.hasDetailPage ? undefined : '_blank'}
@@ -59,7 +59,7 @@ export default function ProjectCard({ project, index, lang = 'en' }: ProjectCard
         >
           {project.title}
         </a>
-      </h3>
+      </h2>
       <p className="mb-4 text-sm text-muted-foreground">{project.tagline}</p>
 
       <div className="flex flex-wrap gap-2">

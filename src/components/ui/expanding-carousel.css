@@ -643,12 +643,14 @@
   color: var(--foreground);
 }
 
-.dark .expanding-carousel-preview img {
+.dark .expanding-carousel-preview img,
+.dark .expanding-carousel-preview-image {
   opacity: 0.72;
   transition: opacity 0.3s ease;
 }
 
-.dark .expanding-carousel-card:hover .expanding-carousel-preview img {
+.dark .expanding-carousel-card:hover .expanding-carousel-preview img,
+.dark .expanding-carousel-card:hover .expanding-carousel-preview-image {
   opacity: 0.95;
 }
 
@@ -670,4 +672,16 @@
   border: 0;
   color: var(--foreground);
   background: rgba(255, 255, 255, 0.18);
+}
+
+.expanding-carousel-preview-image {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat var(--carousel-preview);
+}
+
+@media (max-width: 599px) {
+  .expanding-carousel-preview-image {
+    background-image: var(--carousel-preview-mobile);
+  }
 }

@@ -1,4 +1,6 @@
 ---
+import { getSectionSeo } from '@/lib/seo';
+import { freshContentCache } from '@/lib/content-dates';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from './Hero';
 import HomeProjectsSection from './HomeProjectsSection.astro';
@@ -24,12 +26,12 @@ const { t } = useTranslations(lang);
 const path = (url: string) => localizePathname(url, lang);
 const projects = getProjects(lang);
 const [posts, stories] = await Promise.all([
-  getPublicContentEntries(Astro.locals, 'blog', lang),
-  getPublicContentEntries(Astro.locals, 'stories', lang),
+  getPublicContentEntries(Astro.locals, 'blog', { lang }),
+  getPublicContentEntries(Astro.locals, 'stories', { lang }),
 ]);
 const searchItems = [
   ...stories.map(story => ({ title: story.title, description: story.description, href: story.publicPath })),
-  ...(['about', 'notes', 'projects', 'blog', 'stories'] as const).map(page => ({ title: t(`Header${page}`), description: '', href: path(`/${page}`) })),
+  ...(['about', 'notes', 'projects', 'blog', 'stories'] as const).map(page => ({ title: t(`Header${page}`), description: '', href: page === 'notes' ? '/zh/notes' : path(`/${page}`) })),
   ...posts.map(post => ({ title: post.title, description: post.description, href: post.publicPath })),
   ...projects.map(project => ({ title: project.title, description: project.tagline, href: project.hasDetailPage ? path(`/projects/${project.slug}`) : project.githubUrl })),
   ...getCuratedContentEntries().filter(entry => entry.kind === 'note').map(entry => ({ title: entry.title, description: entry.description, href: entry.path })),
@@ -38,10 +40,10 @@ const newsletter = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME;
 
 Astro.response.headers.set(
   'Cache-Control',
-  'public, max-age=60, s-maxage=300, stale-while-revalidate=1800',
+  freshContentCache,
 );
 ---
-<BaseLayout title={t('PageHomeTitle', { site: 'Miles' })} description={t('PageHomeDescription')}>
+<BaseLayout {...getSectionSeo('home', lang)}>
   <Fragment slot="head">
     <link
       rel="preload"

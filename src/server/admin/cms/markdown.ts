@@ -1,5 +1,6 @@
 import katex from 'katex';
 import { marked } from 'marked';
+import { addArticleImageLoading, normalizeArticleHeadings } from '../../../lib/content-headings';
 
 function slugify(text: string): string {
   return text
@@ -51,5 +52,6 @@ export function renderMarkdownToHtml(markdown: string): string {
     const id = slugify(plainText) || `heading-${depth}`;
     return `<h${depth} id="${id}">${text}</h${depth}>\n`;
   };
-  return marked.parse(withMath, { renderer, gfm: true, breaks: true }) as string;
+  const html = marked.parse(withMath, { renderer, gfm: true, breaks: true }) as string;
+  return addArticleImageLoading(normalizeArticleHeadings(html));
 }

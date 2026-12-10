@@ -19,7 +19,7 @@ export interface FriendCardProps {
   name?: string;
   url?: string;
   description?: string;
-  /** 站点 Logo 地址（未提供时本站使用 weblogo.jpeg，外部站点自动尝试获取其高分辨率 Favicon） */
+  /** 站点 Logo 地址（未提供时本站使用 weblogo.jpeg，外部站点使用名称首字母作为后备） */
   logoUrl?: string | null;
   screenshotUrl?: string | null;
   size?: 'default' | 'large';
@@ -53,7 +53,6 @@ export default function FriendCard({
   const { t } = useTranslations(lang || 'en');
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgErr, setImgErr] = useState(false);
-  const [favErr, setFavErr] = useState(false);
   const [logoErr, setLogoErr] = useState(false);
 
   const isLarge = size === 'large';
@@ -102,7 +101,6 @@ export default function FriendCard({
     return PALETTE[Math.abs(h) % PALETTE.length];
   }, [hostname, displayName]);
 
-  const faviconUrl = `https://www.google.com/s2/favicons?domain=${hostname}&sz=128`;
   const canClick = interactive && Boolean(href);
 
   // ─── 站点 Logo 渲染（现代应用图标 squircle 风格） ───
@@ -116,23 +114,13 @@ export default function FriendCard({
       >
         <img
           src={targetLogo}
-          alt={`${displayName} logo`}
+          alt=""
+          width={isMiles && !logoUrl ? 846 : undefined}
+          height={isMiles && !logoUrl ? 846 : undefined}
+          loading="lazy"
+          decoding="async"
           className="size-full object-cover"
           onError={() => setLogoErr(true)}
-        />
-      </div>
-    ) : !favErr && hostname ? (
-      <div
-        className={cn(
-          'rounded-xl border border-border/70 dark:border-white/10 bg-muted/40 dark:bg-white/5 overflow-hidden flex items-center justify-center shadow-xs shrink-0',
-          isLarge ? 'size-13 sm:size-14 p-2.5' : 'size-10 sm:size-11 p-2',
-        )}
-      >
-        <img
-          src={faviconUrl}
-          alt=""
-          className={cn('object-contain', isLarge ? 'size-8' : 'size-6')}
-          onError={() => setFavErr(true)}
         />
       </div>
     ) : (
@@ -161,14 +149,14 @@ export default function FriendCard({
         <div className="flex items-center gap-3 min-w-0">
           <div className="shrink-0">{siteLogo}</div>
           <div className="min-w-0 flex-1">
-            <h4
+            <h3
               className={cn(
                 'font-bold text-foreground tracking-tight truncate',
                 isLarge ? 'text-base sm:text-lg' : 'text-sm',
               )}
             >
               {displayName}
-            </h4>
+            </h3>
             <p
               className={cn(
                 'text-muted-foreground/70 font-mono truncate mt-0.5',
@@ -258,12 +246,13 @@ export default function FriendCard({
                 src={targetScreenshot}
                 alt={`${displayName} homepage`}
                 loading="lazy"
+                decoding="async"
                 onLoad={() => setImgLoaded(true)}
                 onError={() => setImgErr(true)}
                 className={cn(
                   'w-full h-full object-cover object-top transition-transform duration-500',
                   canClick && 'group-hover:scale-[1.02]',
-                  imgLoaded ? 'opacity-100' : 'opacity-0',
+                  'relative',
                 )}
               />
             </>

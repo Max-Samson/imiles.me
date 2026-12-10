@@ -33,7 +33,7 @@ export function getNavItems(lang: Locale): NavItem[] {
   const { t } = useTranslations(lang);
 
   return NAV_CONFIG.map((item) => ({
-    href: localizePathname(item.path, lang),
+    href: localizePathname(item.path, item.path === '/notes' ? 'zh' : lang),
     matchPath: item.path,
     label: t(item.key),
     only: 'only' in item ? (item.only as unknown as Locale) : undefined,
@@ -104,7 +104,7 @@ export default function NavigationMenuDemo({ lang, pathname }: Props) {
     <MotionConfig reducedMotion="user">
       <nav
         className="relative z-20 flex items-center justify-end select-none"
-        aria-label={t('HomeNavigation') || 'Main navigation'}
+        aria-label={resolvedLang === 'zh' ? '站点导航' : 'Site navigation'}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onFocusCapture={handleMouseEnter}

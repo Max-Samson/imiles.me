@@ -113,7 +113,7 @@ function buildSection(title, entries, emptyLabel = 'No published entries yet.') 
   return `## ${title}\n\n${entries.map(formatEntryBlock).join('\n\n')}`;
 }
 
-async function loadBlogEntries() {
+async function loadBlogEntries(resolveContentPublicPath) {
   const files = await walkMarkdownFiles(blogDir);
 
   const entries = (
@@ -129,7 +129,7 @@ async function loadBlogEntries() {
         if (!shouldIncludeInLlms(frontmatter.llms)) return null;
 
         const lang = frontmatter.lang === 'zh' ? 'zh' : 'en';
-        const slug = slugFromFilePath(blogDir, filePath).replace(/-zh$/, '');
+        const entryId = slugFromFilePath(blogDir, filePath);
 
         return {
           kind: 'blog',
@@ -138,7 +138,7 @@ async function loadBlogEntries() {
           description: frontmatter.description,
           pubDate: frontmatter.pubDate ?? '',
           tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
-          url: toLocalizedUrl('blog', slug, lang),
+          url: siteUrl + resolveContentPublicPath('blog', lang, entryId),
         };
       }),
     )
@@ -148,7 +148,7 @@ async function loadBlogEntries() {
   return entries;
 }
 
-async function loadStoryEntries() {
+async function loadStoryEntries(resolveContentPublicPath) {
   const files = await walkMarkdownFiles(storiesDir);
 
   const entries = (
@@ -163,7 +163,7 @@ async function loadStoryEntries() {
 
         if (!shouldIncludeInLlms(frontmatter.llms)) return null;
 
-        const slug = slugFromFilePath(storiesDir, filePath);
+        const entryId = slugFromFilePath(storiesDir, filePath);
         const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
         const lang = frontmatter.lang === 'zh' ? 'zh' : 'en';
 
@@ -174,7 +174,7 @@ async function loadStoryEntries() {
           description: frontmatter.description,
           pubDate: frontmatter.pubDate ?? '',
           tags,
-          url: toLocalizedUrl('stories', slug, lang),
+          url: siteUrl + resolveContentPublicPath('stories', lang, entryId),
         };
       }),
     )
@@ -199,65 +199,31 @@ async function importDataModule(relativePath) {
 }
 
 async function loadStructuredEntries() {
-  const [{ projects }, { research: notes }] = await Promise.all([
+  const [{ getProjects }, { research: notes }] = await Promise.all([
     importDataModule('src/data/projects.ts'),
     importDataModule('src/data/notes.ts'),
   ]);
 
-  const projectEntries = projects
-    .filter((item) => shouldIncludeInLlms(item.llms))
-    .flatMap((item) => {
-      const tags = Array.isArray(item.tech) ? item.tech.map((tech) => tech.name) : [];
-      const description = item.description || item.tagline;
-
-      return [
-        {
-          kind: 'project',
-          lang: 'en',
-          title: item.title,
-          description,
-          tags,
-          url: item.hasDetailPage
-            ? toLocalizedUrl('projects', item.slug, 'en')
-            : item.githubUrl,
-        },
-        {
-          kind: 'project',
-          lang: 'zh',
-          title: item.title,
-          description,
-          tags,
-          url: item.hasDetailPage
-            ? toLocalizedUrl('projects', item.slug, 'zh')
-            : item.githubUrl,
-        },
-      ];
-    });
-
+  const projectEntries = ['en', 'zh'].flatMap((lang) =>
+    getProjects(lang).filter((item) => shouldIncludeInLlms(item.llms)).map((item) => ({
+      kind: 'project',
+      lang,
+      title: item.title,
+      description: item.description || item.tagline,
+      tags: Array.isArray(item.tech) ? item.tech.map((tech) => tech.name) : [],
+      url: item.hasDetailPage ? toLocalizedUrl('projects', item.slug, lang) : item.githubUrl,
+    })),
+  );
   const noteEntries = notes
     .filter((item) => shouldIncludeInLlms(item.llms))
-    .flatMap((item) => [
-      {
-        kind: 'note',
-        lang: 'en',
-        title: item.title,
-        description: item.description || item.tagline,
-        tags: Array.isArray(item.tags) ? item.tags : [],
-        url: item.hasDetailPage
-          ? toLocalizedUrl('notes', item.slug, 'en')
-          : toLocalizedUrl('notes', '', 'en'),
-      },
-      {
-        kind: 'note',
-        lang: 'zh',
-        title: item.title,
-        description: item.description || item.tagline,
-        tags: Array.isArray(item.tags) ? item.tags : [],
-        url: item.hasDetailPage
-          ? toLocalizedUrl('notes', item.slug, 'zh')
-          : toLocalizedUrl('notes', '', 'zh'),
-      },
-    ]);
+    .map((item) => ({
+      kind: 'note',
+      lang: 'zh',
+      title: item.title,
+      description: item.description || item.tagline,
+      tags: Array.isArray(item.tags) ? item.tags : [],
+      url: toLocalizedUrl('notes', item.hasDetailPage ? item.slug : '', 'zh'),
+    }));
 
   return {
     projectEntries,
@@ -265,9 +231,11 @@ async function loadStructuredEntries() {
   };
 }
 
+const { resolveContentPublicPath } = await importDataModule('src/config/content-collections.ts');
+
 const [blogEntries, storyEntries, structuredEntries] = await Promise.all([
-  loadBlogEntries(),
-  loadStoryEntries(),
+  loadBlogEntries(resolveContentPublicPath),
+  loadStoryEntries(resolveContentPublicPath),
   loadStructuredEntries(),
 ]);
 
@@ -277,7 +245,6 @@ const englishStoryEntries = storyEntries.filter((entry) => entry.lang === 'en');
 const chineseStoryEntries = storyEntries.filter((entry) => entry.lang === 'zh');
 const englishProjectEntries = structuredEntries.projectEntries.filter((entry) => entry.lang === 'en');
 const chineseProjectEntries = structuredEntries.projectEntries.filter((entry) => entry.lang === 'zh');
-const englishNoteEntries = structuredEntries.noteEntries.filter((entry) => entry.lang === 'en');
 const chineseNoteEntries = structuredEntries.noteEntries.filter((entry) => entry.lang === 'zh');
 
 const llmsText = `# ${siteName}
@@ -303,7 +270,7 @@ Official links:
 - Blog: ${siteUrl}/blog
 - Chinese blog: ${siteUrl}/zh/blog
 - Projects index: ${siteUrl}/projects
-- Notes index: ${siteUrl}/notes
+- Notes index: ${siteUrl}/zh/notes
 - Stories index: ${siteUrl}/stories
 - GitHub: ${socialLinks.github}
 - X: ${socialLinks.x}
@@ -336,9 +303,7 @@ ${buildSection('Chinese Stories', chineseStoryEntries, 'No story entries availab
 
 ${buildSection('English Projects', englishProjectEntries, 'No project entries available.')}
 
-${buildSection('English Projects', englishProjectEntries, 'No project entries available.')}
-
-${buildSection('English Notes', englishNoteEntries, 'No note entries available.')}
+${buildSection('Chinese Projects', chineseProjectEntries, 'No project entries available.')}
 
 ${buildSection('Chinese Notes', chineseNoteEntries, 'No note entries available.')}
 

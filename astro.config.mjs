@@ -1,7 +1,9 @@
 import { buildBoundaries } from './scripts/build-boundaries.mjs';
+import rehypeArticleMedia from './scripts/rehype-article-media.mjs';
 import rehypeExternalLinks from './scripts/rehype-external-links.mjs';
 // @ts-check
 import { appConfig } from './src/config/app';
+import imageAliases from './src/config/public-image-aliases.json';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
@@ -25,7 +27,7 @@ export default defineConfig({
   integrations: [react(), mdx()],
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex, rehypeSlug, rehypeExternalLinks],
+    rehypePlugins: [rehypeKatex, rehypeSlug, rehypeExternalLinks, [rehypeArticleMedia, { imageAliases }]],
   },
   vite: {
     plugins: [tailwindcss(), buildBoundaries()],

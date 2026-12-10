@@ -82,21 +82,23 @@ export const zh = {
   FooterCopyEmail: '复制邮箱',
   FooterEmailCopied: '已复制!',
   PageHomeTitle: 'Miles 的技术博客与数字花园',
-  PageblogTitle: '博客 - {site}',
-  PagestoriesTitle: '故事 - {site}',
+  PageblogTitle: '前端工程、全栈架构与 AI 实践 | {site} 的技术博客',
+  PagestoriesTitle: '短篇故事与叙事实验 | {site}',
   PageStoriesDescription: 'Miles 的短篇故事与叙事实验，也记录技术之外的观察与情绪。',
-  PageDailyTitle: '随记 - {site}',
-  PageAboutTitle: '关于 - {site}',
-  PageProjectsTitle: '项目 - {site}',
+  PageDailyTitle: 'JavaScript 工具与工程随记 | {site}',
+  PageAboutTitle: '关于 {site} | 全栈工程师履历与技术能力',
+  PageProjectsTitle: '个人项目与开源贡献 | {site}',
   PageHomeDescription:
     'Miles 的技术博客与数字花园，记录前端工程、AI、全栈实践、项目复盘、实践随笔与长期思考。',
   PageBlogDescription:
-    '阅读 Miles 的博客文章，主题涵盖前端工程、AI、全栈开发、批判性思维与真实项目实践。',
-  PageAboutDescription: '了解 Miles 的教育背景、技术栈、全栈工程实践与个人项目经历。',
+    '阅读 Miles 的前端工程与全栈架构实践。从 Astro、Nuxt 迁移到 Cloudflare Workers、AI 任务队列与 SSE 流式交付，记录设计权衡和真实项目复盘。',
+  PageAboutDescription:
+    '了解全栈 Web 工程师 Miles 的工作与教育经历、Vue 和 Nuxt 技术能力，以及 Cloudflare、异步 AI 工作流和开源项目实践。页面提供简历下载和联系方式。',
   PageProjectsDescription:
-    '这里收录我开发的工具和参与的开源项目，记录它们解决的问题、关键设计和实现细节。',
-  PageNotesDescription: '浏览 Miles 的日常记录、碎片想法与轻量更新，作为博客之外的个人数字花园。',
-  PageFriendsTitle: '友链 - {site}',
+    '浏览 Miles 开发的 MTimer 和参与维护的 DSH 用量图表、Rome OS 等开源项目。每个项目记录所解决的问题、技术选型与具体贡献。',
+  PageNotesDescription:
+    '查阅 Miles 的工程随记，包括 npm、Yarn、pnpm 与 Bun 的包管理差异、依赖治理与团队选型。',
+  PageFriendsTitle: '友链 · 独立博客与数字花园 | {site}',
   PageFriendsDescription: '数字邻居与好友链接，穿行于万维网上的独立博客与数字花园。',
   FriendsEyebrow: 'FELLOW TRAVELERS · 友邻万维',
   FriendsHeroTitlePre: '穿行于万维网的 ',

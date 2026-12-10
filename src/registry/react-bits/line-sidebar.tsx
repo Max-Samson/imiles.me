@@ -1,14 +1,13 @@
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useCallback, useEffect, useRef } from 'react';
 
 type Falloff = 'linear' | 'smooth' | 'sharp';
 
 export interface LineSidebarProps {
-  items?: string[];
-  activeIndex?: number | null;
+  items: Array<{ label: string; href: string }>;
+  activeIndex: number | null;
   accentColor?: string;
   textColor?: string;
   markerColor?: string;
-  showIndex?: boolean;
   showMarker?: boolean;
   proximityRadius?: number;
   maxShift?: number;
@@ -20,8 +19,6 @@ export interface LineSidebarProps {
   itemGap?: number;
   fontSize?: number;
   smoothing?: number;
-  defaultActive?: number | null;
-  onItemClick?: (index: number, label: string) => void;
   className?: string;
   ariaLabel?: string;
   hoverToRevealText?: boolean;
@@ -33,28 +30,12 @@ const FALLOFF_CURVES: Record<Falloff, (p: number) => number> = {
   sharp: (p) => p * p * p,
 };
 
-const DEFAULT_ITEMS = [
-  'Overview',
-  'Components',
-  'Animations',
-  'Backgrounds',
-  'Showcase',
-  'Playground',
-  'Templates',
-  'Changelog',
-  'Community',
-  'Resources',
-  'Documentation',
-  'Support',
-];
-
 const LineSidebar = ({
-  items = DEFAULT_ITEMS,
+  items,
   activeIndex,
   accentColor = '#A855F7',
   textColor = '#c4c4c4',
   markerColor = '#6c6c6c',
-  showIndex = true,
   showMarker = true,
   proximityRadius = 100,
   maxShift = 30,
@@ -66,8 +47,6 @@ const LineSidebar = ({
   itemGap = 20,
   fontSize = 1.1,
   smoothing = 100,
-  defaultActive = null,
-  onItemClick,
   className = '',
   ariaLabel,
   hoverToRevealText = false,
@@ -79,13 +58,10 @@ const LineSidebar = ({
   const currentRef = useRef<number[]>([]);
   const rafRef = useRef<number | null>(null);
   const lastRef = useRef(0);
-  const [internalActive, setInternalActive] = useState<number | null>(defaultActive);
-  const currentActive = activeIndex !== undefined ? activeIndex : internalActive;
-
-  const activeRef = useRef<number | null>(currentActive);
+  const activeRef = useRef<number | null>(activeIndex);
   const smoothingRef = useRef(smoothing);
 
-  activeRef.current = currentActive;
+  activeRef.current = activeIndex;
   smoothingRef.current = smoothing;
 
   // 预先缓存各个项目的垂直中心点，彻底避免 pointermove 期间触发浏览器 Layout Thrashing（重排）
@@ -162,23 +138,13 @@ const LineSidebar = ({
     startLoop();
   }, [startLoop]);
 
-  const handleClick = useCallback(
-    (index: number, label: string) => {
-      if (activeIndex === undefined) {
-        setInternalActive(index);
-      }
-      onItemClick?.(index, label);
-    },
-    [activeIndex, onItemClick],
-  );
-
   useEffect(() => {
     updateCenters();
   }, [items, updateCenters]);
 
   useEffect(() => {
     startLoop();
-  }, [currentActive, startLoop]);
+  }, [activeIndex, startLoop]);
 
   useEffect(
     () => () => {
@@ -219,15 +185,13 @@ const LineSidebar = ({
       }
     >
       <ul ref={listRef} className="m-0 flex list-none flex-col py-4 [gap:var(--item-gap)]">
-        {items.map((label, index) => (
+        {items.map(({ label, href }, index) => (
           <li
-            key={`${label}-${index}`}
+            key={href}
             ref={(el) => {
               itemRefs.current[index] = el;
             }}
-            aria-current={currentActive === index ? 'true' : undefined}
-            onClick={() => handleClick(index, label)}
-            className={`relative cursor-pointer before:absolute before:-inset-x-16 before:-inset-y-[8px] before:content-[''] ${tickClass}`}
+            className={`relative ${tickClass}`}
           >
             {showMarker && (
               <span
@@ -235,20 +199,21 @@ const LineSidebar = ({
                 className="absolute left-[calc(-1*var(--marker-length)-var(--marker-gap))] top-1/2 h-px w-[length:var(--marker-length)] origin-left [background-color:color-mix(in_srgb,var(--accent-color)_calc(var(--effect,0)*100%),var(--marker-color))] [transform:translateY(-50%)_scaleX(calc(0.7+var(--effect,0)*0.5))]"
               />
             )}
-            <span
-              className={`relative inline-flex items-baseline leading-[1.2] whitespace-nowrap font-medium antialiased [color:color-mix(in_srgb,var(--accent-color)_calc(var(--effect,0)*100%),var(--text-color))] [font-size:var(--font-size)] [transform:translateX(calc(var(--effect,0)*var(--max-shift)))] ${
-                hoverToRevealText
-                  ? 'transition-opacity duration-200 ease-out opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto'
-                  : ''
-              }`}
+            <a
+              href={href}
+              className="inline-flex cursor-pointer items-baseline rounded-sm leading-[1.2] whitespace-nowrap before:absolute before:-inset-x-16 before:-inset-y-[8px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4"
+              aria-current={activeIndex === index ? 'location' : undefined}
             >
-              {showIndex && (
-                <span className="mr-[0.6rem] font-mono text-[0.85em] font-semibold opacity-85">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              )}
-              <span className="font-medium tracking-tight">{label}</span>
-            </span>
+              <span
+                className={`relative inline-flex items-baseline font-medium antialiased [color:color-mix(in_srgb,var(--accent-color)_calc(var(--effect,0)*100%),var(--text-color))] [font-size:var(--font-size)] [transform:translateX(calc(var(--effect,0)*var(--max-shift)))] ${
+                  hoverToRevealText
+                    ? 'transition-opacity duration-200 ease-out opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
+                    : ''
+                }`}
+              >
+                <span className="font-medium tracking-tight">{label}</span>
+              </span>
+            </a>
           </li>
         ))}
       </ul>

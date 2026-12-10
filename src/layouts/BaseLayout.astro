@@ -10,6 +10,10 @@ import { resolveLocale, type Locale } from '@/lib/i18n';
 
 interface Props {
   title: string;
+  contentLocale?: Locale;
+  breadcrumb?: Array<{ name: string; path: string }>;
+  profilePage?: boolean;
+  collectionItems?: Array<{ name: string; path: string }>;
   description?: string;
   showSocialDock?: boolean;
   hideLanguageSwitcher?: boolean;
@@ -27,6 +31,10 @@ interface Props {
 }
 const {
   title,
+  contentLocale,
+  breadcrumb,
+  profilePage,
+  collectionItems,
   description = 'Personal website of Miles',
   showSocialDock = false,
   hideLanguageSwitcher = false,
@@ -45,12 +53,13 @@ const {
 const lang = resolveLocale(Astro.currentLocale as Locale | undefined);
 const pathname = Astro.url.pathname;
 
+const locale = contentLocale ?? lang;
 const shouldHideLanguage =
-  hideLanguageSwitcher || pathname.startsWith('/playground');
+  hideLanguageSwitcher || pathname.startsWith('/playground') || alternateLocales?.length === 1;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={locale === "zh" ? "zh-CN" : "en"}>
   <head>
     <meta charset="utf-8" />
 
@@ -59,6 +68,10 @@ const shouldHideLanguage =
     <meta name="generator" content={Astro.generator} />
     <SEOMeta
       title={title}
+      locale={locale}
+      breadcrumb={breadcrumb}
+      collectionItems={collectionItems}
+      profilePage={profilePage}
       description={description}
       image={ogImage}
       type={ogType}
@@ -120,10 +133,10 @@ const shouldHideLanguage =
     </script>
   </head>
   <body class="min-h-screen bg-background text-foreground antialiased">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring">Skip to main content</a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring">{locale === 'zh' ? '跳到正文' : 'Skip to main content'}</a>
     <AutoHideHeader
       client:load
-      lang={lang}
+      lang={locale}
       pathname={pathname}
       hideLanguageSwitcher={shouldHideLanguage}
     >
@@ -132,7 +145,7 @@ const shouldHideLanguage =
     <main id="main-content">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={locale} />
     {showSocialDock && <SocialDock client:visible />}
     {/* <NewsletterSignup client:idle /> */}
     <script is:inline>

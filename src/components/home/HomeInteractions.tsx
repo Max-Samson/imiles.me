@@ -1,7 +1,7 @@
 'use client';
 
 import { type AnimationPlaybackControls, animate } from 'motion';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { type Locale, useTranslations } from '@/lib/i18n';
 import LineSidebar from '@/registry/react-bits/line-sidebar';
 
@@ -31,7 +31,10 @@ export default function HomeInteractions({ lang, items }: { lang: Locale; items:
     ],
     [isZh],
   );
-  const sectionTitles = useMemo(() => sections.map(([, title]) => title), [sections]);
+  const sectionLinks = useMemo(
+    () => sections.map(([id, label]) => ({ label, href: `#${id}` })),
+    [sections],
+  );
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>('.home-page section[id]'));
@@ -154,38 +157,17 @@ export default function HomeInteractions({ lang, items }: { lang: Locale; items:
   );
   const activeIndex = sections.findIndex(([id]) => id === active);
 
-  const handleSectionClick = useCallback(
-    (index: number) => {
-      const [id] = sections[index];
-      const el = document.getElementById(id);
-      if (el) {
-        if (id === 'projects-section') {
-          const heading = el.querySelector<HTMLElement>('header.home-section-heading');
-          (heading ?? el).scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    },
-    [sections],
-  );
-
   return (
     <>
-      <aside
-        aria-label={t('HomeNavigation')}
-        className="fixed left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 select-none hidden md:flex"
-      >
+      <div className="fixed left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 select-none hidden md:flex">
         <LineSidebar
           ariaLabel={t('HomeNavigation')}
-          items={sectionTitles}
+          items={sectionLinks}
           activeIndex={activeIndex >= 0 ? activeIndex : 0}
-          onItemClick={handleSectionClick}
           hoverToRevealText={true}
           accentColor="var(--line-sidebar-accent)"
           textColor="var(--line-sidebar-text)"
           markerColor="var(--line-sidebar-marker)"
-          showIndex={false}
           showMarker={true}
           proximityRadius={100}
           maxShift={30}
@@ -197,9 +179,8 @@ export default function HomeInteractions({ lang, items }: { lang: Locale; items:
           itemGap={20}
           fontSize={1.1}
           smoothing={100}
-          defaultActive={0}
         />
-      </aside>
+      </div>
       <dialog ref={dialog} className="home-search-dialog" aria-labelledby="home-search-title">
         <div className="home-search-heading">
           <h2 id="home-search-title">{t('HomeSearch')}</h2>

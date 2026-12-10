@@ -19,7 +19,7 @@ export default function AboutHero({ lang, children }: AboutHeroProps) {
       ? '2026 届计算机本科 · 全栈开发工程师（Vue / Nuxt / Node.js / Cloudflare），关注 AI 产品与工程体验。'
       : 'Class of 2026 CS graduate & full-stack engineer (Vue, Nuxt, Node.js, Cloudflare) — building AI products and writing long-form.';
   return (
-    <main className="relative mx-auto max-w-3xl px-6 pt-24 pb-16">
+    <div className="relative mx-auto max-w-3xl px-6 pt-24 pb-16">
       <div className="mb-5">
         <h1 className="text-4xl font-bold" style={{ fontFamily: 'Rock Salt, cursive' }}>
           <AuroraText>Miles</AuroraText>
@@ -41,6 +41,6 @@ export default function AboutHero({ lang, children }: AboutHeroProps) {
         <h2>{t('ContactTitle')}</h2>
         <SocialLinksGrid />
       </div>
-    </main>
+    </div>
   );
 }

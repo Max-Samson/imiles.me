@@ -1,11 +1,15 @@
 ---
 import { author as siteAuthor } from '@/data/author';
-import { getLocalizedAlternates, getLocaleFromPathname, stripLocaleFromPathname, type Locale } from '@/lib/i18n';
+import { getLocalizedAlternates, stripLocaleFromPathname, type Locale } from '@/lib/i18n';
 import { siteSchemas } from '@/lib/seo';
 import { normalizeTags } from '@/lib/tags';
 
 interface Props {
   title: string;
+  locale: Locale;
+  breadcrumb?: Array<{ name: string; path: string }>;
+  profilePage?: boolean;
+  collectionItems?: Array<{ name: string; path: string }>;
   description: string;
   image?: string;
   type?: 'website' | 'article';
@@ -22,6 +26,10 @@ interface Props {
 
 const {
   title,
+  locale,
+  breadcrumb,
+  profilePage,
+  collectionItems,
   description,
   image,
   type = 'website',
@@ -41,29 +49,11 @@ const normalizedTags = normalizeTags(tags);
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') || siteAuthor.site.url;
 const pathname = Astro.url.pathname;
 const canonicalUrl = new URL(pathname.replace(/\/+$/, '') || '/', siteUrl).toString();
-const locale = getLocaleFromPathname(pathname);
 const unlocalizedPathname = stripLocaleFromPathname(pathname);
 const alternates = getLocalizedAlternates(unlocalizedPathname);
 
-// Generate OG image URL from slug if not provided
-// For blog posts (/blog/slug/), we want /og/slug.png
-// For index (/), we want /og/index.png
-function getOgImagePath(pathname: string): string {
-  if (pathname === '/' || pathname === '') {
-    return '/og/index.png';
-  }
-  // Extract the last meaningful segment (e.g., /blog/welcome/ -> welcome)
-  const segments = pathname.split('/').filter(Boolean);
-  const slug = segments[segments.length - 1];
-  if (/^\/(?:zh\/)?(?:blog|stories)\//.test(pathname)) {
-    return `/og/${segments.join('/')}.png`;
-  }
-  return '/og/index.png';
-}
-
-const ogImageUrl = image
-  ? new URL(image, siteUrl).toString()
-  : `${siteUrl}${getOgImagePath(Astro.url.pathname)}`;
+const ogImageUrl = new URL(image || '/og/index.png', siteUrl).toString();
+const isGeneratedImage = new URL(ogImageUrl).origin === siteUrl && new URL(ogImageUrl).pathname.startsWith('/og/');
 
 const pageSchemas = type === 'article'
   ? [
@@ -93,15 +83,31 @@ const pageSchemas = type === 'article'
   : [
       {
         '@context': 'https://schema.org',
-        '@type': 'WebPage',
+        '@type': profilePage ? 'ProfilePage' : collectionItems ? 'CollectionPage' : 'WebPage',
         '@id': `${canonicalUrl}#webpage`,
         name: title,
         description,
         url: canonicalUrl,
         inLanguage: locale === 'zh' ? 'zh-CN' : 'en-US',
         isPartOf: { '@id': `${siteUrl}/#website` },
+        ...(profilePage ? { mainEntity: { '@id': siteSchemas.person['@id'] } } : {}),
+        ...(collectionItems?.length ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: collectionItems.map(({ name, path }, index) => ({
+              '@type': 'ListItem', position: index + 1, name, url: new URL(path, siteUrl).toString(),
+            })),
+          },
+        } : {}),
       },
     ];
+const breadcrumbs = breadcrumb?.length ? [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumb.map(({ name, path }, index) => ({
+    '@type': 'ListItem', position: index + 1, name, item: new URL(path, siteUrl).toString(),
+  })),
+}] : [];
 ---
 
 <!-- Canonical URL -->
@@ -115,19 +121,19 @@ const pageSchemas = type === 'article'
     <link
       rel="alternate"
       hreflang={alternateLocale === 'zh' ? 'zh-CN' : 'en'}
-      href={new URL(alternates[alternateLocale], siteUrl).toString()}
+      href={alternateLocale === locale ? canonicalUrl : new URL(alternates[alternateLocale], siteUrl).toString()}
     />
   ))
 }
-{alternateLocales.includes('en') && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, siteUrl).toString()} />}
+{alternateLocales.includes('en') && <link rel="alternate" hreflang="x-default" href={locale === 'en' ? canonicalUrl : new URL(alternates.en, siteUrl).toString()} />}
 
 <!-- Open Graph -->
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:image:alt" content={articleTitle ?? title} />
-{!image && <meta property="og:image:width" content="1200" />}
-{!image && <meta property="og:image:height" content="630" />}
+{isGeneratedImage && <meta property="og:image:width" content="1200" />}
+{isGeneratedImage && <meta property="og:image:height" content="630" />}
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={siteAuthor.site.name} />
@@ -162,4 +168,4 @@ const pageSchemas = type === 'article'
 <script type="application/ld+json" set:html={JSON.stringify(siteSchemas.person).replaceAll('<', '\\u003c')} />
 <script type="application/ld+json" set:html={JSON.stringify(siteSchemas.website).replaceAll('<', '\\u003c')} />
 {pageSchemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />)}
-{structuredData.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />)}
+{[...breadcrumbs, ...structuredData].map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />)}

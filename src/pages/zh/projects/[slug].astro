@@ -1,66 +1,14 @@
 ---
+import ProjectDetail from '@/components/project/ProjectDetail.astro';
+import { getProject, getProjectStaticPaths } from '@/data/projects';
+import { getLocaleFromPathname, localizePathname } from '@/lib/i18n';
+
 export const prerender = true;
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import ContentLightRaysBackground from '@/components/layout/ContentLightRaysBackground';
-import ProjectHero from '@/components/project/ProjectHero';
-import ProjectContributions from '@/components/project/ProjectContributions.astro';
-import RomeOverview from '@/components/project/RomeOverview.astro';
-import TerminalDemo from '@/components/common/TerminalDemo';
-import ImageShowcase from '@/components/common/ImageShowcase';
-import LiveComponentDemo from '@/components/common/LiveComponentDemo';
-import FeatureGrid from '@/components/common/FeatureGrid';
-import TechStackGrid from '@/components/common/TechStackGrid';
-import { projectContributions } from '@/data/projectContributions';
-import { projects, getProject } from '@/data/projects';
-import { localizePathname, resolveLocale, useTranslations, type Locale } from '@/lib/i18n';
-import { getProjectSchema } from '@/lib/seo';
-const lang = resolveLocale(Astro.currentLocale as Locale | undefined);
-const { t } = useTranslations(lang);
-export function getStaticPaths() {
-  return projects
-    .filter((p) => p.hasDetailPage)
-    .map((p) => ({ params: { slug: p.slug } }));
-}
+export const getStaticPaths = getProjectStaticPaths;
 
-const { slug } = Astro.params;
-const project = getProject(slug!, lang);
-
-if (!project) {
-  return Astro.redirect(localizePathname(`/${lang}/projects`, lang));
-}
-const contributions = projectContributions[project.slug]?.[lang];
+const lang = getLocaleFromPathname(Astro.url.pathname);
+const project = Astro.params.slug ? getProject(Astro.params.slug, lang) : undefined;
+if (!project) return Astro.redirect(localizePathname('/projects', lang));
 ---
 
-<BaseLayout title={`${project.title} - Miles`} description={project.tagline} ogImage={project.coverImage} structuredData={[getProjectSchema(project, lang)]}>
-  <main class="relative isolate min-h-screen overflow-x-clip pb-16">
-    <ContentLightRaysBackground client:idle />
-
-    <ProjectHero
-      project={project}
-      lang={lang}
-      backHref={localizePathname('/projects', lang)}
-      backLabel="src/projects"
-      client:load
-    />
-
-    <section class="container mx-auto px-4 py-12">
-      <h2 class="mb-4 text-2xl font-bold">{t('NoteSectionOneTitle')}</h2>
-      <p class="max-w-3xl text-muted-foreground leading-relaxed">
-        {project.description}
-      </p>
-    </section>
-
-    {project.demo?.kind === 'terminal' && <TerminalDemo title={project.demo.title} lines={project.demo.lines} client:visible />}
-    {project.demo?.kind === 'image' && <ImageShowcase images={project.demo.images} title={t('ProjectDetailsTitle')} client:visible />}
-    {project.demo?.kind === 'live' && <LiveComponentDemo componentSlug={project.demo.componentSlug} client:visible />}
-
-    {project.slug === 'rome' && <RomeOverview {lang} />}
-
-    {contributions && <ProjectContributions section={contributions} />}
-
-    {project.features.length > 0 && (
-      <FeatureGrid features={project.features} lang={lang} className={project.demo?.kind === 'image' ? 'pt-4 lg:pt-6' : undefined} client:visible />
-    )}
-    <TechStackGrid tech={project.tech} lang={lang} client:visible />
-  </main>
-</BaseLayout>
+<ProjectDetail {project} {lang} />

@@ -31,6 +31,17 @@ test('新建文章目标与站点实际的中英文 URL 规则一致', () => {
     resolveExistingContentTarget('stories', 'zh', 'content/stories/fragments.md').publicPath,
     '/zh/stories/fragments',
   );
+  const fragments = resolveNewContentTarget({
+    collection: 'stories',
+    lang: 'en',
+    slug: 'fragments',
+  });
+  assert.equal(fragments.path, 'content/stories/fragments-en.md');
+  assert.equal(fragments.publicPath, '/stories/fragments');
+  assert.deepEqual(
+    resolveNewContentTarget({ collection: 'stories', lang: 'en', slug: 'fragment' }),
+    fragments,
+  );
   for (const slug of ['', '../x', '含中文', 'a/b', 'A', 'a--b']) {
     assert.throws(() => resolveNewContentTarget({ collection: 'blog', lang: 'en', slug }));
   }

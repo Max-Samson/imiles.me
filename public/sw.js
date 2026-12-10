@@ -34,12 +34,13 @@ self.addEventListener('fetch', (event) => {
 
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // Access-protected pages, APIs, and private media must stay outside Cache API.
+  // Protected routes and revocable images use the browser HTTP cache policy.
   if (
     url.pathname === '/admin' ||
     url.pathname.startsWith('/admin/') ||
     url.pathname === '/api/v1/admin' ||
-    url.pathname.startsWith('/api/v1/admin/')
+    url.pathname.startsWith('/api/v1/admin/') ||
+    /^\/api\/v1\/friend-links\/[^/]+\/screenshot\/?$/.test(url.pathname)
   )
     return;
 

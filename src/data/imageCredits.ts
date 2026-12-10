@@ -16,8 +16,8 @@ interface ImageCredit {
 }
 
 export const imageCredits: Record<string, ImageCredit> = {
-  'https://romeos.cc/public-og-20260825.jpg': {
+  '/images/projects/rome-cover.jpg': {
     photographer: 'Rome',
-    url: 'https://romeos.cc/',
+    url: 'https://romeos.cc/public-og-20260825.jpg',
   },
 };

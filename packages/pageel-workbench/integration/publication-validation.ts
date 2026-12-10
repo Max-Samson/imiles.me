@@ -1,3 +1,5 @@
+import { getContentUpdatedDate } from '../../../src/lib/content-dates';
+
 export interface PublicationIssue {
   field: string;
   message: string;
@@ -25,6 +27,12 @@ export function validatePublicationFields(fields: Record<string, unknown>, colle
   }
   if (fields.updatedDate !== undefined && !isValidDate(fields.updatedDate)) {
     issues.push({ field: 'updatedDate', message: '请选择有效的更新日期（updatedDate）' });
+  } else if (
+    isValidDate(fields.pubDate) &&
+    isValidDate(fields.updatedDate) &&
+    !getContentUpdatedDate(new Date(fields.pubDate), new Date(fields.updatedDate))
+  ) {
+    issues.push({ field: 'updatedDate', message: '更新日期不能早于发布日期（updatedDate）' });
   }
   if (!Array.isArray(fields.tags) || fields.tags.some(tag => typeof tag !== 'string')) {
     issues.push({ field: 'tags', message: '请将标签（tags）配置为字符串数组，可留为空数组' });

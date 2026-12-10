@@ -120,7 +120,7 @@ export const LinkPreview = ({
                   <a
                     href={url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="block rounded-xl overflow-hidden shadow-xs"
                     style={{ fontSize: 0 }}
                   >

@@ -13,7 +13,9 @@ tags: ["Astro", "Vue 3", "Vue 2", "TypeScript", "UnoCSS", "draw.io", "i18n (11 L
 tagsZh: ["Astro 岛屿架构", "Vue 3 / Vue 2", "TypeScript", "UnoCSS", "draw.io 重构", "11 国语言国际化", "工程实习"]
 ---
 
-<div data-lang="en">
+import ExperienceLanguage from '@/components/home/ExperienceLanguage.astro';
+
+<ExperienceLanguage lang="en">
 Contributed to production codebases across AI tool landing pages and collaborative diagramming products, focusing on component reuse, real-time interaction, multilingual SEO, and rendering performance:
 
 - **[GitMind](https://www.gitmind.com) AI Tools Platform** (`Astro + Vue 3 + TypeScript + UnoCSS + Pinia + Vite`):
@@ -23,9 +25,9 @@ Contributed to production codebases across AI tool landing pages and collaborati
 - **[GitMind](https://www.gitmind.com) Mind Map & Flowchart Editor** (`Vue 2 + TypeScript + Vuex + Webpack`):
   - Refactored the flowchart editor from `draw.io` source with custom toolbars and sidebars, encapsulating **30+ editing actions** behind a unified API and syncing native sidebar state via `MutationObserver` across desktop, mobile H5, and App WebView.
   - Built an **8+ format export pipeline** (PNG, SVG, PDF, Word, Excel, Markdown, etc.), eliminating intermittent blank exports via parallel image preloading and switching watermark contrast based on background luminance.
-</div>
+</ExperienceLanguage>
 
-<div data-lang="zh">
+<ExperienceLanguage lang="zh">
 深度参与 AI 工具平台与在线协作编辑产品研发，聚焦组件复用、流式实时交互、多语言 SEO 与首屏性能优化：
 
 - **[GitMind](https://www.gitmind.cn) AI 工具平台官网**（`Astro + Vue 3 + TypeScript + UnoCSS + Pinia + Vite`）：
@@ -35,4 +37,4 @@ Contributed to production codebases across AI tool landing pages and collaborati
 - **[GitMind](https://www.gitmind.cn) 思维导图与流程图编辑器**（`Vue 2 + TypeScript + Vuex + Webpack`）：
   - 基于 `draw.io` 源码重构流程图编辑页，实现自定义工具栏与侧边栏，封装 **30 余项编辑操作**为统一接口，并通过 `MutationObserver` 同步原生侧边栏状态，适配桌面浏览器、移动 H5 与 App WebView。
   - 支持 **8 种以上格式导出**（PNG、SVG、PDF、Word、Excel、Markdown 等），通过 Canvas 绘制前并行预加载图片解决含图导图偶发空白问题，并按背景亮度自适应切换水印颜色。
-</div>
+</ExperienceLanguage>

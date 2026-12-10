@@ -197,7 +197,7 @@ MDXEditor 的 JSX descriptor 能描述组件属性与 import 来源，但不会�
 - `astro-to-nuxt-ecosystem-fullstack.md`：Markdown 图片、列表、表格和代码。
 - `ai-draft-generation-queue-sse-guide.mdx`：长文、中文语言识别、ExploreCard 与嵌套内容。
 - `miles.mdx` / `miles-zh.mdx`：命名 imports、内联嵌套 JSX、对象属性、client 指令；不支持部分必须明确回退源码并保持原文。
-- `fragments.md` / `fragment.md`：YAML 单引号标签、中文标签、换行、分隔线与强调。
+- `fragments.md` / `fragments-en.md`：YAML 单引号标签、中文标签、换行、分隔线与强调。
 - 补充最小样本覆盖 KaTeX、多行 YAML、未知字段、未知组件和不合法 MDX。
 
 验收：打开→切换视图→编辑普通段落→保存→重开，未编辑组件与元数据不丢失；普通 Markdown、ExploreCard 及其嵌套内容必须能可视化编辑。复杂文章的回退范围需记录，不能以全部回退源码作为通过。
