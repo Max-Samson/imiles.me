@@ -1,8 +1,8 @@
 'use client';
 
-import { Check, Copy, RotateCcw } from 'lucide-react';
+import { Check, Copy, RotateCcw, WrapText } from 'lucide-react';
 import type React from 'react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 interface ComponentPreviewProps {
@@ -45,7 +45,9 @@ export function ComponentPreview({
 }: ComponentPreviewProps) {
   const [activeTab, setActiveTab] = useState<'preview' | 'code'>('preview');
   const [copied, setCopied] = useState(false);
+  const [wrapCode, setWrapCode] = useState(false);
   const [remountKey, setRemountKey] = useState(0);
+  const lineCount = useMemo(() => code.trimEnd().split('\n').length, [code]);
 
   const handleCopy = async () => {
     try {
@@ -63,29 +65,37 @@ export function ComponentPreview({
 
   return (
     <div className={cn('not-prose relative my-6 flex flex-col gap-3', className)}>
-      {/* 1. 选项卡标题栏 (参照 Image #1 极简文字风格 Preview | Code) */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-5 text-sm font-medium select-none">
+      {/* 1. 选项卡标题栏 */}
+      <div className="flex items-center justify-between gap-3">
+        <div
+          role="tablist"
+          aria-label="组件视图切换"
+          className="flex items-center gap-5 text-sm font-medium select-none"
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'preview'}
             onClick={() => setActiveTab('preview')}
             className={cn(
-              'transition-colors cursor-pointer pb-1',
+              'transition-colors cursor-pointer pb-1.5 border-b-2',
               activeTab === 'preview'
-                ? 'text-foreground font-semibold border-b-2 border-foreground'
-                : 'text-muted-foreground hover:text-foreground',
+                ? 'text-foreground font-semibold border-[var(--playground-accent,var(--foreground))]'
+                : 'text-muted-foreground border-transparent hover:text-foreground',
             )}
           >
             Preview
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'code'}
             onClick={() => setActiveTab('code')}
             className={cn(
-              'transition-colors cursor-pointer pb-1',
+              'transition-colors cursor-pointer pb-1.5 border-b-2',
               activeTab === 'code'
-                ? 'text-foreground font-semibold border-b-2 border-foreground'
-                : 'text-muted-foreground hover:text-foreground',
+                ? 'text-foreground font-semibold border-[var(--playground-accent,var(--foreground))]'
+                : 'text-muted-foreground border-transparent hover:text-foreground',
             )}
           >
             Code
@@ -94,21 +104,43 @@ export function ComponentPreview({
 
         {/* 右侧小工具 */}
         <div className="flex items-center gap-2">
+          {activeTab === 'code' && (
+            <button
+              type="button"
+              onClick={() => setWrapCode((prev) => !prev)}
+              aria-pressed={wrapCode}
+              title="切换自动换行"
+              className={cn(
+                'inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-mono transition-colors cursor-pointer',
+                wrapCode
+                  ? 'border-[var(--playground-accent)]/50 bg-[var(--playground-accent)]/12 text-foreground'
+                  : 'border-border/60 bg-muted/30 text-muted-foreground hover:text-foreground hover:bg-muted/60',
+              )}
+            >
+              <WrapText className="size-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Wrap</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={handleCopy}
             title="复制代码"
             aria-label="Copy code"
-            className="inline-flex items-center gap-1.5 rounded-md border border-border/60 bg-muted/30 px-2.5 py-1 text-xs font-mono text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all cursor-pointer shadow-xs active:scale-95"
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-mono transition-all cursor-pointer shadow-xs active:scale-95',
+              copied
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-500'
+                : 'border-border/60 bg-muted/30 text-muted-foreground hover:text-foreground hover:bg-muted/60',
+            )}
           >
             {copied ? (
               <>
-                <Check className="size-3.5 text-emerald-400" />
-                <span className="text-emerald-400 font-medium">Copied!</span>
+                <Check className="size-3.5 text-emerald-500" aria-hidden="true" />
+                <span className="font-medium">Copied!</span>
               </>
             ) : (
               <>
-                <Copy className="size-3.5" />
+                <Copy className="size-3.5" aria-hidden="true" />
                 <span>Copy Code</span>
               </>
             )}
@@ -116,7 +148,7 @@ export function ComponentPreview({
         </div>
       </div>
 
-      {/* 2. 边框卡片预览视窗 (参照 Image #1 Magic UI 结构) */}
+      {/* 2. 边框卡片预览视窗 */}
       <div className="relative rounded-2xl border border-border/70 bg-card/40 backdrop-blur-xl shadow-xl overflow-hidden isolate">
         {/* 卡片右上角浮动动作区 (Replay ↻) */}
         {allowReplay && activeTab === 'preview' && (
@@ -126,9 +158,13 @@ export function ComponentPreview({
               onClick={handleReplay}
               title="重新播放组件动效"
               aria-label="Replay animation"
-              className="flex size-8 items-center justify-center rounded-lg border border-border/60 bg-background/70 backdrop-blur-md text-muted-foreground hover:text-foreground hover:bg-muted transition-all cursor-pointer shadow-xs active:scale-90"
+              className="group flex size-8 items-center justify-center rounded-lg border border-border/60 bg-background/75 backdrop-blur-md text-muted-foreground hover:text-foreground hover:border-[var(--playground-accent)]/50 hover:bg-muted transition-all cursor-pointer shadow-xs active:scale-90"
             >
-              <RotateCcw className="size-4" />
+              <RotateCcw
+                key={remountKey}
+                className="size-4 transition-transform duration-300 group-hover:-rotate-45"
+                aria-hidden="true"
+              />
             </button>
           </div>
         )}
@@ -164,10 +200,23 @@ export function ComponentPreview({
               </div>
             </div>
           ) : (
-            <div className="relative w-full bg-neutral-950 p-6 text-white overflow-x-auto min-h-[300px]">
-              <pre className="font-mono text-xs text-sky-300/90 leading-relaxed">
-                <code>{code}</code>
-              </pre>
+            <div className="relative w-full bg-neutral-950 text-white min-h-[300px]">
+              <div className="flex items-center justify-between border-b border-white/10 px-5 py-2.5 text-[11px] font-mono text-neutral-400">
+                <span>TSX · {lineCount} lines</span>
+                <span className="text-neutral-500">
+                  {wrapCode ? '软换行已开启' : '横向流畅滚动'}
+                </span>
+              </div>
+              <div className="overflow-x-auto scrollbar-none p-5 sm:p-6">
+                <pre
+                  className={cn(
+                    'font-mono text-xs text-sky-300/90 leading-relaxed',
+                    wrapCode ? 'whitespace-pre-wrap break-words' : 'whitespace-pre',
+                  )}
+                >
+                  <code>{code}</code>
+                </pre>
+              </div>
             </div>
           )}
         </div>

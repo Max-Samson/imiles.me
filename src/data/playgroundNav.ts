@@ -114,6 +114,17 @@ export const PLAYGROUND_NAVIGATION: PlaygroundNavCategory[] = [
     label: '轮播与展示',
     items: [
       {
+        id: 'macos-folder',
+        name: 'MacOSFolder',
+        label: '仿 macOS Finder 文件夹',
+        href: '/playground/macos-folder',
+        componentPath: 'src/components/ui/macos-folder.tsx',
+        description:
+          '自适应昼夜双模的 macOS Finder 立体蓝玻璃文件夹。集成 SVG S 型连续折角背板、三层文档折页扇形弹出、活版凹印微章及移动端轻量微露与控制展开。',
+        badge: 'macOS Finder & 3D Glass',
+        isNew: true,
+      },
+      {
         id: 'expanding-carousel',
         name: 'ExpandingCarousel',
         label: '动态展开卡片轮播',

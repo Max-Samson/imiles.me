@@ -1,0 +1,140 @@
+---
+import PlaygroundDocsLayout from '@/layouts/PlaygroundDocsLayout.astro';
+import { ComponentPreview } from '@/components/playground/ComponentPreview';
+import MacOSFolderDemo, { MacOSFolderShowcase } from '@/components/playground/MacOSFolderDemo';
+import PropsTable, { type PropItem } from '@/components/playground/PropsTable.astro';
+import ArchitectureFeatures, {
+  type ArchitectureFeatureItem,
+} from '@/components/playground/ArchitectureFeatures.astro';
+
+const heroCode = `import { MacOSFolder } from '@/components/ui/macos-folder';
+import { Monitor, Sparkles } from 'lucide-react';
+
+export function FolderShowcase() {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-8">
+      <MacOSFolder
+        previewImage={{
+          src: '/projects/mtimer/mtimer-cover-zh.jpeg',
+          alt: 'MTimer 应用预览',
+        }}
+        emblem={<Monitor className="h-11 w-11" strokeWidth={1.6} />}
+      />
+
+      <MacOSFolder
+        previewFallback={<div className="h-full bg-slate-950 p-3 text-sky-300">Canvas 2D</div>}
+        emblem={<Sparkles className="h-11 w-11" strokeWidth={1.6} />}
+        open
+      />
+    </div>
+  );
+}`;
+
+const propItems: PropItem[] = [
+  {
+    prop: 'previewImage',
+    type: '{ src: string; alt?: string }',
+    description: '中心弹出折页展示的主预览图。使用 object-cover 裁切并内置顶部白色 Finder 纸张折边。',
+  },
+  {
+    prop: 'previewFallback',
+    type: 'React.ReactNode',
+    description: '当未传入 previewImage 时渲染的自定义中心折页画布内容（如图表、代码片段或 Live Canvas 视图）。',
+  },
+  {
+    prop: 'leftSheetContent',
+    type: 'React.ReactNode',
+    description: '悬停或展开时向左上侧扇形旋转滑出的辅助文档折页内容，未传时显示默认文档骨架条。',
+  },
+  {
+    prop: 'rightSheetContent',
+    type: 'React.ReactNode',
+    description: '悬停或展开时向右上侧扇形旋转滑出的辅助文档折页内容，未传时显示默认指标骨架条。',
+  },
+  {
+    prop: 'emblem',
+    type: 'React.ReactNode',
+    description: '居中压印在前片 Finder 蓝玻璃封面上的活版凹印 (Letterpress) 图标徽章。',
+  },
+  {
+    prop: 'cornerBadge',
+    type: 'React.ReactNode',
+    description: '前片封面右上角可选角标插槽（如状态点、版本标记等）。',
+  },
+  {
+    prop: 'open',
+    type: 'boolean',
+    default: 'false',
+    description: '受控强制展开开关。设为 true 时通过 data-open="true" 保持三层折页扇形弹出与前盖透视倾角。',
+  },
+  {
+    prop: 'reducedMotion',
+    type: 'boolean',
+    default: 'false',
+    description: '无障碍减弱动态效果开关；配合系统 prefers-reduced-motion 自动抑制 3D 透视旋转与位移。',
+  },
+  {
+    prop: 'className',
+    type: 'string',
+    description: '合并至根容器 .macos-folder 的自定义类名，可用于控制尺寸上限或外边距。',
+  },
+];
+
+const features: ArchitectureFeatureItem[] = [
+  {
+    label: 'Geometry',
+    value: 'SVG S-Curve Backplate',
+    description: '连续路径背板与底角安全内收',
+  },
+  {
+    label: 'Material',
+    value: 'Adaptive Finder Blue Glass',
+    description: '昼夜双模半透明蓝玻璃前盖与内反射',
+  },
+  {
+    label: 'Depth & Fan-Out',
+    value: '3-Sheet CSS 3D Layers',
+    description: 'center / left / right 三层扇形弹出与前盖 17° 透视倾角',
+  },
+  {
+    label: 'Touch & A11y',
+    value: 'Controlled Open + Reduced Motion',
+    description: '支持移动端轻量微露与受控展开态同步',
+  },
+];
+---
+
+<PlaygroundDocsLayout currentId="macos-folder">
+  {/* 1. 主视窗 (Preview / Code / Copy / Replay) */}
+  <ComponentPreview
+    client:load
+    code={heroCode}
+    canvasBackground="dots"
+    minHeight="min-h-[380px]"
+  >
+    <MacOSFolderShowcase client:load />
+  </ComponentPreview>
+
+  {/* 2. Props 参数文档 */}
+  <PropsTable
+    items={propItems}
+    description="纯受控视觉原语组件，零业务数据耦合，既可独立悬停/展开预览，也可嵌入项目卡片等复合容器。"
+  />
+
+  {/* 3. 交互沙盒 */}
+  <section class="space-y-4 pt-4">
+    <div class="border-b border-border/60 pb-3">
+      <h2 class="flex items-center gap-2 text-xl font-bold tracking-tight text-foreground">
+        <span class="text-[var(--playground-accent,var(--brand))]">🎛</span>
+        <span>Interactive Sandbox</span>
+      </h2>
+      <p class="mt-1 text-xs leading-relaxed text-muted-foreground">
+        实时切换预览介质、活版凹印微章、展开锁定与无障碍减弱动态模式。
+      </p>
+    </div>
+    <MacOSFolderDemo client:visible />
+  </section>
+
+  {/* 4. 底层构造规格 */}
+  <ArchitectureFeatures items={features} className="pt-4" />
+</PlaygroundDocsLayout>

@@ -1073,3 +1073,58 @@
       center;
   }
 }
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Hide visible scrollbars across Playground pages while preserving wheel, trackpad, and touch scrolling */
+html:has([data-playground-root]),
+html:has([data-playground-root]) body,
+[data-playground-root],
+[data-playground-root] * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:has([data-playground-root])::-webkit-scrollbar,
+html:has([data-playground-root]) body::-webkit-scrollbar,
+[data-playground-root]::-webkit-scrollbar,
+[data-playground-root] *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+[data-playground-root] [hidden] {
+  display: none !important;
+}
+
+.playground-scroll-fade-y {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 8px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 8px,
+    #000 calc(100% - 20px),
+    transparent 100%
+  );
+}
+
+.playground-scroll-fade-x {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+}

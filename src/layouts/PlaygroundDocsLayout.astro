@@ -8,7 +8,7 @@ import {
   getPrevAndNextPlaygroundItem,
   getAllPlaygroundItems,
 } from '@/data/playgroundNav';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, Check, Copy, Search, X } from 'lucide-react';
 
 interface Props {
   currentId?: string;
@@ -59,42 +59,53 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
   alternateLocales={['zh']}
   breadcrumb={breadcrumb}
 >
-  {/* 统一全页背景色 (bg-background)，彻底移除仅覆盖第一屏的绝对定位光线层，消除滚动色差 */}
+  {/* 统一全页背景色 (bg-background)，移除多余 isolate 避免 fixed 返回顶部按钮被 Footer 遮挡 */}
   <div
     data-playground-root
-    class="relative min-h-screen isolate bg-background pt-24 sm:pt-28 lg:pt-32 pb-16 px-4 sm:px-8 lg:px-12"
+    class="relative min-h-screen bg-background pt-20 sm:pt-24 lg:pt-24 pb-20 px-4 sm:px-8 lg:px-12"
     style="--playground-accent: #0ea5e9;"
   >
+    {/* 顶部极细滚动进度线 (替代显式页面滚动条并提供空间进度感知) */}
+    <div aria-hidden="true" class="fixed top-0 left-0 right-0 z-[51] h-[2px] pointer-events-none">
+      <div
+        data-playground-progress
+        class="h-full w-full origin-left transition-[background-color] duration-200"
+        style="background: var(--playground-accent); transform: scaleX(0);"
+      ></div>
+    </div>
+
     {/* 容器宽度提升至 max-w-[1560px]，彻底释放大屏下预览与文档区域的展示宽度 */}
-    <div class="relative z-10 w-full max-w-[1560px] mx-auto space-y-8">
+    <div class="relative z-10 w-full max-w-[1560px] mx-auto space-y-6 lg:space-y-8">
       {/* ─── 顶部面包屑与全局导航栏 ─── */}
       <header class="w-full flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border/60">
-        <div class="flex items-center gap-3">
-          <BackButton client:load href="/zh" label="首页" className="mb-0" />
-          <span class="text-muted-foreground/40">/</span>
-          <nav aria-label="面包屑导航" class="flex items-center gap-2 text-xs font-mono">
-            <a href="/playground" class="text-muted-foreground hover:text-foreground transition-colors">
+        <div class="flex items-center gap-3 min-w-0">
+          <BackButton client:load href="/zh" label="首页" className="mb-0 shrink-0" />
+          <span class="text-muted-foreground/40 shrink-0">/</span>
+          <nav aria-label="面包屑导航" class="flex items-center gap-2 text-xs font-mono min-w-0">
+            <a href="/playground" class="text-muted-foreground hover:text-foreground transition-colors shrink-0">
               组件演练场
             </a>
-            <span class="text-muted-foreground/40">/</span>
+            <span class="text-muted-foreground/40 shrink-0">/</span>
             {category !== 'Getting Started' && (
               <>
-                <span class="text-muted-foreground">{category}</span>
-                <span class="text-muted-foreground/40">/</span>
+                <span class="text-muted-foreground hidden sm:inline shrink-0">{category}</span>
+                <span class="text-muted-foreground/40 hidden sm:inline shrink-0">/</span>
               </>
             )}
-            <span class="font-semibold text-[var(--playground-accent)]">{resolvedTitle}</span>
+            <span class="font-semibold text-[var(--playground-accent)] truncate">{resolvedTitle}</span>
           </nav>
         </div>
 
         <div class="flex items-center gap-2.5 text-xs font-mono text-muted-foreground">
           <PlaygroundAccentPicker />
-          <span>Magic UI Docs System</span>
+          <span class="hidden sm:inline-flex items-center rounded-full border border-border/60 bg-muted/25 px-2.5 py-0.5 text-[11px] text-muted-foreground">
+            {allItems.length - 1} Components
+          </span>
         </div>
       </header>
 
       {/* ─── 移动端水平滚动导航胶囊 ─── */}
-      <nav aria-label="组件列表" class="md:hidden w-full overflow-x-auto pb-2 scrollbar-none">
+      <nav aria-label="组件列表" class="md:hidden w-full overflow-x-auto pb-2 pr-6 scrollbar-none playground-scroll-fade-x">
         <div class="flex items-center gap-1.5 min-w-max">
           {
             allItems.map((item) => {
@@ -102,6 +113,8 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
               return (
                 <a
                   href={item.href}
+                  data-playground-active-pill={isActive ? 'true' : undefined}
+                  aria-current={isActive ? 'page' : undefined}
                   class:list={[
                     'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap',
                     isActive
@@ -124,56 +137,109 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
 
       {/* ─── 核心左右双栏布局 (解除 max-w-4xl 瓶颈，允许主体在宽屏自然展开) ─── */}
       <div class="flex gap-8 lg:gap-12 items-start">
-        {/* ─── 左侧固钉导航栏 (Left Sticky Sidebar) ─── */}
-        <nav aria-label="组件文档导航" class="w-56 lg:w-60 shrink-0 hidden md:block sticky top-24 lg:top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-4 space-y-8 select-none">
-          {
-            PLAYGROUND_NAVIGATION.map((group) => (
-              <div class="space-y-2">
-                <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground/70 px-3">
-                  {group.category}
-                </p>
-                <ul class="space-y-1">
-                  {group.items.map((item) => {
-                    const isActive = item.id === detectedId;
-                    return (
-                      <li>
-                        <a
-                          href={item.href}
-                          class:list={[
-                            'flex items-center justify-between px-3 py-2 rounded-xl text-sm transition-all',
-                            // 选中态统一跟随 Playground 全局强调色。
-                            isActive
-                              ? 'playground-accent-active font-semibold shadow-xs'
-                              : 'text-muted-foreground hover:text-foreground hover:bg-muted/50 border border-transparent',
-                          ]}
+        {/* ─── 左侧固钉导航栏 (Left Sticky Sidebar，隐藏滚动条并带搜索筛选) ─── */}
+        <aside class="w-60 lg:w-64 shrink-0 hidden md:flex md:flex-col sticky top-20 lg:top-24 max-h-[calc(100vh-6.5rem)] select-none">
+          <div class="relative mb-3 pr-2">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/70"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              data-playground-filter
+              placeholder="快速筛选组件..."
+              aria-label="快速筛选组件"
+              class="w-full rounded-xl border border-border/60 bg-muted/25 py-1.5 pl-8 pr-11 text-xs text-foreground placeholder:text-muted-foreground/65 transition-colors focus:border-[var(--playground-accent)] focus:bg-background focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            />
+            <kbd
+              data-playground-kbd
+              class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rounded border border-border/60 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground/75"
+            >
+              /
+            </kbd>
+            <button
+              type="button"
+              data-playground-clear
+              hidden
+              aria-label="清空搜索"
+              class="absolute right-3.5 top-1/2 -translate-y-1/2 rounded-md p-0.5 text-muted-foreground hover:text-foreground cursor-pointer"
+            >
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <nav
+            aria-label="组件文档导航"
+            class="overflow-y-auto scrollbar-none playground-scroll-fade-y pt-1 pb-6 pr-2 space-y-6"
+          >
+            {
+              PLAYGROUND_NAVIGATION.map((group) => (
+                <div class="space-y-1.5" data-playground-group>
+                  <div class="flex items-center justify-between px-3">
+                    <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground/70">
+                      {group.category}
+                    </p>
+                    <span class="text-[10px] font-mono text-muted-foreground/45">
+                      {group.items.length}
+                    </span>
+                  </div>
+                  <ul class="space-y-1">
+                    {group.items.map((item) => {
+                      const isActive = item.id === detectedId;
+                      return (
+                        <li
+                          data-playground-item
+                          data-search-text={`${item.name} ${item.label} ${group.category} ${group.label}`.toLowerCase()}
                         >
-                          <div class="flex items-center gap-2 truncate">
-                            {isActive && (
-                              <span class="size-1.5 rounded-full bg-[var(--playground-accent)] shrink-0" aria-hidden="true"></span>
+                          <a
+                            href={item.href}
+                            data-playground-active-link={isActive ? 'true' : undefined}
+                            aria-current={isActive ? 'page' : undefined}
+                            class:list={[
+                              'group flex items-center justify-between px-3 py-2 rounded-xl text-[13px] transition-all',
+                              isActive
+                                ? 'playground-accent-active font-semibold shadow-xs'
+                                : 'text-muted-foreground hover:text-foreground hover:bg-muted/50 border border-transparent hover:translate-x-0.5',
+                            ]}
+                          >
+                            <div class="flex items-center gap-2 min-w-0">
+                              {isActive && (
+                                <span
+                                  class="size-1.5 rounded-full bg-[var(--playground-accent)] shrink-0"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span class="truncate">{item.name}</span>
+                            </div>
+                            {item.isNew && (
+                              <span
+                                class:list={[
+                                  'ml-2 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full border leading-none shrink-0',
+                                  isActive
+                                    ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                                    : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+                                ]}
+                              >
+                                New
+                              </span>
                             )}
-                            <span class="truncate">{item.name}</span>
-                          </div>
-                          {item.isNew && (
-                            <span
-                              class:list={[
-                                'ml-2 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full border leading-none shrink-0',
-                                isActive
-                                  ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
-                                  : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-                              ]}
-                            >
-                              New
-                            </span>
-                          )}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))
-          }
-        </nav>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))
+            }
+            <p
+              data-playground-empty
+              hidden
+              class="px-3 py-6 text-center text-xs text-muted-foreground"
+            >
+              未找到匹配组件
+            </p>
+          </nav>
+        </aside>
 
         {/* ─── 右侧主体内容区 ─── */}
         <div class="flex-1 min-w-0 w-full pb-16">
@@ -221,11 +287,23 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
               </div>
             </div>
 
-            <div class="flex items-center gap-2 pt-1 font-mono text-xs text-muted-foreground">
+            <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs text-muted-foreground">
               <span>Source:</span>
-              <code class="bg-muted/40 px-2 py-0.5 rounded text-foreground border border-border/40">
-                {resolvedPath}
-              </code>
+              <button
+                type="button"
+                data-playground-copy-source={resolvedPath}
+                title="点击复制源码路径"
+                class="group inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border/50 bg-muted/40 px-2.5 py-0.5 text-foreground transition-colors hover:border-[var(--playground-accent)]/50 hover:bg-muted/70"
+              >
+                <code>{resolvedPath}</code>
+                <span data-copy-icon class="inline-flex text-muted-foreground group-hover:text-foreground">
+                  <Copy className="size-3" aria-hidden="true" />
+                </span>
+                <span data-copied-icon hidden class="inline-flex items-center gap-1 text-emerald-500">
+                  <Check className="size-3" aria-hidden="true" />
+                  <span class="text-[10px]">Copied</span>
+                </span>
+              </button>
             </div>
           </div>
 
@@ -236,17 +314,225 @@ const resolvedBadge = Astro.props.badge ?? fm.badge ?? current?.badge ?? 'UI Pri
           ]}>
             <slot />
           </div>
+
+          {/* ─── 底部上下组件切换卡片 ─── */}
+          {(prev || next) && (
+            <nav
+              aria-label="上下组件切换"
+              class="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-3 pt-6 border-t border-border/60"
+            >
+              {prev ? (
+                <a
+                  href={prev.href}
+                  class="playground-pager-card group flex flex-col gap-1 rounded-2xl border border-border/60 bg-card/40 p-4 backdrop-blur-sm transition-all hover:bg-card/70"
+                >
+                  <span class="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
+                    <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
+                    <span>上一个组件</span>
+                  </span>
+                  <span class="text-sm font-semibold text-foreground transition-colors group-hover:text-[var(--playground-accent)]">
+                    {prev.name}
+                  </span>
+                  <span class="text-xs text-muted-foreground truncate">{prev.label}</span>
+                </a>
+              ) : (
+                <div class="hidden sm:block" />
+              )}
+
+              {next ? (
+                <a
+                  href={next.href}
+                  class="playground-pager-card group flex flex-col items-end gap-1 rounded-2xl border border-border/60 bg-card/40 p-4 text-right backdrop-blur-sm transition-all hover:bg-card/70 sm:col-start-2"
+                >
+                  <span class="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground">
+                    <span>下一个组件</span>
+                    <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                  <span class="text-sm font-semibold text-foreground transition-colors group-hover:text-[var(--playground-accent)]">
+                    {next.name}
+                  </span>
+                  <span class="text-xs text-muted-foreground truncate">{next.label}</span>
+                </a>
+              ) : (
+                <div class="hidden sm:block" />
+              )}
+            </nav>
+          )}
         </div>
       </div>
     </div>
+
+    {/* 回到顶部浮动胶囊 (隐藏页面滚动条后的快捷返顶) */}
+    <button
+      type="button"
+      data-playground-scroll-top
+      aria-label="返回页面顶部"
+      title="返回顶部"
+      class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/85 px-3 py-2 text-xs font-mono text-muted-foreground shadow-lg backdrop-blur-md transition-all duration-200 opacity-0 translate-y-3 pointer-events-none hover:border-[var(--playground-accent)] hover:text-foreground cursor-pointer"
+    >
+      <ArrowUp className="size-3.5" aria-hidden="true" />
+      <span>Top</span>
+    </button>
   </div>
 </BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-playground-root]');
+
+  if (root) {
+    // Keep active navigation pill / sidebar link centered inside its own scroll container
+    const activePill = root.querySelector<HTMLElement>('[data-playground-active-pill="true"]');
+    const pillNav = activePill?.closest<HTMLElement>('nav');
+    if (activePill && pillNav && pillNav.scrollWidth > pillNav.clientWidth) {
+      const targetLeft =
+        activePill.offsetLeft - pillNav.clientWidth / 2 + activePill.offsetWidth / 2;
+      pillNav.scrollLeft = Math.max(0, targetLeft);
+    }
+
+    const activeSidebarLink = root.querySelector<HTMLElement>('[data-playground-active-link="true"]');
+    const sidebarNav = activeSidebarLink?.closest<HTMLElement>('nav');
+    if (activeSidebarLink && sidebarNav && sidebarNav.scrollHeight > sidebarNav.clientHeight) {
+      const targetTop =
+        activeSidebarLink.offsetTop -
+        sidebarNav.clientHeight / 2 +
+        activeSidebarLink.offsetHeight / 2;
+      sidebarNav.scrollTop = Math.max(0, targetTop);
+    }
+
+    // Scroll progress hairline & floating back-to-top button
+    const progressEl = root.querySelector<HTMLElement>('[data-playground-progress]');
+    const scrollTopBtn = root.querySelector<HTMLButtonElement>('[data-playground-scroll-top]');
+    let rafId = 0;
+
+    const updateScrollUI = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+
+      if (progressEl) {
+        progressEl.style.transform = `scaleX(${progress})`;
+      }
+      if (scrollTopBtn) {
+        const showTop = scrollY > 360;
+        scrollTopBtn.disabled = !showTop;
+        scrollTopBtn.classList.toggle('opacity-0', !showTop);
+        scrollTopBtn.classList.toggle('translate-y-3', !showTop);
+        scrollTopBtn.classList.toggle('pointer-events-none', !showTop);
+      }
+    };
+
+    const scheduleScrollUpdate = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollUI);
+    };
+
+    updateScrollUI();
+    window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+    new ResizeObserver(scheduleScrollUpdate).observe(root);
+
+    scrollTopBtn?.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+
+    // Sidebar quick filter + `/` keyboard shortcut
+    const filterInput = root.querySelector<HTMLInputElement>('[data-playground-filter]');
+    const kbdBadge = root.querySelector<HTMLElement>('[data-playground-kbd]');
+    const clearBtn = root.querySelector<HTMLButtonElement>('[data-playground-clear]');
+    const emptyMsg = root.querySelector<HTMLElement>('[data-playground-empty]');
+    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-playground-group]'));
+
+    const applyFilter = (rawQuery: string) => {
+      const query = rawQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      groups.forEach((group) => {
+        const items = Array.from(group.querySelectorAll<HTMLElement>('[data-playground-item]'));
+        let groupMatches = 0;
+        items.forEach((item) => {
+          const text = item.dataset.searchText ?? '';
+          const matched = !query || text.includes(query);
+          item.hidden = !matched;
+          if (matched) {
+            groupMatches += 1;
+            visibleCount += 1;
+          }
+        });
+        group.hidden = groupMatches === 0;
+      });
+
+      if (emptyMsg) emptyMsg.hidden = visibleCount > 0;
+      if (kbdBadge) kbdBadge.hidden = query.length > 0;
+      if (clearBtn) clearBtn.hidden = query.length === 0;
+    };
+
+    filterInput?.addEventListener('input', () => applyFilter(filterInput.value));
+    clearBtn?.addEventListener('click', () => {
+      if (!filterInput) return;
+      filterInput.value = '';
+      applyFilter('');
+      filterInput.focus();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        const active = document.activeElement;
+        const isTyping =
+          active instanceof HTMLInputElement ||
+          active instanceof HTMLTextAreaElement ||
+          active instanceof HTMLSelectElement ||
+          active?.getAttribute('contenteditable') === 'true';
+        if (!isTyping && filterInput) {
+          const aside = filterInput.closest('aside');
+          if (aside && window.getComputedStyle(aside).display !== 'none') {
+            event.preventDefault();
+            filterInput.focus();
+          }
+        }
+      } else if (event.key === 'Escape' && document.activeElement === filterInput && filterInput) {
+        if (filterInput.value) {
+          filterInput.value = '';
+          applyFilter('');
+        } else {
+          filterInput.blur();
+        }
+      }
+    });
+
+    // One-click copy for component Source path
+    const copySourceBtn = root.querySelector<HTMLButtonElement>('[data-playground-copy-source]');
+    let copyTimer = 0;
+    copySourceBtn?.addEventListener('click', async () => {
+      const path = copySourceBtn.dataset.playgroundCopySource;
+      if (!path) return;
+      try {
+        await navigator.clipboard.writeText(path);
+        const copyIcon = copySourceBtn.querySelector<HTMLElement>('[data-copy-icon]');
+        const copiedIcon = copySourceBtn.querySelector<HTMLElement>('[data-copied-icon]');
+        if (copyIcon) copyIcon.hidden = true;
+        if (copiedIcon) copiedIcon.hidden = false;
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          if (copyIcon) copyIcon.hidden = false;
+          if (copiedIcon) copiedIcon.hidden = true;
+        }, 1800);
+      } catch {
+        // Ignore clipboard errors in restricted environments.
+      }
+    });
+  }
+</script>
 
 <style>
   :global(.playground-accent-active) {
     color: var(--playground-accent);
     background: color-mix(in srgb, var(--playground-accent) 12%, transparent);
     border: 1px solid color-mix(in srgb, var(--playground-accent) 30%, transparent);
+  }
+
+  :global(.playground-pager-card:hover) {
+    border-color: color-mix(in srgb, var(--playground-accent) 45%, transparent);
   }
 
   /* Inline code badges must not style the code inside fenced blocks or demos. */

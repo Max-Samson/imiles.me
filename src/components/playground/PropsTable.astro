@@ -30,10 +30,15 @@ const { items, title = 'Props & API Reference', description, className } = Astro
 
 <section class={cn("space-y-4", className)}>
   <div class="border-b border-border/60 pb-3">
-    <h2 class="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
-      <span class="text-[var(--playground-accent,var(--brand))]">⚡</span>
-      <span>{title}</span>
-    </h2>
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
+        <span class="text-[var(--playground-accent,var(--brand))]">⚡</span>
+        <span>{title}</span>
+      </h2>
+      <span class="rounded-full border border-border/60 bg-muted/25 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+        {items.length} props
+      </span>
+    </div>
     {description && (
       <p class="text-xs text-muted-foreground mt-1 leading-relaxed">
         {description}
@@ -41,7 +46,7 @@ const { items, title = 'Props & API Reference', description, className } = Astro
     )}
   </div>
 
-  <div class="overflow-x-auto rounded-2xl border border-border/70 bg-card/40 backdrop-blur-xl shadow-sm">
+  <div class="overflow-x-auto scrollbar-none rounded-2xl border border-border/70 bg-card/40 backdrop-blur-xl shadow-sm">
     <table class="w-full text-left text-xs border-collapse font-mono">
       <thead>
         <tr class="border-b border-border/60 text-muted-foreground uppercase tracking-wider bg-muted/20 select-none">
