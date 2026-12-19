@@ -48,14 +48,14 @@ This site is organized into several content areas that map to the project source
 
 ### Hi, I'm Miles
 - URL: https://imiles.me/blog/miles
-- Description: A short introduction to Miles: a Class of 2026 full-stack web engineer focused on Vue, Nuxt, Node.js, Cloudflare, AI products, and long-form writing.
+- Description: A short introduction to Miles: a Class of 2026 full-stack engineer (Vue / Nuxt / Node.js / Cloudflare) experienced in global SaaS, overseas AI products, multilingual SEO, and long-form writing.
 - Keywords: introduction, fullstack, engineering, ai
 
 ## Chinese Blog Posts
 
 ### 你好，我是 Miles
 - URL: https://imiles.me/zh/blog/miles
-- Description: Miles 的简短自我介绍：2026 届计算机本科、全栈 Web 工程师（Vue / Nuxt / Node.js / Cloudflare），关注 AI 产品、工程体验与长期写作。
+- Description: Miles 的简短自我介绍：2026 届计算机本科、全栈开发工程师（Vue / Nuxt / Node.js / Cloudflare），具备多语言出海 SaaS 与 AI 产品全栈研发经验，关注工程体验与长期写作。
 - Keywords: introduction, fullstack, engineering, ai
 
 ### AI 初稿生成系统设计：从同步超时到 Queue、SSE 与阶段化任务编排

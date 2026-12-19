@@ -9,32 +9,38 @@ year: "2025"
 startDate: "2025-09"
 endDate: "2026-04"
 type: "work"
-tags: ["Astro", "Vue 3", "Vue 2", "TypeScript", "UnoCSS", "draw.io", "i18n (11 Languages)", "Internship"]
-tagsZh: ["Astro 岛屿架构", "Vue 3 / Vue 2", "TypeScript", "UnoCSS", "draw.io 重构", "11 国语言国际化", "工程实习"]
+tags: ["Astro", "Vue 3", "Vue 2", "TypeScript", "Pinia", "UnoCSS", "draw.io / mxGraph", "i18n (11 Languages)", "Internship"]
+tagsZh: ["Astro 岛屿架构", "Vue 3 / Vue 2", "TypeScript", "Pinia", "UnoCSS", "draw.io / mxGraph", "11 国语言国际化", "工程实习"]
 ---
 
 import ExperienceLanguage from '@/components/home/ExperienceLanguage.astro';
 
 <ExperienceLanguage lang="en">
-Contributed to production codebases across AI tool landing pages and collaborative diagramming products, focusing on component reuse, real-time interaction, multilingual SEO, and rendering performance:
+Contributed to production codebases on **[GitMind](https://www.gitmind.com)** — an AI mind-mapping, flowchart, whiteboard, and knowledge-management platform serving global education and workplace scenarios across 160+ countries and regions (57M global active users, 20M+ app downloads, 5M monthly visits across web, desktop, and mobile; converting documents, web pages, audio, and video into mind maps, flowcharts, AI notes, and quizzes). Owned domestic and international AI tool pages, multi-device adaptation, and collaborative flowchart editor refactoring:
 
-- **[GitMind](https://www.gitmind.com) AI Tools Platform** (`Astro + Vue 3 + TypeScript + UnoCSS + Pinia + Vite`):
-  - Developed **10+ AI tool pages**: diagram & UML generators sharing reusable prompt, Mermaid, and reference-image inputs; book summarization with SSE streaming; and long-running PDF translation (`pdfjs-dist` Canvas previews + WebSocket heartbeat reconnection and task retry).
-  - Engineered dedicated SEO landing pages with build-time localized metadata and `HowTo` / `FAQPage` JSON-LD, automating an ExcelJS translation pipeline that outputs **484 static pages across 11 languages**.
-  - Applied Astro islands partial hydration and on-demand Element Plus imports, reducing first-screen JS from **350 KB to 50 KB** and cutting TTI from **3.2s to 1.5s**.
-- **[GitMind](https://www.gitmind.com) Mind Map & Flowchart Editor** (`Vue 2 + TypeScript + Vuex + Webpack`):
-  - Refactored the flowchart editor from `draw.io` source with custom toolbars and sidebars, encapsulating **30+ editing actions** behind a unified API and syncing native sidebar state via `MutationObserver` across desktop, mobile H5, and App WebView.
-  - Built an **8+ format export pipeline** (PNG, SVG, PDF, Word, Excel, Markdown, etc.), eliminating intermittent blank exports via parallel image preloading and switching watermark contrast based on background luminance.
+- **[GitMind](https://www.gitmind.com) AI Content Generation & Smart Learning Tools Platform** (`Astro + Vue 3 + TypeScript + Pinia + UnoCSS + Vite`):
+  - **YouTube Course Notes & Meeting Recaps**: Built video subtitle parsing and file-upload workflows across domestic and international sites. International users paste YouTube lecture links, choose models and output languages with optional timestamps, and pass parsed transcripts into the editor to refine chapters, append notes, and jump back to matching video timestamps from nodes; also supports pre-meeting outlines from long articles/links and post-meeting conversion of recordings, whiteboard photos, or specs into editable topic, conclusion, and action-item maps.
+  - **E-Book Summarization & Foreign-Language PDF Translation**: Built AI book summarization (SSE streaming, model/language selection, chapter outlines, copy/TXT export, and automatic reuse of uploaded books when guests log in to generate mind maps) and long-running PDF translation (`pdfjs-dist` page reading, Canvas original previews, free 3-page trial translation for terminology checks before full translation, WebSocket progress with heartbeat reconnection and retry, mobile Safari download compatibility, and one-click translation-to-mind-map conversion), plus file-to-map tracking to reopen existing maps instead of creating duplicates.
+  - **Business Flowchart & UML Diagram Generation**: Built flowchart, class, and sequence diagram tools sharing reusable prompt, Mermaid, and reference-image input/preview components; supports approval-rule or reference-image flowchart generation with full-screen branch inspection, Mermaid syntax pre-validation with error prompts and retry on failure, JPG/PNG/SVG export, and saving into the online editor.
+  - **Guest Trial Continuity & Membership Quota Prompts**: Preserved pasted long text or YouTube URLs when unauthenticated guests triggered generation and auto-restored inputs to continue after login; surfaced membership tier and credit-balance prompts to confirm credit usage, top up, or upgrade when free quotas ran out.
+  - **Multilingual SEO & First-Screen Performance**: Built dedicated SEO landing pages with build-time localized metadata and `HowTo` / `FAQPage` JSON-LD via an automated ExcelJS pipeline outputting **484 static pages across 11 languages**; applied Astro islands partial hydration and on-demand Element Plus imports to cut first-screen JS from **350 KB to 50 KB** and TTI from **3.2s to 1.5s**.
+- **[GitMind](https://www.gitmind.com) Mind Map & Flowchart Collaborative Editor** (`Vue 2 + TypeScript + Vuex + draw.io + Webpack`):
+  - **Complex Diagramming & Org-Chart Layout**: Refactored `draw.io` toolbars, sidebars, and context menus in Vue, encapsulating **30+ editing actions** behind a unified API and syncing native sidebar state via `MutationObserver` across desktop, mobile H5, and App WebView; added per-shape connector adjustments, batch node locking to prevent accidental drags, auto-expanding/collapsing style panels on selection, a floating shape library eliminating canvas jump, and `mxGraph` automatic org-chart layouts (horizontal/vertical hierarchy re-layout and radial layout for peer teams).
+  - **Cross-Team Sharing & Read-Only Review**: Implemented link sharing with access passwords so reviewers can inspect end-to-end flows and zoom into branch conditions and rejection paths; read-only mode retains pan/zoom navigation while disabling shape edits and context menus, re-verifying read-only status before autosave to prevent accidental overwrites.
+  - **Presentation Exports & Wide-Format Printing**: Built an **8+ format export pipeline** (transparent PNG, SVG, PDF archival, Word outlines, Excel, Markdown, etc.), eliminating intermittent blank exports via parallel image preloading and adapting watermark contrast to background luminance; routed oversized high-res JPG/PNG exports past browser canvas limits to server-side rendering while preserving scale, background, and watermarks; added landscape wide-flowchart printing with custom paper sizes and automatic mm/inch conversion preserving physical dimensions.
 </ExperienceLanguage>
 
 <ExperienceLanguage lang="zh">
-深度参与 AI 工具平台与在线协作编辑产品研发，聚焦组件复用、流式实时交互、多语言 SEO 与首屏性能优化：
+深度参与全球化 AI 生产力平台 **[GitMind · 思乎](https://www.gitmind.cn)** 的前端研发（面向全球教育与办公场景，覆盖 160 多个国家和地区，全球活跃用户达 5700 万、应用下载量突破 2000 万、月访问量达 500 万，覆盖 Web、桌面端及移动端，支持将文档、网页、音视频转化为思维导图、流程图、AI 笔记及学习测验）。负责国内站与海外站 10 余个 AI 工具页面开发、接口联调与多端适配，并重构协作流程图工作台：
 
-- **[GitMind](https://www.gitmind.cn) AI 工具平台官网**（`Astro + Vue 3 + TypeScript + UnoCSS + Pinia + Vite`）：
-  - 负责 **10 余个 AI 工具页**开发与联调：为流程图、类图、时序图与 UML 生成器复用输入预览组件（支持提示词、Mermaid 与参考图）；对接书籍总结（SSE 流式展示）与耗时较长的 PDF 翻译（`pdfjs-dist` 解析、Canvas 原文预览及 WebSocket 心跳重连与任务重试）。
-  - 为各工具设计独立 SEO 落地页，构建期写入本地化元数据与 `HowTo` / `FAQPage` JSON-LD，并通过 ExcelJS 批量维护译文生成覆盖 **11 种语言的 484 个静态页面**。
-  - 采用 Astro 岛屿架构按需水合与 Element Plus 按需引入，将首屏 JS 从 **350 KB 降至 50 KB**，页面可交互时间（TTI）从 **3.2 秒缩短至 1.5 秒**。
-- **[GitMind](https://www.gitmind.cn) 思维导图与流程图编辑器**（`Vue 2 + TypeScript + Vuex + Webpack`）：
-  - 基于 `draw.io` 源码重构流程图编辑页，实现自定义工具栏与侧边栏，封装 **30 余项编辑操作**为统一接口，并通过 `MutationObserver` 同步原生侧边栏状态，适配桌面浏览器、移动 H5 与 App WebView。
-  - 支持 **8 种以上格式导出**（PNG、SVG、PDF、Word、Excel、Markdown 等），通过 Canvas 绘制前并行预加载图片解决含图导图偶发空白问题，并按背景亮度自适应切换水印颜色。
+- **[GitMind](https://www.gitmind.cn) AI 内容生成与智能学习工具官网**（`Astro + Vue 3 + TypeScript + Pinia + UnoCSS + Vite`）：
+  - **YouTube 课程笔记与会议复盘**：接入视频字幕解析与文件上传。海外站支持粘贴 YouTube 课程链接、选择模型与输出语言并按需保留时间戳，解析后直传编辑器生成导图，支持调整章节层级、补充笔记并按节点时间戳回看讲解；会前可粘贴长文或网页链接生成讨论提纲，会后可将会议录音、白板照片或需求文档转为可编辑导图，按议题整理讨论要点、结论与待办事项。
+  - **电子书与外文 PDF 转思维导图**：负责 AI 书籍总结（SSE 流式展示、选模型与摘要语言、按章节浏览要点、复制或下载 TXT，游客读完摘要后再登录生成导图自动复用已上传书籍免重新总结）与外文 PDF 翻译（先免费试译前 3 页核对专业术语再翻译全文，基于 `pdfjs-dist` 读取页数并结合 Canvas 原文预览，WebSocket 实时展示进度并支持心跳重连与失败重试，适配移动端 Safari 下载并支持译文直转思维导图）；记录文件与导图对应关系，同页再次点击“生成导图”时直接打开原图补充笔记，避免重复创建文档。
+  - **业务流程与 UML 图智能生成**：负责流程图、类图与时序图工具开发，复用提示词、Mermaid 与参考图输入预览组件；支持输入不同金额审批规则或上传参考图生成流程图后全屏核对审批分支，粘贴 Mermaid 代码预览类关系与接口调用顺序，绘图前校验语法并提示错误、生成失败支持重试，支持导出 JPG、PNG、SVG 或保存至在线编辑器继续调整。
+  - **游客试用与会员权益提示**：游客粘贴长文或 YouTube 链接点击生成触发登录时，页面暂存输入内容并在登录成功后自动回填继续生成；免费次数用完时，结合会员资格与算粒余额提示确认本次消耗、补充算粒或开通会员。
+  - **多语言 SEO 与首屏性能优化**：设计独立 SEO 落地页并在构建期写入本地化元数据与 `HowTo` / `FAQPage` JSON-LD，通过 ExcelJS 批量维护生成覆盖 **11 种语言的 484 个静态页面**；采用 Astro 岛屿按需水合与 Element Plus 按需引入，将首屏 JS 从 **350 KB 降至 50 KB**，TTI 从 **3.2 秒缩短至 1.5 秒**。
+- **[GitMind](https://www.gitmind.cn) 思维导图与流程图协作编辑器**（`Vue 2 + TypeScript + Vuex + draw.io + Webpack`）：
+  - **复杂流程绘制与组织架构排版**：基于 `draw.io` 源码用 Vue 重构工具栏、侧栏与右键菜单，封装 **30 余项编辑操作**为统一接口并通过 `MutationObserver` 同步原生侧边栏状态，适配桌面浏览器、移动 H5 与 App WebView；支持右键调整单个图形连接点、批量锁定已排好节点避免补画分支时误拖，选中图形自动展开样式面板、取消选择收起，将图形库改为浮层解决反复开合时画布跳动问题；为组织架构图接入 `mxGraph` 自动布局，部门合并或拆分调整连线后可按汇报关系横向或纵向排列节点，平级团队可切换环形布局。
+  - **跨部门方案分享与只读评审**：接入链接分享与访问密码保护，评审人员可先看全貌再放大核对各级审批条件与驳回路径；只读模式保留画布导航与缩放、禁用图形编辑与右键菜单，并在自动保存前再次校验只读状态，避免评审时误改原图。
+  - **汇报材料导出与宽幅流程图打印**：支持透明背景 PNG、SVG、PDF 归档、Word 大纲、Excel、Markdown 等 **8 种以上格式导出**，通过 Canvas 绘制前并行预加载图片解决含图导出偶发空白问题，并按背景亮度自适应切换水印颜色；高清 JPG/PNG 超出浏览器画布上限时自动转由服务端生成，保留缩放比例、背景与水印；宽幅流程图打印支持横向排版与自定义纸张尺寸，切换毫米与英寸时自动换算宽高保持实际物理尺寸不变。
 </ExperienceLanguage>

@@ -9,28 +9,36 @@ year: "2026"
 startDate: "2026-04"
 endDate: "present"
 type: "work"
-tags: ["Nuxt 4", "Nitro", "Cloudflare Workers", "D1 / Drizzle ORM", "Queues & Cron", "Stripe", "SSE"]
-tagsZh: ["Nuxt 4 全栈", "Nitro", "Cloudflare Workers", "D1 / Drizzle ORM", "Queues & Cron", "Stripe 支付", "SSE 流式"]
+tags: ["Nuxt 4", "Vue 3", "Nitro", "Cloudflare Workers", "D1 / Drizzle ORM", "Queues & Cron", "Stripe", "SSE"]
+tagsZh: ["Nuxt 4 全栈", "Vue 3", "Nitro", "Cloudflare Workers", "D1 / Drizzle ORM", "Queues & Cron", "Stripe 支付", "SSE 流式"]
 ---
 
 import ExperienceLanguage from '@/components/home/ExperienceLanguage.astro';
 
 <ExperienceLanguage lang="en">
-Leading end-to-end full-stack delivery for AI products across frontend architecture, Cloudflare edge services, async pipelines, payments, and internal tooling:
+Leading end-to-end full-stack delivery and operations for **[AskSoul.me](https://asksoul.me/en)** (`Nuxt 4 + Vue 3 + TypeScript + Nitro + Drizzle ORM + Cloudflare + Stripe`), a multilingual AI assessment and personalized report platform in Simplified Chinese, Traditional Chinese, English, and Japanese — enabling users to enter assessments from articles, inspect free results, and purchase AI deep-dive reports, while equipping the operations team with content creation, publishing, and sales analytics tooling:
 
-- **[AskSoul.me](https://asksoul.me/en)** (4-language AI assessment & content platform: EN, JA, ZH-Hans, ZH-Hant):
-  - **Nuxt 4 Migration & Build Optimization**: Migrated the platform from Astro to Nuxt 4 + Nitro on Cloudflare Workers (`D1`, `KV`, `R2`, `Queues`, `Browser Rendering`). Diagnosed a 23-minute build bottleneck (Nitro bundling ~87% of total time) with phased Rollup timing and memory sampling, removed duplicate locale metadata imports, lazy-loaded chart/screenshot dependencies, and fixed CI type-check OOM failures.
-  - **D1 Query Optimization & AI Citation Validation**: Eliminated N+1 snapshot reads spotted in D1 Insights via SQL `JOIN`s, collapsing recommendation lists and per-locale Sitemaps into single queries. Integrated the company AI gateway with prompt versioning, primary/fallback models, server-side calculations, and section-level citation verification with partial retries.
-  - **Async Queues & Lease-Checked Recovery**: Decoupled long report generation from checkout callbacks into a dedicated Cloudflare Queue with SSE progress streaming and a per-minute Cron recovery worker that verifies task leases before writing back.
-  - **Stripe Checkout, SEO & Admin Workbench**: Built Stripe Checkout with fixed bundle pricing, webhook signature verification, per-chapter authorization, prepaid quizzes saved for later completion, verified-email guest order recovery, and Browser Rendering PDF export. Verified 130 URLs across 4 locales and built an operations workbench featuring 6-template AI drafting and USD net-revenue analytics.
+- **Full-Stack Migration, Build & D1 Optimization**: Migrated the platform from Astro to Nuxt 4 + Nitro on Cloudflare Workers (`D1`, `KV`, `R2`, `Queues`, `Browser Rendering`). Diagnosed a 23-minute build bottleneck (Nitro bundling ~87% of total time) with phased Rollup timing and memory sampling, removed duplicate locale metadata imports, lazy-loaded chart/screenshot dependencies, and fixed CI type-check OOM failures; eliminated N+1 published-snapshot reads spotted in D1 Insights via SQL `JOIN`s, collapsing recommendation lists and per-locale Sitemaps into single queries.
+- **Assessment Frontend Architecture & AI Report Delivery**: Built reusable configurable Vue quiz components for psychological age and attachment-style assessments (switching questions, scoring rules, and result views via config; completing 12 attachment-scenario questions renders instant radar charts and relationship advice). Integrated the company AI gateway with prompt versioning, primary/fallback models, server-side baseline calculations, and section-level citation checks with partial retries; decoupled long report generation from checkout callbacks into a dedicated Cloudflare Queue with SSE incremental streaming for talent strengths and career advice without full-report waiting, order-based progress lookup/recovery on disconnect, and a per-minute Cron worker verifying task leases before write-back.
+- **Authentication & Stripe Payment Loop**:
+  - **Cross-Device Order Recovery**: Integrated email verification codes and Google OAuth, unifying session state across the navbar, checkout page, and account center so users who pay as guests on mobile can sign in with the same verified email on desktop to recover orders and read purchased reports.
+  - **Single & Bundled Checkout + Multilingual SEO**: Built Stripe Checkout supporting standalone report purchases and bundled talent-assessment add-ons, webhook verification, and per-chapter authorization — allowing users to read already-generated reports immediately and complete remaining assessments later from the account center without paying again; added permission-checked Browser Rendering PDF export and verified 130 URLs across 4 locales.
+- **AI Content Operations Workbench**: Built a custom article-editing workbench supporting 6 templates (rankings, comparisons, step-by-step guides, etc.); for listicles, editors specify topic, locale, and item count while AI batches introductions, item analyses, and image prompts into the template, rewrites only over-length sections without discarding remaining drafts, and closes single-page proofreading, image tuning, preview, and publishing.
+- **Site Admin Console**:
+  - **Multilingual Publishing**: Separated draft and published versions so editors can repeatedly proofread translations and swap images without affecting live articles; added pre-publish checks for required fields, same-locale URL conflicts, and post-preview edit warnings to prevent stale overwrites.
+  - **Orders & USD Net-Sales Analytics**: Built order lists, detail views, and a sales dashboard comparing order volume and USD net sales by date, locale, and referrer; supports inspecting refunds, test orders, and pending settlements while reconciling Stripe net payouts and FX conversion rates per order.
 </ExperienceLanguage>
 
 <ExperienceLanguage lang="zh">
-端到端主导 AI 产品的全栈研发与上线运维，贯通前端架构、Cloudflare 边缘服务、异步任务、支付交付与运营后台：
+主导多语言 AI 测评与个性化报告平台 **[AskSoul.me](https://asksoul.me)** 全栈开发与上线运维（`Nuxt 4 + Vue 3 + TypeScript + Nitro + Drizzle ORM + Cloudflare + Stripe`），提供简体中文、繁体中文、英语与日语四个版本，支持用户从文章进入测评、查看免费结果并按需购买 AI 深度解读，同时为运营团队搭建内容创作、发布与销售分析后台：
 
-- **[AskSoul.me](https://asksoul.me)**（多语言 AI 测评与内容平台 —— 简中 / 繁中 / 英语 / 日语）：
-  - **Nuxt 4 全栈迁移与构建优化**：主导平台从 Astro 迁移至 Nuxt 4 + Nitro，依托 Cloudflare Workers（D1、KV、R2、Queues、Browser Rendering）落地测评页、业务 API 与运营后台。针对一次耗时 23 分钟的构建定位 Nitro 打包占约 87%，增加 Rollup 分阶段计时与内存采样、移除重复多语言元数据导入、按需加载图表/截图依赖，并修复 CI 类型检查内存溢出。
-  - **D1 查询优化与 AI 引用校验**：通过 D1 Insights 排查出文章快照高频 N+1 读取，改用 SQL `JOIN` 关联当前发布版本，将推荐列表与单语言 Sitemap 读取各收敛为一条 SQL；对接公司 AI 网关管理提示词版本与主备模型，服务端计算基础数据并逐项校验章节引用依据，支持仅补全缺失/无效字段的局部重试。
-  - **异步队列与故障恢复**：将长报告生成移出支付回调，使用独立 Cloudflare Queue 配合 SSE 推送进度，并以每分钟 Cron 巡检待恢复任务、写回前校验租约，防止超时旧任务覆盖新结果。
-  - **Stripe 支付、多语言 SEO 与运营后台**：接入 Stripe Checkout（固定组合报价、Webhook 验签分章节授权、预付稍后答题、游客凭已验证付款邮箱找回订单、Browser Rendering 按权限导出 PDF）；逐页核验四语 130 个 URL 的 200 状态、canonical 与 Sitemap 收录，并搭建 6 类模板 AI 初稿工作台、订单管理与美元净额销售看板。
+- **Nuxt 4 全栈迁移、构建与 D1 优化**：主导平台从 Astro 迁移至 Nuxt 4 + Nitro，依托 Cloudflare Workers（D1、KV、R2、Queues、Browser Rendering）落地测评页、业务 API 与运营后台。针对一次耗时 23 分钟的构建瓶颈定位 Nitro 打包占约 87%，增加 Rollup 分阶段计时与内存采样、移除重复多语言元数据导入、按需加载图表/截图依赖并修复 CI 类型检查内存溢出；通过 D1 Insights 排查出文章快照高频 N+1 读取，改用 SQL `JOIN` 将推荐列表与单语言 Sitemap 读取各收敛为一条 SQL。
+- **测评前端架构与 AI 报告交付**：为心理年龄、依恋风格等测评封装通用 Vue 答题组件，按配置切换题目、计分规则与结果页（用户答完 12 道依恋情境题即可查看个人雷达图与相处建议）；对接公司 AI 网关管理提示词版本与主备模型，服务端计算基础数据并逐项校验章节引用依据，支持仅补全缺失/无效字段的局部重试；将长报告生成移出支付回调，使用独立 Cloudflare Queue 配合 SSE 逐段展示天赋报告的优势分析与职业建议（无需等待全文生成），断线后按订单查询进度继续更新或载入完整报告，并以每分钟 Cron 巡检待恢复任务且写回前校验租约。
+- **登录与 Stripe 支付模块**：
+  - **跨设备找回订单**：接入邮箱验证码与 Google 登录，统一导航栏、购买页与个人中心的登录状态；用户在手机上以游客身份付款，换到电脑后用同一邮箱验证登录，即可在个人中心找回订单、查看已购报告。
+  - **单份购买、组合结账与多语言 SEO**：接入 Stripe Checkout（固定组合报价、Webhook 验签分章节授权），支持单独购买报告或加购天赋测评后一起结账，服务端确认收款后逐项授权，用户可先阅读已生成报告、稍后从个人中心开始作答无需再次付款；支持 Browser Rendering 按权限导出 PDF，并逐页核验四语 130 个 URL 的收录状态。
+- **AI 运营文章工作台**：为运营同事定制文章编辑工作台，支持排行、对比、分步指南等 6 类文章模板；制作榜单时编辑指定主题、语种和条目数，AI 分批生成引言、各项解读与配图提示并自动填入模板；某项解读超出字数限制时仅改写该段并保留其余初稿；可在同一页面完成逐条校对、调整配图并预览，实现文章发布链路闭环。
+- **站点管理后台**：
+  - **多语言内容发布**：将草稿与已发布版本分开保存，编辑可反复校对译文、替换配图而线上文章保持原样；发布前检查必填项与同语种网址冲突；若稿件在预览后有更新则提示重新预览，避免旧稿覆盖新稿。
+  - **订单与销售分析**：开发订单列表、详情页与销售看板，运营可按日期、语种与来源页面对比订单量与美元净销售额；遇到金额差异时可查看退款、测试单和待结算笔数，逐笔核对 Stripe 结算净额与折算汇率。
 </ExperienceLanguage>

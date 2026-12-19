@@ -1,10 +1,10 @@
 ---
 title: "你好，我是 Miles"
-description: "Miles 的简短自我介绍：2026 届计算机本科、全栈 Web 工程师（Vue / Nuxt / Node.js / Cloudflare），关注 AI 产品、工程体验与长期写作。"
+description: "Miles 的简短自我介绍：2026 届计算机本科、全栈开发工程师（Vue / Nuxt / Node.js / Cloudflare），具备多语言出海 SaaS 与 AI 产品全栈研发经验，关注工程体验与长期写作。"
 pubDate: 2026-06-28
-updatedDate: 2026-12-08
+updatedDate: 2026-12-19
 tags: ["introduction", "fullstack", "engineering", "ai"]
-shareText: "认识 Miles：2026 届全栈 Web 工程师，主力技术栈为 Vue、Nuxt、Astro 与 Cloudflare。这里是他和这个网站的故事。"
+shareText: "认识 Miles：2026 届全栈开发工程师，拥有出海 SaaS 与多语言 AI 产品全栈研发经验。这里是他和这个网站的故事。"
 lang: "zh"
 llms: true
 ---
@@ -15,18 +15,18 @@ import TechSkillsCloud from '@/components/article/TechSkillsCloud';
 import { Highlighter } from '@/registry/magicui/highlighter';
 
 
-你好，我是 <Highlighter client:load action="highlight" color="#87cefa">Miles</Highlighter>，一名 2026 届计算机科学与技术本科、<Highlighter client:load action="underline" color="#fbbf24">全栈 Web 工程师</Highlighter>（Vue / Nuxt / Node.js / Cloudflare），常驻武汉。
+你好，我是 <Highlighter client:load action="highlight" color="#87cefa">Miles</Highlighter>，一名 2026 届计算机科学与技术本科、<Highlighter client:load action="underline" color="#fbbf24">全栈开发工程师</Highlighter>，具备出海 SaaS 与全球化 AI 产品开发经验，常驻武汉。
 
 我的座右铭：*勇气不是喊口号，而是每一步脚踏实地的行动。*
 
-我做产品时坚持前端优先的思路，同时也持续深耕界面背后的系统：API 设计、边缘数据建模、异步 AI 工作流、支付交付与工程体验。目前我在深圳一家专注于全球化 SaaS 与 AI 应用的软件公司担任全栈开发工程师（Vue / Nuxt / Node.js / Cloudflare），主导 <Highlighter client:load action="box" color="#93c5fd"><PreviewLink client:load href="https://asksoul.me">AskSoul.me</PreviewLink></Highlighter> 多语言 AI 平台的全栈研发，实习期间也深度参与了 <Highlighter client:load action="box" color="#93c5fd"><PreviewLink client:load href="https://www.gitmind.cn">GitMind</PreviewLink></Highlighter> AI 工具套件与协作编辑器的开发。
+我做产品时坚持前端优先的思路，同时也持续深耕界面背后的系统：API 设计、边缘数据建模、异步 AI 工作流、跨境支付交付与工程体验。目前我在深圳一家专注于全球化 SaaS 与 AI 应用的软件公司担任全栈开发工程师（Vue / Nuxt / Node.js / Cloudflare），积累了完整的出海业务研发实践——涵盖多语言国际化与页面站点本地化 SEO 建设、Cloudflare 全球边缘架构、Google 登录与 Stripe 美元支付闭环，以及美元净额对账分析。现主导面向全球用户的 <Highlighter client:load action="box" color="#93c5fd"><PreviewLink client:load href="https://asksoul.me">AskSoul.me</PreviewLink></Highlighter> 四语 AI 测评平台全栈研发；实习期间也深度参与了覆盖 160+ 国家和地区的 <Highlighter client:load action="box" color="#93c5fd"><PreviewLink client:load href="https://www.gitmind.cn">GitMind</PreviewLink></Highlighter> 海外站与国内站 AI 工具套件（如 YouTube 课程导图、PDF 翻译、11 语 SEO 落地页）及协作编辑器的开发。
 
 这个网站是我的公开工作区：项目、笔记、技术文章，以及与 AI 时代软件相关的各种实验。
 
 ## 我是谁
 
 - **教育背景**：武汉东湖学院计算机科学与技术本科（2022–2026），GPA 3.8/4.0，专业排名前 3%。
-- **工程经历**：自 2025.09 起历任前端开发实习生（2025.09–2026.04）与全栈开发工程师（2026.04 至今），业务覆盖 Astro 多语言工具官网、`draw.io` 在线编辑器以及 Nuxt 4 + Cloudflare 全栈业务平台。
+- **工程经历**：自 2025.09 起历任前端开发实习生与全栈开发工程师，深耕出海业务研发，覆盖面向全球用户的 Astro 多语言工具官网、`draw.io` 在线编辑器以及 Nuxt 4 + Cloudflare 全栈业务平台。
 - **建造者**：喜欢端到端地做出实用产品，两个学生时期项目在“中国大学生计算机设计大赛”中分别获全国三等奖与中南赛区二等奖。
 - **写作者**：我用写作把零散的学习沉淀成持久的东西——这正是这个博客存在的意义。
 
@@ -38,49 +38,56 @@ import { Highlighter } from '@/registry/magicui/highlighter';
   client:visible
   profile={{
   role: '全栈开发工程师（Vue / Nuxt / Node.js / Cloudflare）',
-  frontend: ['Vue 3', 'Pinia', 'Nuxt 4', 'Astro', 'React', 'TypeScript', 'Tailwind CSS', 'UnoCSS'],
-  backend: ['Node.js', 'Nitro', 'Cloudflare Workers', 'D1 / SQLite', 'Drizzle ORM', 'Queues / KV / R2', 'Go', 'Java'],
-  ai: ['LLM 网关', 'SSE 流式响应', 'WebSocket', 'Cron 与任务租约恢复'],
+  frontend: ['Vue 3', 'Pinia', 'Nuxt 4', 'Astro', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'UnoCSS'],
+  backend: ['Node.js', 'Nitro', 'Cloudflare Workers', 'D1 / SQLite', 'Drizzle ORM', 'Queues / KV / R2', 'Go', 'Python', 'Java'],
+  ai: ['LLM 网关与工作流', 'SSE 流式与断线恢复', 'WebSocket', 'Cron 与任务租约恢复', '结构化输出校验'],
   integrations: ['Stripe 支付闭环', 'Browser Rendering PDF', '11 国语言 i18n', 'SEO / JSON-LD'],
-  tools: ['Codex', 'Claude Code', 'Antigravity', 'MCP & Skills', 'Git', 'Vite', 'Webpack', 'Wails'],
-  status: '求职武汉、杭州 · 欢迎交流合作',
+  tools: ['Codex', 'Claude Code', 'Deepseek Harness', 'Antigravity', 'Workbuddy', 'Orca', 'MCP & Skills', 'Git', 'Vite', 'Webpack', 'Wails'],
+  status: '欢迎交流合作',
 }}
   successMessage="✔ 类型检查完成，个人配置已导出"
 />
 
-- **语言与前端**：熟练 TypeScript / JavaScript 与异步编程；深耕 Vue 3（Pinia、Vue Router）、Nuxt 4（SSR）、Astro（SSR/SSG 与岛屿架构），具备 React / Next.js 经验；熟练 HTML5/CSS3、Figma 还原、Tailwind CSS、UnoCSS 及 Lighthouse 性能定位优化。
-- **服务端与边缘架构**：熟练使用 Node.js、Nuxt 4 与 Nitro 开发 RESTful API；具备 Cloudflare Workers、Queues、KV、R2、Cron 与 Browser Rendering 实战经验；熟练 Drizzle ORM 定义表结构与约束，并通过 SQL 迁移管理 Cloudflare D1（SQLite）。
-- **网络通信与支付闭环**：熟悉 SSE 流式增量更新与 WebSocket 心跳重连；打通 Stripe Checkout 组合报价、Webhook 验签、分章节授权、预付稍后答题及游客已验证付款邮箱找回订单流程。
-- **AI 辅助工程实践**：按功能组织前端与分层服务端架构，前后端共享 TypeScript 类型；日常使用 Codex、Claude Code 与 Antigravity 辅助开发与排错，将重复开发和验收步骤沉淀为可复用 Skills，并通过 MCP 接入浏览器调试。
+- **Web 前端开发**：熟练 JavaScript / TypeScript 与异步编程；深耕 Vue 3（Composition API、Pinia、Vue Router），具备 React 经验；基于 Nuxt 4、Next.js、Astro 构建多语言站点，支持动态路由、SSR、SSG 与岛屿组件按需水合；熟练 HTML5/CSS3、Tailwind CSS、UnoCSS 响应式布局与多端适配，并能按 Figma 设计稿还原 Web 页面。
+- **服务端与边缘架构**：基于 Node.js、Go、Python 与 Nitro 开发 HTTP 接口并部署至 Cloudflare Workers，处理认证、授权与支付回调；熟练使用 Drizzle ORM 设计 Cloudflare D1（SQLite）表结构、约束与 SQL 优化，利用 KV 缓存数据、R2 存储文件、Queues 处理异步任务，并结合 Cron 与 Browser Rendering 构建边缘工作流；熟悉 SSE 流式输出与断线恢复、WebSocket 实时任务提交与进度跟踪。
+- **工程化与支付闭环**：熟悉 Vite 构建流程与插件配置，具备 Webpack 开发经验；使用 Chrome DevTools 排查问题、Lighthouse 定位性能瓶颈，通过代码拆分、动态导入与图片优化提升首屏加载；基于 Git 协作，参与代码评审与 CI/CD 发布；打通 Stripe Checkout 组合报价、Webhook 验签、分章节授权、预付稍后答题及游客已验证付款邮箱找回订单流程。
+- **AI 应用与智能体工程**：按功能组织前端与分层服务端架构，前后端共享 TypeScript 类型；日常使用 Codex、Claude Code、Deepseek Harness、Antigravity、Workbuddy 与 Orca 组织多智能体并行开发与互审，按项目维护对话摘要和长期记忆；编写 Agent Skills 沉淀重复开发与验收步骤，并通过 MCP 驱动浏览器调试与页面验收；接入大模型编排工作流，管理提示词版本并校验修复结构化输出。
 
 ## 工作经历
 
-**[AskSoul.me ↗](https://asksoul.me) —— 多语言 AI 测评与内容平台** · *全栈开发工程师（Cloudflare + Nuxt 全栈）* · 2026.04 至今
+**[AskSoul.me ↗](https://asksoul.me) —— 多语言 AI 测评与个性化报告平台** · *全栈开发工程师（Cloudflare + Nuxt 全栈）* · 2026.04 至今
 
-- 主导平台从 Astro 迁移至 Nuxt 4 + Nitro，基于 Cloudflare Workers（D1、KV、R2、Queues、Browser Rendering）支撑简中 / 繁中 / 英语 / 日语四语服务。针对 23 分钟构建瓶颈定位 Nitro 打包占约 87%，增加 Rollup 分阶段计时与内存采样、移除重复多语言元数据导入、按需加载图表/截图依赖，并修复 CI 类型检查内存溢出。
-- 通过 D1 Insights 排查出文章发布快照的 N+1 查询，改用 SQL `JOIN` 关联文章与当前发布版本，将推荐列表与单语言 Sitemap 读取各收敛为一条 SQL；对接公司 AI 网关管理提示词版本与主备模型，服务端计算基础数据并逐项校验章节引用依据，支持局部补全重试。
-- 将长报告生成移出支付回调，使用独立 Cloudflare Queue 配合 SSE 推送进度，并由每分钟 Cron 巡检待恢复任务且写回前校验租约；完成 Stripe Checkout（组合报价、分章节授权、预付稍后答题、游客邮箱找回订单、Browser Rendering 按权限导出 PDF）、四语 130 个 URL 的 SEO 收录核验，以及 6 类模板 AI 初稿工作台与美元净额销售看板。
+- **全栈架构与迁移优化**：主导平台从 Astro 迁移至 `Nuxt 4 + Vue 3 + TypeScript + Nitro + Drizzle ORM + Cloudflare + Stripe` 全栈架构，基于 Cloudflare Workers（D1、KV、R2、Queues、Browser Rendering）上线简体中文、繁体中文、英语和日语四个版本；打通“文章引导测评 → 查看免费结果 → 按需购买 AI 深度解读”主链路，并为运营团队搭建内容创作、发布与销售分析后台。针对 23 分钟构建瓶颈定位 Nitro 打包占约 87%，增加 Rollup 分阶段计时与内存采样、移除重复多语言元数据导入、按需加载图表/截图依赖，并修复 CI 类型检查内存溢出；通过 D1 Insights 排查出文章发布快照的 N+1 查询，改用 SQL `JOIN` 将推荐列表与单语言 Sitemap 读取各收敛为一条 SQL。
+- **测评前端架构与 AI 报告交付**：为心理年龄、依恋风格等测评封装通用 Vue 答题组件，按配置切换题目、计分规则与结果页（用户答完 12 道依恋情境题即可查看个人雷达图与相处建议）。对接公司 AI 网关管理提示词版本与主备模型，服务端计算基础数据并逐项校验章节引用依据，支持局部补全重试；将长报告生成移出支付回调，通过独立 Cloudflare Queue 配合 SSE 逐段展示天赋优势分析与职业建议，断线后可按订单查询进度继续更新或载入完整报告，并由每分钟 Cron 巡检待恢复任务且写回前校验租约。
+- **登录体系与 Stripe 支付闭环**：接入邮箱验证码与 Google 登录，统一导航栏、购买页与个人中心的登录状态；接入 Stripe Checkout（支持单份购买或加购天赋测评组合结账、Webhook 验签逐项分章节授权，先阅读已生成报告再从个人中心稍后作答无需再次付款），支持用户在手机端以游客身份付款后在电脑端用同一邮箱验证找回订单、通过 Browser Rendering 按权限导出 PDF，并完成四语 130 个 URL 的 SEO 收录核验。
+- **AI 运营文章工作台与站点管理后台**：为运营团队定制文章编辑工作台，支持排行、对比、分步指南等 6 类文章模板；制作榜单时指定主题、语种与条目数即可由 AI 分批生成引言、各项解读与配图提示并自动填表，某项解读超出字数限制时仅局部改写该段、保留其余初稿，并在同一页面完成逐条校对、调整配图与预览发布闭环。站点管理后台将草稿与已发布版本分离保存，发布前校验必填项与同语种网址冲突，若稿件在预览后有更新则提示重新预览防旧稿覆盖；开发订单列表、详情页与销售看板，支持按日期、语种与来源页面对比订单量与美元净销售额，排查退款、测试单和待结算笔数并逐笔核对 Stripe 结算净额与折算汇率。
 
-**[GitMind ↗](https://www.gitmind.cn) AI 工具平台官网** · *前端开发工程师（实习）* · 2025.09 – 2026.04
+**[GitMind ↗](https://www.gitmind.cn) AI 内容生成与智能学习工具官网** · *前端开发工程师（实习）* · 2025.09 – 2026.04
 
-- 负责 10 余个 AI 工具页开发与接口联调：复用流程图、类图、时序图与 UML 生成器的输入预览组件（提示词、Mermaid、参考图）；对接书籍总结（SSE 流式展示）与耗时较长的 PDF 翻译（`pdfjs-dist` 解析、Canvas 原文预览、WebSocket 心跳重连与任务重试）。
-- 设计独立 SEO 落地页并在构建期写入本地化元数据与 `HowTo` / `FAQPage` JSON-LD，通过 ExcelJS 批量维护生成覆盖 11 种语言的 484 个静态页面；结合 Astro 岛屿按需水合与 Element Plus 按需引入，将首屏 JS 从 350 KB 降至 50 KB，TTI 从 3.2 秒缩短至 1.5 秒。
+- **平台背景与职责范围**：GitMind · 思乎是一款面向全球教育与办公场景的 AI 思维导图、流程图、白板与知识管理平台，覆盖 160 多个国家和地区（全球活跃用户达 5700 万，应用下载量突破 2000 万，月访问量达 500 万，覆盖 Web、桌面端及移动端，支持将文档、网页、音视频等资料转化为思维导图、流程图、AI 笔记及学习测验）。实习期间基于 `Astro + Vue 3 + TypeScript + Pinia + UnoCSS + Vite` 负责国内站与海外站 10 余个 AI 工具页面的前端开发、接口联调与多端适配。
+- **YouTube 课程笔记与会议复盘**：参与开发 AI 导图生成工具，接入视频字幕解析与文件上传。海外站支持粘贴 YouTube 课程链接、选择模型与输出语言并按需保留时间戳，解析后直传编辑器生成导图，支持调整章节层级、补充笔记并按节点时间戳回看讲解；会前可粘贴长文或网页链接生成讨论提纲，会后可将会议录音、白板照片或需求文档转为可编辑导图，按议题整理要点、结论与待办事项。
+- **电子书与外文 PDF 转思维导图**：负责 AI 书籍总结（SSE 流式展示）与 PDF 翻译工具开发。读者上传电子书、选择模型与摘要语言后可按章节浏览要点、复制摘要或下载 TXT 文件，游客读完摘要再登录生成导图时页面自动复用已上传书籍免重新总结；外文 PDF 翻译支持先免费试译前 3 页核对专业术语再翻译全文，基于 `pdfjs-dist` 读取页数并结合 Canvas 原文预览，通过 WebSocket（含心跳重连）实时展示翻译进度并支持失败重试，适配移动端 Safari 下载并支持译文直转思维导图；同时记录文件与导图对应关系，同页再次点击“生成导图”时直接打开原图继续补充笔记，避免重复创建文档。
+- **业务流程与 UML 图智能生成**：负责流程图、类图与时序图工具开发，复用提示词、Mermaid 与参考图输入预览组件；支持输入不同金额审批规则或上传参考图生成流程图后全屏核对审批分支，粘贴 Mermaid 代码预览类关系与接口调用顺序，绘图前校验语法并提示错误、生成失败支持重试，支持导出 JPG、PNG、SVG 或保存至在线编辑器继续调整。
+- **游客试用恢复与会员权益提示**：参与开发登录恢复与额度提示功能。游客粘贴长文或 YouTube 链接点击生成触发登录时，页面自动暂存输入内容并在登录成功后回填继续生成；免费次数用完时，结合会员资格与算粒余额提示确认本次消耗、补充算粒或开通会员。
+- **多语言 SEO 与首屏性能优化**：设计独立 SEO 落地页并在构建期写入本地化元数据与 `HowTo` / `FAQPage` JSON-LD，通过 ExcelJS 批量维护生成覆盖 11 种语言的 484 个静态页面；结合 Astro 岛屿按需水合与 Element Plus 按需引入，将首屏 JS 从 350 KB 降至 50 KB，TTI 从 3.2 秒缩短至 1.5 秒。
 
-**[GitMind ↗](https://www.gitmind.cn) 思维导图与流程图编辑器** · *前端开发工程师（实习）* · 2025.09 – 2026.04
+**[GitMind ↗](https://www.gitmind.cn) 思维导图与流程图协作编辑器** · *前端开发工程师（实习）* · 2025.09 – 2026.04
 
-- 基于 `draw.io` 源码重构流程图编辑页（`Vue 2 + TypeScript + Vuex + Webpack`），实现自定义工具栏与侧边栏，封装 30 余项编辑操作为统一接口，并通过 `MutationObserver` 同步原生侧边栏状态，适配桌面浏览器、移动 H5 与 App WebView。
-- 支持 PNG、SVG、PDF、Word、Excel、Markdown 等 8 种以上格式导出，通过 Canvas 绘制前并行预加载图片解决含图导图偶发空白问题，并按背景亮度切换水印颜色。
+- **复杂流程绘制与组织架构排版**：基于 `draw.io` 源码重构流程图编辑页（`Vue 2 + TypeScript + Vuex + Webpack`），用 Vue 重构工具栏、侧栏与右键菜单，封装 30 余项编辑操作为统一接口并通过 `MutationObserver` 同步原生侧边栏状态，适配桌面浏览器、移动 H5 与 App WebView；支持右键调整单个图形连接点、批量锁定已排好节点避免补画分支时误拖，选中图形自动展开样式面板、取消选择自动收起，并将图形库改为浮层解决反复开合导致的画布跳动问题；为组织架构图接入 `mxGraph` 自动布局，调整上下级连线后可按汇报关系横向或纵向自动排列，展示平级团队时可切换为环形布局。
+- **跨部门方案分享与只读评审**：为流程图接入链接分享与访问密码保护，跨部门评审时可先看全貌再放大核对各级审批条件与驳回路径；只读模式保留画布导航与缩放、禁用图形编辑与右键菜单，并在自动保存前再次校验只读状态，避免评审时误改原图。
+- **汇报材料导出与宽幅流程图打印**：支持 PNG（含透明背景）、SVG、PDF、Word 大纲、Excel、Markdown 等 8 种以上格式导出，通过 Canvas 绘制前并行预加载图片解决含图导出偶发空白问题，并按背景亮度自适应切换水印颜色；高清 JPG、PNG 超出浏览器画布尺寸上限时自动转由服务端生成，保留用户设置的缩放比例、背景与水印；宽幅流程图打印支持横向排版与自定义纸张尺寸，切换毫米与英寸时自动换算宽高保持实际物理尺寸不变。
 
 ## 个人项目
 
-- **<a href="/zh/projects/mtimer" target="_blank" rel="noopener noreferrer">MTimer ↗</a>** —— Vue 3 + TypeScript + Pinia + Vite + Naive UI + Wails (Go) + ECharts。跨平台番茄钟与时间管理助手，整合待办任务、白噪音、DeepSeek 任务建议与本地专注统计图表（[项目主页 ↗](https://mtimerpage.pages.dev/) · [GitHub ↗](https://github.com/Max-Samson/MTimer_v2.1.1.0)）。*第 18 届全国大学生计算机设计大赛中南赛区二等奖。*
-- **[v2Note ↗](https://github.com/Paxxs/Evo-Note)** —— Next.js + React + TypeScript + Naive UI + Tailwind CSS + Wails (Go) + SQLite。支持离线块/自由文本编辑与可选云同步的跨平台笔记应用，提供双向链接、全文搜索与 AI 问答。*第 17 届全国大学生计算机设计大赛全国三等奖。*
+- **<a href="/zh/projects/mtimer" target="_blank" rel="noopener noreferrer">MTimer ↗</a>** —— Vue 3 + TypeScript + Pinia + Vite + Naive UI + Wails (Go) + ECharts。主导前端开发与 Go 后端白噪音、专注记录表单设计，实现待办任务与番茄计时联动、DeepSeek 任务建议与 ECharts 专注时长分布及任务完成率可视化统计（[项目主页 ↗](https://mtimerpage.pages.dev/) · [GitHub ↗](https://github.com/Max-Samson/MTimer_v2.1.1.0)）。*第 18 届全国大学生计算机设计大赛中南赛区二等奖。*
+- **[v2Note ↗](https://github.com/Paxxs/Evo-Note)** —— Next.js + React + TypeScript + Naive UI + Tailwind CSS + Wails (Go) + SQLite。团队开发跨平台笔记应用，支持块编辑/自由文本编辑、双向链接、全文搜索、AI 问答与可选云同步；参与笔记编辑器、TypeScript 数据模型定义与 SQLite 离线本地存储设计并配合接入桌面端。*第 17 届全国大学生计算机设计大赛全国三等奖。*
 
 ## 教育经历
 
 - **武汉东湖学院** —— 计算机科学与技术本科，2022–2026。GPA 3.8/4.0，专业排名前 3%。
 - 主修课程：Python、Java、Go、HTML+CSS+JavaScript Web 前端开发、数据库原理、软件工程、计算机网络、计算机组成原理、Linux 系统与应用、区块链导论、区块链平台管理。
-- 荣誉与证书：校级甲等奖学金（Top 1%）、乙等奖学金（Top 5%）、三好学生标兵、优秀共青团员/干部；第 17 届全国大学生计算机设计大赛全国三等奖、第 18 届中南赛区二等奖、第 16 届蓝桥杯 Java 组省级三等奖；CET-4、CET-6、普通话二级乙等。
+- 校园经历：担任班级团支书（2022–2026），管理 40 余名团员档案并组织 25 余场主题团日活动；加入青年志愿者协会（2022–2024），组织参与“爱心旧物回收”与社区数字助老志愿服务。
+- 荣誉与证书：校级甲等奖学金（2023，Top 1%）、乙等奖学金（2022，Top 5%）、三好学生标兵（2024）、优秀共青团员（2022）、优秀团员干部（2023）；第 17 届全国大学生计算机设计大赛全国三等奖、第 18 届中南赛区二等奖、第 16 届蓝桥杯 Java 组省级三等奖、第 13 届全国大学生数学建模竞赛成功参赛奖；CET-4、CET-6、普通话水平测试二级乙等。
 
 ---
 
