@@ -585,6 +585,262 @@
     box-shadow: 0 8px 32px oklch(0 0 0 / 25%);
   }
 
+  .project-folder-card {
+    position: relative;
+  }
+
+  .project-folder-card a.card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+  }
+
+  .project-folder-card:has(a.card-link:focus-visible) {
+    outline: 2px solid oklch(0.66 0.16 242);
+    outline-offset: 2px;
+  }
+
+  .macos-folder-sheet-left,
+  .macos-folder-sheet-right {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-folder-card:hover {
+      border-color: oklch(from var(--border) l c h / 0.7);
+      background-color: oklch(from var(--muted) l c h / 0.35);
+    }
+
+    .dark .project-folder-card:hover {
+      background-color: rgb(255 255 255 / 0.03);
+    }
+
+    .project-folder-card:hover a.card-link,
+    .project-folder-card:has(a.card-link:focus-visible) a.card-link {
+      background-color: rgb(14 165 233 / 0.12);
+      color: rgb(3 105 161);
+    }
+
+    .dark .project-folder-card:hover a.card-link,
+    .dark .project-folder-card:has(a.card-link:focus-visible) a.card-link {
+      background-color: rgb(56 189 248 / 0.15);
+      color: rgb(125 211 252);
+    }
+
+    .macos-folder:not(.macos-folder--reduced):hover .macos-folder-shadow,
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-shadow,
+    .project-folder-card:hover .macos-folder:not(.macos-folder--reduced) .macos-folder-shadow,
+    .project-folder-card:has(a.card-link:focus-visible)
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-shadow {
+      transform: scaleX(1.05);
+      opacity: 0.9;
+    }
+
+    .macos-folder:not(.macos-folder--reduced):hover .macos-folder-sheet-left,
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-left,
+    .project-folder-card:hover .macos-folder:not(.macos-folder--reduced) .macos-folder-sheet-left,
+    .project-folder-card:has(a.card-link:focus-visible)
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-sheet-left {
+      transform: translate3d(-18px, -38px, 0) rotate(-9deg);
+      opacity: 1;
+    }
+
+    .macos-folder:not(.macos-folder--reduced):hover .macos-folder-sheet-right,
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-right,
+    .project-folder-card:hover .macos-folder:not(.macos-folder--reduced) .macos-folder-sheet-right,
+    .project-folder-card:has(a.card-link:focus-visible)
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-sheet-right {
+      transform: translate3d(18px, -38px, 0) rotate(9deg);
+      opacity: 1;
+    }
+
+    .macos-folder:not(.macos-folder--reduced):hover .macos-folder-sheet-center,
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-center,
+    .project-folder-card:hover .macos-folder:not(.macos-folder--reduced) .macos-folder-sheet-center,
+    .project-folder-card:has(a.card-link:focus-visible)
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-sheet-center {
+      transform: translate3d(0, -44px, 0) scale(1.04);
+      box-shadow: 0 8px 18px rgb(0 0 0 / 0.18);
+    }
+
+    .macos-folder:not(.macos-folder--reduced):hover .macos-folder-front,
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-front,
+    .project-folder-card:hover .macos-folder:not(.macos-folder--reduced) .macos-folder-front,
+    .project-folder-card:has(a.card-link:focus-visible)
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-front {
+      transform: rotateX(-17deg);
+    }
+
+    .macos-folder:not(.macos-folder--reduced):hover .macos-folder-emblem,
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-emblem,
+    .project-folder-card:hover .macos-folder:not(.macos-folder--reduced) .macos-folder-emblem,
+    .project-folder-card:has(a.card-link:focus-visible)
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-emblem {
+      transform: scale(1.05);
+    }
+
+    .macos-folder:not(.macos-folder--reduced):hover .macos-folder-sheen,
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheen,
+    .project-folder-card:hover .macos-folder:not(.macos-folder--reduced) .macos-folder-sheen,
+    .project-folder-card:has(a.card-link:focus-visible)
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-sheen {
+      opacity: 1;
+    }
+  }
+
+  /* Touch / non-hover devices: subtle resting peek + snappy 210ms open before single-tap navigation */
+  @media (hover: none), (pointer: coarse) {
+    .project-folder-card,
+    .project-folder-card a.card-link,
+    .macos-folder-sheet,
+    .macos-folder-front,
+    .macos-folder-shadow,
+    .macos-folder-emblem,
+    .macos-folder-sheen {
+      transition-duration: 210ms;
+    }
+
+    .macos-folder:not(.macos-folder--reduced) .macos-folder-sheet-left {
+      transform: translate3d(-3px, -5px, 0) rotate(-3deg);
+      opacity: 0.72;
+    }
+
+    .macos-folder:not(.macos-folder--reduced) .macos-folder-sheet-right {
+      transform: translate3d(3px, -5px, 0) rotate(3deg);
+      opacity: 0.72;
+    }
+
+    .macos-folder:not(.macos-folder--reduced) .macos-folder-sheet-center {
+      transform: translate3d(0, -8px, 0) scale(1.01);
+    }
+
+    .macos-folder:not(.macos-folder--reduced) .macos-folder-front {
+      transform: rotateX(-5deg);
+    }
+
+    .project-folder-card[data-touch-open="true"] {
+      border-color: rgb(14 165 233 / 0.35);
+      background-color: rgb(14 165 233 / 0.06);
+      box-shadow: 0 10px 26px -12px rgb(14 165 233 / 0.28);
+    }
+
+    .dark .project-folder-card[data-touch-open="true"] {
+      border-color: rgb(56 189 248 / 0.35);
+      background-color: rgb(56 189 248 / 0.08);
+      box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.6);
+    }
+
+    .project-folder-card[data-touch-open="true"] a.card-link {
+      background-color: rgb(14 165 233 / 0.14);
+      color: rgb(3 105 161);
+    }
+
+    .dark .project-folder-card[data-touch-open="true"] a.card-link {
+      background-color: rgb(56 189 248 / 0.2);
+      color: rgb(125 211 252);
+    }
+
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-shadow,
+    .project-folder-card[data-touch-open="true"]
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-shadow {
+      transform: scaleX(1.06);
+      opacity: 0.95;
+    }
+
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-left,
+    .project-folder-card[data-touch-open="true"]
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-sheet-left {
+      transform: translate3d(-11px, -22px, 0) rotate(-8deg);
+      opacity: 1;
+    }
+
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-right,
+    .project-folder-card[data-touch-open="true"]
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-sheet-right {
+      transform: translate3d(11px, -22px, 0) rotate(8deg);
+      opacity: 1;
+    }
+
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-center,
+    .project-folder-card[data-touch-open="true"]
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-sheet-center {
+      transform: translate3d(0, -28px, 0) scale(1.05);
+      box-shadow: 0 8px 18px rgb(0 0 0 / 0.22);
+    }
+
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-front,
+    .project-folder-card[data-touch-open="true"]
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-front {
+      transform: rotateX(-17deg);
+    }
+
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-emblem,
+    .project-folder-card[data-touch-open="true"]
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-emblem {
+      transform: scale(1.05);
+    }
+
+    .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheen,
+    .project-folder-card[data-touch-open="true"]
+      .macos-folder:not(.macos-folder--reduced)
+      .macos-folder-sheen {
+      opacity: 1;
+    }
+
+    @media (min-width: 640px) {
+      .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-left,
+      .project-folder-card[data-touch-open="true"]
+        .macos-folder:not(.macos-folder--reduced)
+        .macos-folder-sheet-left {
+        transform: translate3d(-18px, -38px, 0) rotate(-9deg);
+      }
+
+      .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-right,
+      .project-folder-card[data-touch-open="true"]
+        .macos-folder:not(.macos-folder--reduced)
+        .macos-folder-sheet-right {
+        transform: translate3d(18px, -38px, 0) rotate(9deg);
+      }
+
+      .macos-folder:not(.macos-folder--reduced)[data-open="true"] .macos-folder-sheet-center,
+      .project-folder-card[data-touch-open="true"]
+        .macos-folder:not(.macos-folder--reduced)
+        .macos-folder-sheet-center {
+        transform: translate3d(0, -44px, 0) scale(1.04);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .macos-folder-sheet,
+    .macos-folder-front,
+    .macos-folder-shadow,
+    .macos-folder-emblem {
+      transition-property: opacity, border-color, box-shadow;
+      transform: none !important;
+    }
+
+    .macos-folder-sheet-left,
+    .macos-folder-sheet-right {
+      opacity: 0 !important;
+    }
+  }
+
   .tech-badge {
     @apply rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground transition-colors;
   }

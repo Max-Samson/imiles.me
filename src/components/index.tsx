@@ -51,3 +51,4 @@ export {
   type ExpandingCarouselProps,
 } from './ui/expanding-carousel';
 export { LiquidButton, LiquidGlassButton } from './ui/liquid-glass-button';
+export { MacOSFolder, type MacOSFolderProps } from './ui/macos-folder';
