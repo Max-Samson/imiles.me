@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { type Locale, useTranslations, localizePathname } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
+import { rainbowButtonVariants } from '@/registry/magicui/rainbow-button';
 import ProfileCardMiles from './ProfileCardMiles';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -159,7 +161,14 @@ const typeLabel: Record<string, string> = {
       );
     })}
   </ol>
-  <a class="home-section-more home-link inline-flex" href={localizePathname('/about', lang)}>
-    {t('HomeXpViewAbout')} <span aria-hidden="true">→</span>
+  <a
+    href={localizePathname('/about', lang)}
+    class={cn(
+      rainbowButtonVariants({ size: 'default' }),
+      'home-section-more rounded-xl font-medium shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.98]',
+    )}
+  >
+    <span>{t('HomeXpViewAbout')}</span>
+    <span aria-hidden="true">→</span>
   </a>
 </section>
