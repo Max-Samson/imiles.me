@@ -636,7 +636,7 @@ export function getProjectCategory(category?: string, locale: Locale = 'en'): st
     desktop: { en: 'Desktop App', zh: '桌面应用' },
     dshplugin: { en: 'DSH Plugin', zh: 'DSH 插件' },
     'ui-component': { en: 'UI Component', zh: 'UI 组件' },
-    web: { en: 'Web App', zh: 'Web 应用' },
+    web: { en: 'Agent OS', zh: 'Agent 应用' },
   };
   return map[category]?.[locale] ?? category;
 }
