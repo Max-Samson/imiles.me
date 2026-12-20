@@ -126,7 +126,7 @@ const description = post.description?.trim();
   .headline {
     font: 600 clamp(1.25rem, 3cqi, 1.375rem)/1.35 Georgia, "Songti SC", serif;
     letter-spacing: -.015em;
-    text-wrap: pretty;
+    text-wrap: balance;
     text-underline-offset: .18em;
   }
   .headline span { margin-left: .2em; font: .85rem system-ui; color: var(--accent-ink); }
@@ -218,6 +218,7 @@ const description = post.description?.trim();
   }
   @container (max-width: 29rem) {
     .meta, .details, .foot, ul { font-size: .7rem; column-gap: .4rem; }
+    .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
     .essay { gap: .4rem; padding-top: .4rem; }
     .headline { font-size: 1.1rem; }
     .sheet { padding: .4rem .5rem; gap: .5rem; grid-template-columns: minmax(0, 1fr) 19%; }
