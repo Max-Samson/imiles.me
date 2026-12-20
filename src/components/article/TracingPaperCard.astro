@@ -1,0 +1,203 @@
+---
+import { getBlogNoteLink } from '@/data/blogLinks';
+import { formatDate, type Locale, useTranslations } from '@/lib/i18n';
+import { calculateReadTime } from '@/lib/readTime';
+import { normalizeTags } from '@/lib/tags';
+import type { PublicContentEntry } from '@/server/content/public-index';
+import EssaySketch from './EssaySketch.astro';
+
+interface Props {
+  post: PublicContentEntry;
+  lang: Locale;
+  index: number;
+  variant?: 'list' | 'lead' | 'stream' | 'single';
+}
+
+const { post, lang, index, variant = 'list' } = Astro.props;
+const { t } = useTranslations(lang);
+const list = variant === 'list';
+const Heading = list ? 'h2' : 'h3';
+const noteLink = list && getBlogNoteLink(post.id);
+const tags = normalizeTags(post.tags);
+const limit = { lead: 3, single: 4, stream: 2, list: tags.length }[variant];
+const description = post.description?.trim();
+---
+<article class="tracing-paper" data-variant={variant} data-featured={index === 0}>
+  <div class="meta">
+    <b><i>{String(index + 1).padStart(2, '0')}</i> {index === 0 ? t('HomeBlogFeatured') : lang === 'zh' ? ' / 长文' : ' / ESSAY'}</b>
+    <div class="details">
+      <time datetime={post.pubDate.toISOString()}>{formatDate(post.pubDate, lang)}</time>
+      <span>· {t('HomeReadTime', { minutes: calculateReadTime(post.body).minutes })}</span>
+      {list && post.updatedDate && <span>{t('Labelupdated')} <time datetime={post.updatedDate.toISOString()}>{formatDate(post.updatedDate, lang)}</time></span>}
+      {noteLink && <a href={noteLink} target="_blank" rel="noopener noreferrer" aria-label={`${post.title} ${t('NoteLink')}`}>{t('NoteLink')} ↗</a>}
+    </div>
+  </div>
+  <a class="essay" href={post.publicPath} aria-label={post.title}>
+    <Heading class="headline">{post.title} <span aria-hidden="true">↗</span></Heading>
+    <div class="sheet">
+      {description && <p data-reading-ruler>{description}</p>}
+      <EssaySketch title={post.title} {tags} {lang} />
+    </div>
+    <div class="foot">
+      <ul>{tags.slice(0, limit).map(tag => <li>#{tag}</li>)}</ul>
+      <span>{t('HomeBlogReadMore')} ↗</span>
+    </div>
+  </a>
+</article>
+
+<script>
+  for (const summary of document.querySelectorAll<HTMLElement>('[data-reading-ruler]')) {
+    function track(event: PointerEvent) {
+      if (event.pointerType === 'touch') return;
+      // Padding-free text box. CSS lh units keep the band aligned after reflow.
+      const height = Number.parseFloat(getComputedStyle(summary).lineHeight);
+      const box = summary.getBoundingClientRect();
+      const line = Math.floor((event.clientY - box.top) / height);
+      const row = Math.max(0, Math.min(line, Math.round(box.height / height) - 1));
+      if (summary.dataset.row === String(row)) return;
+      summary.style.setProperty('--row', String(row));
+      summary.dataset.row = String(row);
+    }
+    summary.addEventListener('pointerenter', track);
+    summary.addEventListener('pointermove', track);
+    for (const event of ['pointerleave', 'pointercancel']) {
+      summary.addEventListener(event, () => {
+        delete summary.dataset.row;
+      });
+    }
+  }
+</script>
+
+<style>
+  .tracing-paper {
+    --sheet: #eaf3f5;
+    --page: #fbf8ee;
+    --pad: clamp(1rem, 2vw, 1.7rem);
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: var(--pad);
+    background: linear-gradient(97deg, #fffef8, var(--page));
+    color: #273b41;
+    border: 1px solid #d8d8cf;
+    border-radius: 5px;
+    box-shadow: 1px 2px #c7c6bc, 2px 4px #fffff7, 3px 5px #c0c1b8, 0 9px 16px #32423f18;
+    overflow-wrap: anywhere;
+  }
+  :global(.dark) .tracing-paper {
+    --page: #e7e0cf;
+    --sheet: #dfe9e8;
+    background: linear-gradient(97deg, #f4efe2, var(--page));
+    box-shadow: 1px 2px #88877f, 2px 4px #dfd9ca, 3px 5px #969386, 0 9px 16px #0003;
+  }
+  .tracing-paper::before {
+    content: '';
+    position: absolute;
+    right: var(--pad);
+    top: -3px;
+    width: 15px;
+    height: 36px;
+    background: linear-gradient(90deg, #3c615b, #78a69c, #548078);
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);
+  }
+  [data-featured="true"]::before { background: linear-gradient(90deg,#7a3325,#bb6044 23%,#a84f35); }
+  .meta, .details, .foot, ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;
+    font: .75rem/1.55 var(--font-mono);
+  }
+  .meta, .foot { justify-content: space-between; }
+  .meta { color: #52656a; padding: 0 26px .65rem 0; border-bottom: 1px solid #55757938; }
+  .meta b, .meta a { color: #366370; }
+  .meta i { font: italic bold 1.1rem Georgia, serif; margin-right: .3rem; }
+  .meta a { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid #457984; outline-offset: 4px; }
+  .essay { display: flex; flex-direction: column; flex: 1; gap: .9rem; padding-top: .9rem; }
+  .headline {
+    font: 600 clamp(1.15rem, 4cqi, 1.65rem)/1.42 Georgia, "Songti SC", serif;
+    letter-spacing: -.015em;
+    text-wrap: pretty;
+  }
+  .headline span { margin-left: .2em; font: 1rem system-ui; color: #486f73; }
+  .sheet {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(23%, 11rem);
+    align-items: center;
+    gap: 4%;
+    margin-inline: -5px;
+    padding: .85rem 1rem;
+    background: linear-gradient(115deg,#eff6f7ad,#d9e9ee99),
+      repeating-linear-gradient(90deg,#6894ac25 0 1px,transparent 1px 14px),
+      repeating-linear-gradient(#6894ac25 0 1px,transparent 1px 14px), var(--sheet);
+    box-shadow: inset 0 1px #fff, 0 2px 4px #17364217;
+    border: 1px solid #87a6b238;
+  }
+  .sheet::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 17px;
+    height: 17px;
+    background: linear-gradient(135deg,#d8ebf2,#fff 44%,#a2bbc3 49%,var(--page) 55%);
+    box-shadow: -1px -1px 3px #52657140;
+  }
+  .sheet:not(:has(p)) { grid-template-columns: minmax(0, 8rem); justify-content: center; }
+  p {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    overflow-clip-margin: 5px;
+    font: 1rem/1.8 Georgia, "Songti SC", serif;
+    color: #263d46;
+  }
+  p::before {
+    content: '';
+    position: absolute;
+    inset: 0 -5px auto;
+    height: 1lh;
+    transform: translateY(calc(var(--row, 0) * 100%));
+    background: #85b5b14a;
+    border-block: 1px solid #639d994d;
+    border-radius: 3px;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+  }
+  p[data-row]::before { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    p::before { transition: opacity .18s; }
+    p[data-row]::before { transition: transform .16s ease, opacity .18s; }
+  }
+  .foot { color: #385c55; }
+  .foot span { margin-left: auto; font-family: var(--font-sans); }
+  [data-variant="lead"] .headline { font-size: clamp(1.4rem, 5cqi, 2rem); }
+  [data-variant="lead"] .sheet { flex: 1; }
+  @container (min-width: 30rem) {
+    [data-variant="lead"] .sheet { grid-template-columns: minmax(0, 1fr) 31%; --sketch-height: 9rem; }
+    [data-variant="lead"] p { font-size: 1.16rem; }
+  }
+  @container (min-width: 55rem) {
+    [data-variant="single"] .essay {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      align-items: center;
+      column-gap: 2rem;
+    }
+    [data-variant="single"] .foot { grid-column: 1 / -1; }
+  }
+  [data-variant="stream"] { --pad: 1.1rem; --sketch-height: 4rem; }
+  [data-variant="stream"] p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  @container (max-width: 29rem) {
+    .meta, .details, .foot, ul { font-size: .7rem; column-gap: .45rem; }
+    .essay { gap: .7rem; padding-top: .7rem; }
+    .sheet { padding: .65rem; gap: .6rem; }
+    p { font-size: .9rem; }
+  }
+</style>

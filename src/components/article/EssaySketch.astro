@@ -1,0 +1,77 @@
+---
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  title: string;
+  tags: string[];
+  lang: Locale;
+}
+
+const { title, tags, lang } = Astro.props;
+const keywords = [title, ...tags].join(' ');
+const topics = [
+  { pattern: /introduction|自我介绍|关于我/i, kind: 'profile', zh: '个人档案', en: 'Profile', wash: '#edb497' },
+  { pattern: /\b(seo|geo|search)\b|搜索引擎/i, kind: 'search', zh: '搜索路径', en: 'Search', wash: '#e9bb9d' },
+  { pattern: /\b(design|ui|ux|figma)\b|原型|界面/i, kind: 'design', zh: '界面原型', en: 'Prototype', wash: '#f4c896' },
+  { pattern: /\b(queue|sse|workflow|pipeline)\b|队列|编排/i, kind: 'flow', zh: '任务流', en: 'Workflow', wash: '#a8c9ed' },
+  { pattern: /\b(astro|nuxt|vite|cloudflare|fullstack|vue|react|deploy)\b|全栈|部署/i, kind: 'stack', zh: '技术栈', en: 'Stack', wash: '#9dcfbe' },
+];
+const topic = topics.find(({ pattern }) => pattern.test(keywords)) ??
+  { kind: 'book', zh: '随笔', en: 'Essay', wash: '#d4bde7' };
+---
+<figure aria-hidden="true" style={{ '--wash': topic.wash }}>
+  <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+    {topic.kind === 'profile' && <>
+      <rect class="wash" x="24" y="12" width="80" height="57" rx="5" transform="rotate(8 64 40)" />
+      <rect x="15" y="22" width="85" height="55" rx="4" fill="var(--sheet)" />
+      <circle class="wash" cx="38" cy="43" r="9" />
+      <path class="wash" d="M23 65q15-25 30 0Z" />
+      <path d="M62 39h27M62 47h20M62 55h23M62 63h12" />
+    </>}
+    {topic.kind === 'flow' && <>
+      <path d="M32 25h46l-5-5m5 5-5 5M94 39v15q0 13-13 13H43l5-5m-5 5 5 5" />
+      <rect class="wash" x="10" y="13" width="22" height="24" rx="4" />
+      <circle class="wash" cx="94" cy="25" r="14" />
+      <path d="M16 21h10m-10 7h6m66-3 4 4 8-9" />
+      <path class="wash" d="M11 56h24v22H11z" />
+      <path d="m18 62 9 5-9 5z" />
+    </>}
+    {topic.kind === 'design' && <>
+      <rect class="wash" x="30" y="9" width="76" height="55" rx="4"/>
+      <rect x="17" y="21" width="76" height="57" rx="4" fill="var(--sheet)"/>
+      <path d="M17 34H93M24 28h2m5 0h2m5 0h2M26 64l14-16 19 18m4-18h21M66 54h15m-15 6h10"/>
+      <circle class="wash" cx="51" cy="45" r="4"/>
+      <path class="wash" d="M73 62l8 22 4-9 10-2Z"/>
+    </>}
+    {topic.kind === 'stack' && <>
+      <path d="M17 57l43-20 43 20-43 21Z" fill="var(--sheet)"/>
+      <path d="M17 44l43-20 43 20-43 21Z" fill="#dfe9ed"/>
+      <path class="wash" d="M17 31L60 11l43 20-43 21Z"/>
+      <path d="M52 24l-10 6 10 5m16-11 10 6-10 5M63 22l-6 16M17 31v26m86-26v26" stroke-dasharray="3 2"/>
+    </>}
+    {topic.kind === 'search' && <>
+      <rect x="19" y="11" width="65" height="65" rx="4"/>
+      <path d="M29 24h41M29 34h27M29 44h19M29 55h18M29 65h19"/>
+      <circle class="wash" cx="74" cy="45" r="21"/>
+      <path d="M89 60l17 18m-43-31 7 6 14-16" stroke-width="3"/>
+    </>}
+    {topic.kind === 'book' && <>
+      <path class="wash" d="M12 21q24-7 48 5 24-12 48-5v54q-24-7-48 4-24-11-48-4Z" />
+      <path d="M60 26v53M22 33l27 4m-27 7 27 4m-27 7 18 3m31-21 27-4m-27 15 27-4m-27 15 19-3" />
+    </>}
+  </svg>
+  <figcaption>{topic[lang]}</figcaption>
+</figure>
+<style>
+  figure { color: #456b7f; transform: rotate(-4deg); }
+  svg { display: block; width: 100%; max-height: var(--sketch-height, 6rem); }
+  .wash { fill: #8caebe1c; }
+  :global(.tracing-paper:focus-within) .wash, :global(.tracing-paper:active) .wash { fill: var(--wash); }
+  @media (hover: hover) {
+    :global(.tracing-paper:hover) .wash { fill: var(--wash); }
+  }
+  figcaption { text-align: center; margin-top: 4px; color: #894530; font: .82rem/1.5 Georgia, "Kaiti SC", serif; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wash { transition: fill .55s ease; }
+  }
+</style>
