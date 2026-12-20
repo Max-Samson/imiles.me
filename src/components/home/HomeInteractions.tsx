@@ -151,7 +151,7 @@ export default function HomeInteractions({ lang, items }: { lang: Locale; items:
 
   return (
     <>
-      <div className="fixed left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 select-none hidden md:flex">
+      <div className="home-section-nav fixed left-1 xl:left-6 top-1/2 -translate-y-1/2 z-30 select-none hidden md:flex">
         <LineSidebar
           ariaLabel={t('HomeNavigation')}
           items={sectionLinks}
@@ -162,9 +162,9 @@ export default function HomeInteractions({ lang, items }: { lang: Locale; items:
           markerColor="var(--line-sidebar-marker)"
           showMarker={true}
           proximityRadius={100}
-          maxShift={30}
+          maxShift={8}
           falloff="smooth"
-          markerLength={60}
+          markerLength={24}
           markerGap={0}
           tickScale={0.5}
           scaleTick={true}

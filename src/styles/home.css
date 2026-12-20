@@ -10,6 +10,27 @@
   --line-sidebar-text: #e2e8f0;
   --line-sidebar-marker: rgba(251, 191, 36, 0.4);
 }
+/* Hidden labels must not capture clicks over article text. Only the ticks open the menu. */
+.home-section-nav {
+  pointer-events: none;
+}
+.home-section-nav a::before {
+  left: calc(-1 * var(--marker-length));
+  right: auto;
+  width: var(--marker-length);
+  pointer-events: auto;
+}
+.home-section-nav nav:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--background) 96%, transparent);
+  border-radius: var(--radius);
+  padding-right: 1rem;
+}
+.home-section-nav nav:hover ul {
+  pointer-events: auto;
+}
+.home-section-nav nav:hover a::before {
+  width: calc(100% + var(--marker-length));
+}
 .home-opening {
   min-height: 100dvh;
 }
@@ -99,20 +120,18 @@
 .home-essays-bento {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
   width: 100%;
 }
 @media (min-width: 1024px) {
   .home-essays-bento {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.5rem;
-    align-items: stretch;
+    gap: 1.25rem;
+    align-items: center;
   }
   .home-essay-lead-col {
     grid-column: span 7 / span 7;
-    display: flex;
-    flex-direction: column;
   }
   .home-essay-stream-col {
     grid-column: span 5 / span 5;

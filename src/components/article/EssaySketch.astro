@@ -45,7 +45,7 @@ const topic = topics.find(({ pattern }) => pattern.test(keywords)) ??
     </>}
     {topic.kind === 'stack' && <>
       <path d="M17 57l43-20 43 20-43 21Z" fill="var(--sheet)"/>
-      <path d="M17 44l43-20 43 20-43 21Z" fill="#dfe9ed"/>
+      <path d="M17 44l43-20 43 20-43 21Z" fill="var(--page)"/>
       <path class="wash" d="M17 31L60 11l43 20-43 21Z"/>
       <path d="M52 24l-10 6 10 5m16-11 10 6-10 5M63 22l-6 16M17 31v26m86-26v26" stroke-dasharray="3 2"/>
     </>}
@@ -63,15 +63,21 @@ const topic = topics.find(({ pattern }) => pattern.test(keywords)) ??
   <figcaption>{topic[lang]}</figcaption>
 </figure>
 <style>
-  figure { color: #456b7f; transform: rotate(-4deg); }
-  svg { display: block; width: 100%; max-height: var(--sketch-height, 6rem); }
-  .wash { fill: #8caebe1c; }
-  :global(.tracing-paper:focus-within) .wash, :global(.tracing-paper:active) .wash { fill: var(--wash); }
-  @media (hover: hover) {
-    :global(.tracing-paper:hover) .wash { fill: var(--wash); }
+  figure {
+    color: var(--sketch-ink, var(--muted-ink));
+    transform: rotate(-3deg);
   }
-  figcaption { text-align: center; margin-top: 4px; color: #894530; font: .82rem/1.5 Georgia, "Kaiti SC", serif; }
+  svg { display: block; width: 100%; max-height: var(--sketch-height, 3.75rem); }
+  .wash { fill: color-mix(in srgb, var(--wash) var(--wash-strength, 10%), transparent); }
+  figcaption {
+    text-align: center;
+    font: .72rem/1.25 Georgia, "Kaiti SC", serif;
+  }
+  @container (max-width: 29rem) {
+    figcaption { display: none; }
+  }
   @media (prefers-reduced-motion: no-preference) {
-    .wash { transition: fill .55s ease; }
+    figure { transition: color .24s ease; }
+    .wash { transition: fill .24s ease; }
   }
 </style>
