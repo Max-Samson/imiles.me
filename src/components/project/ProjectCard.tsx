@@ -1,14 +1,6 @@
 'use client';
 
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
-  Bot,
-  FolderCode,
-  Monitor,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Blocks, Bot, FolderCode, Monitor, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   type MouseEvent,
@@ -36,8 +28,8 @@ interface ProjectCardProps {
 const categoryEmblems = {
   desktop: Monitor,
   桌面应用: Monitor,
-  dshplugin: BarChart3,
-  'DSH 插件': BarChart3,
+  dshplugin: Blocks,
+  'DSH 插件': Blocks,
   web: Bot,
   'Web 应用': Bot,
   'ui-component': Sparkles,
