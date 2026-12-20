@@ -2,7 +2,7 @@
 import { getSectionSeo } from '@/lib/seo';
 import { freshContentCache } from '@/lib/content-dates';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import TracingPaperCard from '@/components/article/TracingPaperCard.astro';
+import ManuscriptGrid from '@/components/article/ManuscriptGrid.astro';
 import { useTranslations, getLocaleFromPathname } from '@/lib/i18n';
 import { getPublicContentEntries } from '@/server/content/public-index';
 
@@ -24,11 +24,7 @@ Astro.response.headers.set(
     <div class="container mx-auto px-4 pt-24 pb-16 relative z-10">
       <h1 class="mb-2 text-4xl font-bold tracking-tight text-foreground/90">{t('Headerblog')}</h1>
       <p class="mb-8 max-w-2xl text-muted-foreground">{t('PageBlogDescription')}</p>
-      <div class="flex flex-col gap-4">
-        {sortedPosts.map((post, index) => (
-          <TracingPaperCard {post} {lang} {index} />
-        ))}
-      </div>
+      <ManuscriptGrid posts={sortedPosts} {lang} archive />
     </div>
   </div>
 </BaseLayout>

@@ -1,10 +1,7 @@
 ---
 import type { PublicContentEntry } from '@/server/content/public-index';
-import { formatDate, type Locale, useTranslations, localizePathname } from '@/lib/i18n';
-import { calculateReadTime } from '@/lib/readTime';
-import { normalizeTags } from '@/lib/tags';
-import { getEssayTopic } from '@/components/article/essayTopic';
-import ManuscriptStack from '@/components/article/ManuscriptStack.astro';
+import { type Locale, useTranslations, localizePathname } from '@/lib/i18n';
+import ManuscriptGrid from '@/components/article/ManuscriptGrid.astro';
 
 interface Props { lang: Locale; posts: PublicContentEntry[] }
 const { lang, posts } = Astro.props;
@@ -17,26 +14,7 @@ const { t } = useTranslations(lang);
     <p>{t('HomeBlogIntro')}</p>
   </header>
 
-  {posts.length > 0 && (
-    <div class="home-manuscripts">
-      {posts.map((post, index) => {
-        const tags = normalizeTags(post.tags);
-        return (
-          <ManuscriptStack
-            href={post.publicPath}
-            title={post.title}
-            summary={post.description}
-            tags={tags}
-            number={index + 1}
-            date={post.pubDate}
-            dateLabel={formatDate(post.pubDate, lang)}
-            readTime={t('HomeReadTime', { minutes: calculateReadTime(post.body).minutes })}
-            topic={getEssayTopic(post.title, tags).kind}
-          />
-        );
-      })}
-    </div>
-  )}
+  <ManuscriptGrid {posts} {lang} />
 
   <a
     href={localizePathname('/blog', lang)}

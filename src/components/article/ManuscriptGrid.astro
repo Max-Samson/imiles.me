@@ -1,0 +1,115 @@
+---
+import { getBlogNoteLink } from '@/data/blogLinks';
+import { type Locale, useTranslations } from '@/lib/i18n';
+import { calculateReadTime } from '@/lib/readTime';
+import { normalizeTags } from '@/lib/tags';
+import type { PublicContentEntry } from '@/server/content/public-index';
+import { getEssayTopic } from './essayTopic';
+import ManuscriptStack from './ManuscriptStack.astro';
+
+interface Props {
+  posts: PublicContentEntry[];
+  lang: Locale;
+  archive?: boolean;
+}
+
+const { posts, lang, archive = false } = Astro.props;
+const { t } = useTranslations(lang);
+---
+{posts.length > 0 && (
+  <div class:list={['manuscript-grid', { 'home-manuscripts': !archive }]}>
+    {posts.map((post, index) => {
+      const tags = normalizeTags(post.tags);
+      const noteLink = archive && getBlogNoteLink(post.id);
+      // 内容校验允许日期相等，卡片只标注明确晚于发布的更新。
+      const updated = post.updatedDate && post.updatedDate > post.pubDate ? post.updatedDate : undefined;
+      return (
+        <ManuscriptStack
+          heading={archive ? 'h2' : 'h3'}
+          href={post.publicPath}
+          title={post.title}
+          summary={post.description}
+          tags={tags}
+          number={index + 1}
+          date={updated ?? post.pubDate}
+          updatedLabel={updated ? t('Labelupdated') : undefined}
+          readTime={t('HomeReadTime', { minutes: calculateReadTime(post.body).minutes })}
+          topic={getEssayTopic(post.title, tags).kind}
+        >
+          {noteLink && (
+            <div class="archive-details">
+              <a href={noteLink} target="_blank" rel="noopener noreferrer" aria-label={`${post.title} ${t('NoteLink')}`}>
+                {t('NoteLink')} ↗
+              </a>
+            </div>
+          )}
+        </ManuscriptStack>
+      );
+    })}
+  </div>
+)}
+
+<style>
+  .manuscript-grid {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px 3%;
+    padding-top: 1.25rem;
+  }
+  .manuscript-grid::before {
+    content: "";
+    position: absolute;
+    inset: -4rem 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle, #9bc6da36 1px, transparent 1.4px) 0 0 / 9px 9px;
+    mask-image: radial-gradient(ellipse at 54% 25%, black, transparent 72%);
+  }
+  :global(.dark) .manuscript-grid::before {
+    background-image: radial-gradient(circle, #91bce323 1px, transparent 1.4px);
+  }
+  .manuscript-grid > :global(article) {
+    flex: 1 1 22.75%;
+    max-width: 21rem;
+  }
+  .manuscript-grid > :global(article):only-child {
+    max-width: 28rem;
+  }
+  @media (max-width: 950px) {
+    .manuscript-grid {
+      gap: 45px 5%;
+    }
+    .manuscript-grid > :global(article) {
+      flex-basis: 47.5%;
+    }
+  }
+  @media (max-width: 470px) {
+    .manuscript-grid > :global(article) {
+      flex-basis: 100%;
+    }
+  }
+
+  .archive-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem .75rem;
+    margin-top: .625rem;
+    font: .7rem/1.5 var(--font-mono);
+    color: var(--quiet);
+  }
+  .archive-details a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding-block: .25rem;
+  }
+  .archive-details a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+</style>

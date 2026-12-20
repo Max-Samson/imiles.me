@@ -1,49 +1,71 @@
 ---
-import EssayDrawing from './EssayDrawing.astro';
+import { ManuscriptStack, type ManuscriptIcon } from '@/components/ui/manuscript-stack';
 import type { EssayKind } from './essayTopic';
 
+/** artwork 具名插槽覆盖封面图标，可传入 EssayDrawing。默认插槽放外部笔记链接。 */
 interface Props {
+  /** 封面与标题共用的文章详情地址。 */
   href: string;
+  /** 显示在封面下方的完整文章标题。 */
   title: string;
+  /** 带逐行阅读尺的摘要，省略或仅含空白时隐藏。 */
   summary?: string;
+  /** 文章标签。book 主题会按标签进一步匹配图标。 */
   tags: string[];
+  /** 从 1 开始的封面序号。 */
   number: number;
+  /** 有效更新日期或发布日期，统一取 UTC 日历日期。 */
   date: Date;
-  dateLabel: string;
+  /** 本地化的更新提示，展示发布日期时省略。 */
+  updatedLabel?: string;
+  /** 本地化的阅读时长文本。 */
   readTime: string;
+  /** 由 ManuscriptGrid 根据标题和标签选定的主题，决定封面短标题、配色和图标。默认 book。 */
   topic?: EssayKind;
+  /** 指定本地图标，优先于主题和标签匹配，低于 artwork 插槽。 */
+  icon?: ManuscriptIcon;
+  /** 文章标题层级，首页默认 h3，列表传入 h2。 */
+  heading?: 'h2' | 'h3';
 }
 
 const covers = {
-  design: ['Design', '#327ea3', '#86caea'],
-  stack: ['Stack', '#397c66', '#86c6ad'],
-  search: ['Search', '#ad603d', '#e7af88'],
-  profile: ['Profile', '#8165a0', '#c5afe3'],
-  flow: ['Flow', '#4469a1', '#a8c9ed'],
-  book: ['Notes', '#846337', '#d9bc8e'],
-} satisfies Record<EssayKind, [string, string, string]>;
+  design: ['lucide:panels-top-left', 'Design', '#327ea3', '#86caea'],
+  stack: ['lucide:layers', 'Stack', '#397c66', '#86c6ad'],
+  search: ['lucide:scan-search', 'Search', '#ad603d', '#e7af88'],
+  profile: ['lucide:user-round', 'Profile', '#8165a0', '#c5afe3'],
+  flow: ['lucide:workflow', 'Flow', '#4469a1', '#a8c9ed'],
+  book: ['lucide:book-open', 'Notes', '#846337', '#d9bc8e'],
+} satisfies Record<EssayKind, [ManuscriptIcon, string, string, string]>;
 
-const { href, title, summary, tags, number, date, dateLabel, readTime, topic = 'book' } = Astro.props;
-const [label, light, dark] = covers[topic];
+const { href, title, summary, tags, number, date, updatedLabel, readTime, topic = 'book' } = Astro.props;
+const isoDate = date.toISOString().slice(0, 10);
+const Heading = Astro.props.heading ?? 'h3';
+const [topicIcon, label, light, dark] = covers[topic];
+const tagIcons: [RegExp, ManuscriptIcon][] = [
+  [/^(ai|llm|machine learning|人工智能|大模型)$/i, 'lucide:brain-circuit'],
+  [/^(sql|database|postgresql|mysql|数据库)$/i, 'lucide:database'],
+  [/^(cloud|aws|云计算)$/i, 'lucide:cloud'],
+  [/^(cli|shell|terminal|终端)$/i, 'lucide:terminal'],
+  [/^(code|typescript|javascript|python|编程)$/i, 'lucide:code-xml'],
+];
+const icon = Astro.props.icon ?? (topic === 'book'
+  ? tagIcons.find(([pattern]) => tags.some(tag => pattern.test(tag)))?.[1] ?? topicIcon
+  : topicIcon);
+const cover = { title: label, number, icon, accentColor: 'var(--ink)' };
 ---
 <article class="manuscript" style={{ '--day-ink': light, '--night-ink': dark }}>
   <a href={href}>
-    <figure aria-hidden="true">
-      <div class="back"></div>
-      <div class="middle"></div>
-      <div class="page">
-        <div class="line"><b>{String(number).padStart(2, '0')}</b> / ESSAY</div>
-        <div class="copy"><strong>{label}</strong><i></i><i></i><i></i><i></i></div>
-        <div class="drawing"><EssayDrawing kind={topic} cover /></div>
-        <div class="veil"></div>
-      </div>
-      <div class="clip"></div>
-    </figure>
-    <div class="details"><time datetime={date.toISOString()}>{dateLabel}</time> · {readTime}</div>
-    <h3>{title}</h3>
+    {Astro.slots.has('artwork')
+      ? <ManuscriptStack {...cover}><slot name="artwork" /></ManuscriptStack>
+      : <ManuscriptStack {...cover} />}
+    <div class="details">
+      {updatedLabel && `${updatedLabel} `}<time datetime={isoDate}>{isoDate.replaceAll('-', '.')}</time> · {readTime}
+    </div>
+    <Heading>{title}</Heading>
   </a>
   {summary?.trim() && <p data-reading-ruler>{summary}</p>}
   {tags.length > 0 && <ul>{tags.map(tag => <li>{tag}</li>)}</ul>}
+  <slot />
 </article>
 
 <script>
@@ -52,15 +74,8 @@ const [label, light, dark] = covers[topic];
 
 <style>
   .manuscript {
-    --open: 0;
+    --manuscript-open: 0;
     --ink: var(--day-ink);
-    --paper: #fffef9;
-    --sheet: #eff2f0;
-    --edge: #d7dcd9;
-    --cast: #28415424;
-    --type: #40515d;
-    --rule: #8296a066;
-    --grid: #9bc6da36;
     --quiet: color-mix(in srgb, var(--muted-foreground) 85%, var(--foreground));
     text-align: center;
     min-width: 0;
@@ -68,130 +83,22 @@ const [label, light, dark] = covers[topic];
   }
   :global(.dark) .manuscript {
     --ink: var(--night-ink);
-    --paper: #2b3034;
-    --sheet: #21262a;
-    --edge: #4d565b;
-    --cast: #0007;
-    --type: #d0d8dc;
-    --rule: #a9bac362;
-    --grid: #91bce323;
   }
-  .manuscript:has(a:focus-visible), .manuscript:active { --open: 1; }
+  .manuscript:has(a:focus-visible), .manuscript:active { --manuscript-open: 1; }
   @media (hover: hover) {
-    .manuscript:hover { --open: 1; }
+    .manuscript:hover { --manuscript-open: 1; }
   }
   a { display: block; }
   a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
-  figure {
-    position: relative;
-    margin: 0 auto 23px;
-    width: 77%;
-    max-width: 203px;
-    aspect-ratio: 1.31;
-    perspective: 810px;
-    container-type: inline-size;
-    filter: drop-shadow(0 11px 9px var(--cast));
-  }
-  .back, .middle, .page {
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--edge);
-    border-radius: 3px 4px 6px 3px;
-    background: var(--paper);
-    transform-origin: 50% 95%;
-    box-shadow: 0 2px 3px var(--cast);
-  }
-  .back {
-    background: var(--sheet);
-    border-top: 3px solid var(--ink);
-    transform: rotate(calc(-6deg - 5deg * var(--open))) translateY(calc(-5% - 6% * var(--open)));
-  }
-  .middle {
-    transform: rotate(calc(4deg + 5deg * var(--open))) translateY(calc(-3% - 7% * var(--open)));
-  }
-  .page {
-    background: linear-gradient(95deg,#7e7c7211,transparent 8%),var(--paper);
-    text-align: left;
-    color: var(--type);
-    padding: 7cqw 8cqw;
-    clip-path: polygon(0 0,100% 0,100% 83%,87% 100%,0 100%);
-    transform: translateY(calc(-6% * var(--open))) rotateX(calc(6deg * var(--open)));
-  }
-  .page::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 auto;
-    width: 13%;
-    aspect-ratio: 1;
-    background: linear-gradient(135deg,var(--edge),var(--paper) 48%,var(--edge) 51%);
-    box-shadow: -2px -2px 4px var(--cast);
-    border-top-left-radius: 3px;
-  }
-  .line {
-    display: flex;
-    align-items: center;
-    gap: 3cqw;
-    font: 5cqw Georgia, serif;
-    letter-spacing: .08em;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 3cqw;
-  }
-  .line b { color: var(--ink); font-weight: 600; }
-  .clip {
-    position: absolute;
-    right: 11%;
-    top: -5%;
-    height: 28%;
-    width: 8%;
-    border: 1.45cqw solid var(--ink);
-    border-radius: 10cqw;
-    transform: translateY(calc(-23% * var(--open))) rotate(calc(9deg - 5deg * var(--open)));
-    box-shadow: 1px 2px 2px var(--cast);
-  }
-  .clip::after {
-    content: '';
-    position: absolute;
-    inset: 12% 0 0 26%;
-    border-left: .8cqw solid var(--ink);
-  }
-  .copy { margin-top: 7cqw; width: 49%; }
-  .copy strong { display: block; font: 600 7.2cqw/1.05 Georgia, serif; letter-spacing: -.04em; }
-  .copy i { display: block; border-radius: 2px; background: var(--rule); height: 1.3cqw; margin-top: 3.4cqw; }
-  .copy i:last-child { width: 62%; }
-  .copy i:nth-child(3) { width: 86%; }
-  .drawing {
-    --wash: var(--ink);
-    --wash-strength: calc(7% + 35% * var(--open));
-    --wash-duration: .42s;
-    --sketch-height: none;
-    position: absolute;
-    width: 40%;
-    right: 6%;
-    top: 28%;
-    color: var(--ink);
-    transform: rotate(calc(-6deg + 6deg * var(--open)));
-  }
-  .veil {
-    position: absolute;
-    inset: 23% 1% 7% 3%;
-    background: linear-gradient(124deg,#c3e2ed24,#d9f6ff0d),
-      repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 6cqw),
-      repeating-linear-gradient(var(--grid) 0 1px,transparent 1px 6cqw);
-    border-block: 1px solid var(--grid);
-    transform-origin: top;
-    transform: rotateX(calc(75deg * var(--open)));
-    opacity: calc(1 - .87 * var(--open));
-    pointer-events: none;
-  }
   .details { color: var(--quiet); font: .7rem/1.5 var(--font-mono); }
-  h3 {
+  h2, h3 {
     margin: .5rem 0 .375rem;
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.5;
     letter-spacing: -.02em;
     text-wrap: balance;
-    color: color-mix(in srgb, var(--ink) calc(100% * var(--open)), var(--foreground));
+    color: color-mix(in srgb, var(--ink) calc(100% * var(--manuscript-open)), var(--foreground));
   }
   p {
     position: relative;
@@ -217,19 +124,11 @@ const [label, light, dark] = covers[topic];
   p[data-row]::before { opacity: .15; }
   ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: .75rem; }
   li { color: var(--quiet); font-size: .7rem; border: 1px solid var(--border); border-radius: 20px; padding: 2px 8px; }
-  @media (max-width: 950px) {
-    figure { max-width: 178px; }
-  }
   @media (max-width: 470px) {
-    figure { max-width: 157px; }
     p { max-width: 280px; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .back, .middle, .page { transition: transform .48s cubic-bezier(.22,.8,.24,1); }
-    .clip { transition: transform .5s; }
-    .drawing { transition: transform .45s; }
-    .veil { transition: transform .6s, opacity .55s; }
-    h3 { transition: color .24s; }
+    h2, h3 { transition: color .24s; }
     p::before { transition: opacity .2s; }
     p[data-row]::before { transition: transform .18s, opacity .2s; }
   }

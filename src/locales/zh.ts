@@ -23,7 +23,7 @@ export const zh = {
   HomeAllPosts: '阅读更多长文',
   HomeBlogFeatured: '深度长文 · 最新',
   HomeBlogReadMore: '阅读全文',
-  HomeReadTime: '约 {minutes} 分钟阅读',
+  HomeReadTime: '{minutes} 分钟阅读',
   HomeTechTitle: '技术雷达',
   HomeTechIntro: '从用户界面，到系统底层。',
   HomeFrontend: '前端工程架构',
