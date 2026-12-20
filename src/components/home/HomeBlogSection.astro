@@ -1,14 +1,14 @@
 ---
 import type { PublicContentEntry } from '@/server/content/public-index';
-import { type Locale, useTranslations, localizePathname } from '@/lib/i18n';
-import TracingPaperCard from '@/components/article/TracingPaperCard.astro';
+import { formatDate, type Locale, useTranslations, localizePathname } from '@/lib/i18n';
+import { calculateReadTime } from '@/lib/readTime';
+import { normalizeTags } from '@/lib/tags';
+import { getEssayTopic } from '@/components/article/essayTopic';
+import ManuscriptStack from '@/components/article/ManuscriptStack.astro';
 
 interface Props { lang: Locale; posts: PublicContentEntry[] }
 const { lang, posts } = Astro.props;
 const { t } = useTranslations(lang);
-
-const [featuredPost, ...streamPosts] = posts;
-const hasStream = streamPosts.length > 0;
 ---
 <section id="blog-section" class="home-section" aria-labelledby="home-blog-title">
   <header class="home-section-heading">
@@ -17,20 +17,24 @@ const hasStream = streamPosts.length > 0;
     <p>{t('HomeBlogIntro')}</p>
   </header>
 
-  {featuredPost && (
-    <div class="home-essays">
-      <div class="home-essays-bento">
-        <div class={hasStream ? 'home-essay-lead-col' : 'home-essay-single-col'}>
-          <TracingPaperCard post={featuredPost} {lang} index={0} variant={hasStream ? 'lead' : 'single'} />
-        </div>
-        {hasStream && (
-          <div class="home-essay-stream-col">
-            {streamPosts.map((post, index) => (
-              <TracingPaperCard {post} {lang} index={index + 1} variant="stream" />
-            ))}
-          </div>
-        )}
-      </div>
+  {posts.length > 0 && (
+    <div class="home-manuscripts">
+      {posts.map((post, index) => {
+        const tags = normalizeTags(post.tags);
+        return (
+          <ManuscriptStack
+            href={post.publicPath}
+            title={post.title}
+            summary={post.description}
+            tags={tags}
+            number={index + 1}
+            date={post.pubDate}
+            dateLabel={formatDate(post.pubDate, lang)}
+            readTime={t('HomeReadTime', { minutes: calculateReadTime(post.body).minutes })}
+            topic={getEssayTopic(post.title, tags).kind}
+          />
+        );
+      })}
     </div>
   )}
 

@@ -1,0 +1,75 @@
+---
+import type { EssayKind } from './essayTopic';
+
+interface Props {
+  kind: EssayKind;
+  cover?: boolean;
+}
+const { kind, cover = false } = Astro.props;
+const compact = cover && kind !== 'flow' && kind !== 'book';
+---
+<svg viewBox={compact ? '0 0 100 95' : '0 0 120 90'} fill="none" stroke="currentColor" stroke-width={cover ? 2.5 : 1.65} stroke-linejoin="round" stroke-linecap="round">
+  {cover && kind === 'profile' && <>
+    <circle class="wash" cx="50" cy="30" r="18"/>
+    <path d="M16 81q1-27 34-27t34 27Z" class="wash"/>
+    <path d="M39 32h7m8 0h7M45 40q5 5 10 0M72 14l7-9m0 16 12-2"/>
+  </>}
+  {cover && kind === 'design' && <>
+    <rect x="20" y="12" width="67" height="53" rx="4" class="wash"/>
+    <path d="M21 24h65M13 31v46h60M30 36h20v16H30zM59 37h19m-19 8h12M57 55l10 29 6-12 12-4Z"/>
+  </>}
+  {cover && kind === 'stack' && <>
+    <path class="wash" d="M8 30l42-20 42 20-42 20Z"/>
+    <path d="M9 45l41 21 41-21M9 61l41 21 41-21M33 29l10-5m13 0 10 5-10 5"/>
+  </>}
+  {cover && kind === 'search' && <>
+    <path d="M18 76V15h48v15M28 27h24M28 38h13M28 49h8M28 61h12"/>
+    <circle class="wash" cx="60" cy="52" r="21"/>
+    <path d="M75 68l15 16M49 53l7 6 14-14"/>
+  </>}
+  {!cover && kind === 'profile' && <>
+    <rect class="wash" x="24" y="12" width="80" height="57" rx="5" transform="rotate(8 64 40)" />
+    <rect x="15" y="22" width="85" height="55" rx="4" fill="var(--sheet)" />
+    <circle class="wash" cx="38" cy="43" r="9" />
+    <path class="wash" d="M23 65q15-25 30 0Z" />
+    <path d="M62 39h27M62 47h20M62 55h23M62 63h12" />
+  </>}
+  {kind === 'flow' && <>
+    <path d="M32 25h46l-5-5m5 5-5 5M94 39v15q0 13-13 13H43l5-5m-5 5 5 5" />
+    <rect class="wash" x="10" y="13" width="22" height="24" rx="4" />
+    <circle class="wash" cx="94" cy="25" r="14" />
+    <path d="M16 21h10m-10 7h6m66-3 4 4 8-9" />
+    <path class="wash" d="M11 56h24v22H11z" />
+    <path d="m18 62 9 5-9 5z" />
+  </>}
+  {!cover && kind === 'design' && <>
+    <rect class="wash" x="30" y="9" width="76" height="55" rx="4"/>
+    <rect x="17" y="21" width="76" height="57" rx="4" fill="var(--sheet)"/>
+    <path d="M17 34H93M24 28h2m5 0h2m5 0h2M26 64l14-16 19 18m4-18h21M66 54h15m-15 6h10"/>
+    <circle class="wash" cx="51" cy="45" r="4"/>
+    <path class="wash" d="M73 62l8 22 4-9 10-2Z"/>
+  </>}
+  {!cover && kind === 'stack' && <>
+    <path d="M17 57l43-20 43 20-43 21Z" fill="var(--sheet)"/>
+    <path d="M17 44l43-20 43 20-43 21Z" fill="var(--page)"/>
+    <path class="wash" d="M17 31L60 11l43 20-43 21Z"/>
+    <path d="M52 24l-10 6 10 5m16-11 10 6-10 5M63 22l-6 16M17 31v26m86-26v26" stroke-dasharray="3 2"/>
+  </>}
+  {!cover && kind === 'search' && <>
+    <rect x="19" y="11" width="65" height="65" rx="4"/>
+    <path d="M29 24h41M29 34h27M29 44h19M29 55h18M29 65h19"/>
+    <circle class="wash" cx="74" cy="45" r="21"/>
+    <path d="M89 60l17 18m-43-31 7 6 14-16" stroke-width="3"/>
+  </>}
+  {kind === 'book' && <>
+    <path class="wash" d="M12 21q24-7 48 5 24-12 48-5v54q-24-7-48 4-24-11-48-4Z" />
+    <path d="M60 26v53M22 33l27 4m-27 7 27 4m-27 7 18 3m31-21 27-4m-27 15 27-4m-27 15 19-3" />
+  </>}
+</svg>
+<style>
+  svg { display: block; width: 100%; max-height: var(--sketch-height, 3.75rem); }
+  .wash { fill: color-mix(in srgb, var(--wash) var(--wash-strength, 10%), transparent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .wash { transition: fill var(--wash-duration, .24s) ease; }
+  }
+</style>
