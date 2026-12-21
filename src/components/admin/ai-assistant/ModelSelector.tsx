@@ -42,7 +42,10 @@ export function ModelSelector({ selectedModel, onSelect, disabled = false }: Mod
           <ChevronDown className="size-3 text-muted-foreground" />
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-72 max-w-[calc(100vw-2rem)] p-1.5">
+      <DropdownMenuContent
+        align="end"
+        className="ai-assistant-root w-72 max-w-[calc(100vw-2rem)] p-1.5"
+      >
         {SUPPORTED_MODELS.map((model) => {
           const isSelected = selectedModel.id === model.id;
           return (

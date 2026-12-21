@@ -127,7 +127,7 @@ export default function AiWritingDrawer({
         event.preventDefault();
         onClose();
       }}
-      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[30rem] border-l border-border bg-card p-0 text-card-foreground shadow-2xl backdrop:bg-black/50"
+      className="ai-assistant-root fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[30rem] border-l border-border bg-card p-0 text-card-foreground shadow-2xl backdrop:bg-black/50"
     >
       <div className="flex h-full min-h-0 flex-col">
         <header className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">

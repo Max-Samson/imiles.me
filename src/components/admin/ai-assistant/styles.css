@@ -5,5 +5,8 @@
 @source "../../../../packages/ai-assistant/src";
 
 @layer utilities {
-  @tailwind utilities source(none);
+  /* 从父级开始以包含助手根节点本身，排除兄弟子树，避免 .hidden 覆盖后台的 md:block、lg:flex。 */
+  @scope (:has(> .ai-assistant-root)) to (:scope > :not(.ai-assistant-root)) {
+    @tailwind utilities source(none);
+  }
 }

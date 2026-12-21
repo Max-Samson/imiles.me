@@ -103,7 +103,7 @@ export function AssistantHeader({
                 <span className="hidden sm:inline">导出</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-44">
+            <DropdownMenuContent align="end" className="ai-assistant-root w-44">
               <DropdownMenuItem onClick={onCopyAll} className="gap-2 py-1.5 text-xs cursor-pointer">
                 {copiedId === 'export-all' ? (
                   <>
