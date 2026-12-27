@@ -1,9 +1,13 @@
 ---
-import { getSectionSeo } from '@/lib/seo';
-import { freshContentCache } from '@/lib/content-dates';
+import BlogArchive, { type ArchiveBlogPost } from '@/components/article/BlogArchive';
+import { getEssayTopic } from '@/components/article/essayTopic';
+import { getBlogNoteLink } from '@/data/blogLinks';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ManuscriptGrid from '@/components/article/ManuscriptGrid.astro';
-import { useTranslations, getLocaleFromPathname } from '@/lib/i18n';
+import { freshContentCache } from '@/lib/content-dates';
+import { getLocaleFromPathname, useTranslations } from '@/lib/i18n';
+import { calculateReadTime } from '@/lib/readTime';
+import { getSectionSeo } from '@/lib/seo';
+import { normalizeTags } from '@/lib/tags';
 import { getPublicContentEntries } from '@/server/content/public-index';
 
 const lang = getLocaleFromPathname(Astro.url.pathname);
@@ -11,20 +15,43 @@ const { t } = useTranslations(lang);
 
 const sortedPosts = await getPublicContentEntries(Astro.locals, 'blog', { lang });
 
-Astro.response.headers.set(
-  'Cache-Control',
-  freshContentCache,
-);
+const archivePosts: ArchiveBlogPost[] = sortedPosts.map((post) => {
+  const tags = normalizeTags(post.tags);
+  const updated = post.updatedDate && post.updatedDate > post.pubDate ? post.updatedDate : undefined;
+  return {
+    id: post.id,
+    title: post.title,
+    description: post.description ?? '',
+    href: post.publicPath,
+    pubDateIso: post.pubDate.toISOString().slice(0, 10),
+    updatedDateIso: updated ? updated.toISOString().slice(0, 10) : undefined,
+    readTimeLabel: t('HomeReadTime', { minutes: calculateReadTime(post.body).minutes }),
+    tags,
+    topic: getEssayTopic(post.title, tags).kind,
+    noteLink: getBlogNoteLink(post.id) ?? undefined,
+  };
+});
+
+Astro.response.headers.set('Cache-Control', freshContentCache);
 ---
 
-<BaseLayout collectionItems={sortedPosts.map((entry) => ({ name: entry.title, path: entry.publicPath }))}
+<BaseLayout
+  collectionItems={sortedPosts.map((entry) => ({ name: entry.title, path: entry.publicPath }))}
   {...getSectionSeo('blog', lang)}
 >
   <div class="relative min-h-screen isolate overflow-hidden">
-    <div class="container mx-auto px-4 pt-24 pb-16 relative z-10">
-      <h1 class="mb-2 text-4xl font-bold tracking-tight text-foreground/90">{t('Headerblog')}</h1>
-      <p class="mb-8 max-w-2xl text-muted-foreground">{t('PageBlogDescription')}</p>
-      <ManuscriptGrid posts={sortedPosts} {lang} archive />
+    <div class="container mx-auto max-w-5xl px-4 pt-24 pb-20 relative z-10">
+      <BlogArchive
+        client:load
+        posts={archivePosts}
+        {lang}
+        title={t('Headerblog')}
+        description={t('PageBlogDescription')}
+        eyebrow={t('HomeBlogEyebrow')}
+        rssLabel={t('FooterRss')}
+        updatedLabel={t('Labelupdated')}
+        noteLinkLabel={t('NoteLink')}
+      />
     </div>
   </div>
 </BaseLayout>
