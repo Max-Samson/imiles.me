@@ -78,7 +78,7 @@ export default function FeatureGrid({ features, lang, className }: FeatureGridPr
 
   return (
     <section ref={ref} className={cn('container mx-auto px-4 py-12', className)}>
-      <h2 className="mb-8 text-2xl font-bold">{t('NoteSectionThreeTitle')}</h2>
+      <h2 className="mb-8 text-2xl font-bold">{t('ProjectFeaturesTitle')}</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature, i) => {
           const Icon = iconMap[feature.icon];

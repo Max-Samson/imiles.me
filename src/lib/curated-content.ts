@@ -1,9 +1,8 @@
-import { research as notes } from '@/data/notes';
 import { getProjects } from '@/data/projects';
 import type { Locale } from './i18n';
 
 export interface CuratedContentEntry {
-  kind: 'project' | 'note';
+  kind: 'project';
   lang: Locale;
   path: string;
   title: string;
@@ -28,19 +27,6 @@ export function getCuratedContentEntries(): CuratedContentEntry[] {
         tags: project.tags ?? [],
       });
     }
-  }
-
-  // Notes currently have Chinese-only copy; avoid presenting the English route as a translation.
-  for (const note of notes) {
-    if (!note.hasDetailPage) continue;
-    entries.push({
-      kind: 'note',
-      lang: 'zh',
-      path: `/zh/notes/${note.slug}`,
-      title: note.title,
-      description: note.description,
-      tags: note.tags,
-    });
   }
 
   return entries;

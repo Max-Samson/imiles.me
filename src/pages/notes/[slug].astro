@@ -1,9 +1,0 @@
----
-import { getResearchItem } from '@/data/notes';
-
-const slug = Astro.params.slug;
-if (!slug || !getResearchItem(slug)?.hasDetailPage) {
-  return new Response(null, { status: 404 });
-}
-return Astro.redirect(`/zh/notes/${slug}${Astro.url.search}`, 308);
----

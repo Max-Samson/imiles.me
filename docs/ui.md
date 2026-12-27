@@ -8,7 +8,7 @@
 - Tailwind CSS v4：主要样式系统，负责布局、颜色、响应式和状态样式。
 - shadcn/ui + Radix UI：提供可访问性较好的基础交互组件。
 - Magic UI：提供动效型、展示型、装饰型组件。
-- 本项目自有组件：围绕个人网站、博客、项目、研究、笔记等内容形态定制。
+- 本项目自有组件：围绕个人网站、博客、项目、故事、友链等内容形态定制。
 - Three.js / React Three Fiber：负责首页的 WebGL plexus 背景等重型视觉体验。
 
 ## 目录分层
@@ -25,7 +25,7 @@
 - `home/`：首页首屏和 landing experience。
 - `layout/`：站点外壳和跨页面布局组件，包括 `SocialDock`、`NewsletterSignup`、`LanguageSwitcher`、`SEOMeta`、内容页背景。
 - `header/`、`footer/`：导航和页脚。
-- `project/`、`note/`：对应内容域的卡片和详情 hero。
+- `project/`：对应内容域的卡片和详情 hero。
 - `ui/`：shadcn/ui、本地 UI primitive、Three.js plexus 基础设施。
 
 这一层的特点是“按功能组合”。功能组件通常会引用 `src/components/ui/` 的基础组件，也会引用 `src/registry/magicui/` 的视觉组件，再结合项目自己的数据、hooks 和页面语义组成最终体验。
@@ -34,7 +34,6 @@
 
 - `AboutHero` 使用 `AuroraText` 和 `Terminal` 做个人介绍的视觉表达。
 - `LandingExperience` 使用本地 `PlexusBackground` 加 Magic UI 的 `LightRays` 组成首页首屏。
-- `NoteCard` 使用 `PixelImage` 和 `ShineBorder` 做笔记卡片的图像与边框发光效果。
 
 ### `src/components/ui/`
 
@@ -87,8 +86,6 @@
 - `flickering-grid`
 - `highlighter`
 - `light-rays`
-- `marquee`
-- `pixel-image`
 - `shine-border`
 - `terminal`
 
@@ -128,14 +125,12 @@ Magic UI 在项目中主要承担视觉增强和动效展示。
 
 当前应用包括：
 
-- `LightRays`：用于首页首屏及文章/详情页（`ArticleLayout`、笔记/项目详情）光线背景。
-- `ShineBorder`：用于博客列表和故事/项目/笔记卡片的发光边框。
-- `PixelImage`：用于笔记卡片的像素化图像展示。
-- `Marquee`：用于笔记相关图片横向滚动展示。
+- `LightRays`：用于首页首屏及文章/详情页（`ArticleLayout`、项目详情）光线背景。
+- `ShineBorder`：用于博客列表和故事/项目卡片的发光边框。
 - `AuroraText`：用于 About hero 中的强调文本。
 - `Terminal`、`TypingAnimation`、`AnimatedSpan`：用于 About hero 的终端式介绍。
 - `AnimatedThemeToggler`：用于 header 中的主题切换按钮。
-- `FlickeringGrid`：用于 about、blog、projects、stories、notes 等一级路由列表页背景闪烁网格效果。
+- `FlickeringGrid`：用于 about、blog、projects、stories 等一级路由列表页背景闪烁网格效果。
 
 Magic UI 组件通常更适合放在页面视觉层、卡片装饰层和 hero 区域，不建议用它替代基础表单、菜单、导航等核心交互。
 

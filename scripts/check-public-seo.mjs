@@ -93,7 +93,7 @@ try {
   for (const path of ['/playground', probePath, '/stories/fragments', '/zh/stories/fragments']) {
     assert(paths.includes(path), `Missing sitemap URL ${path}`);
   }
-  assert(!paths.some((path) => /^\/(?:admin|api|notes|stories\/fragment$)/.test(path)));
+  assert(!paths.some((path) => /^\/(?:admin|api|notes|zh\/notes|stories\/fragment$)/.test(path)));
   const rssResponse = await request('/rss.xml');
   assert.equal(rssResponse.status, 200);
   assert.match(rssResponse.headers.get('content-type'), /^application\/rss\+xml/);
@@ -130,7 +130,7 @@ try {
   const llms = await (await request('/llms.txt')).text();
   assert.equal([...llms.matchAll(/^## English Projects$/gm)].length, 1);
   assert.match(llms, /^## Chinese Projects$/m);
-  assert.doesNotMatch(llms, /^## English Notes$|https:\/\/imiles\.me\/notes(?:\/|$)/m);
+  assert.doesNotMatch(llms, /^## (?:English|Chinese) Notes$|https:\/\/imiles\.me\/(?:zh\/)?notes(?:\/|$)/m);
   assert.match(llms, /https:\/\/imiles\.me\/zh\/projects\//);
   const mediaAssets = new Set();
   const ogImages = new Set();
@@ -154,7 +154,7 @@ try {
     alternates.set(path, [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
       .map((match) => [match[1], pathname(match[2])]));
     const profilePath = /^\/(?:zh\/)?about$/.test(path);
-    const isSection = /^(?:\/|\/zh|\/(?:zh\/)?(?:about|blog|friends|projects|stories)|\/zh\/notes)$/.test(path);
+    const isSection = /^(?:\/|\/zh|\/(?:zh\/)?(?:about|blog|friends|projects|stories))$/.test(path);
     const schemas = [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)]
       .map((match) => JSON.parse(match[1]));
     if (isSection) {
@@ -172,7 +172,7 @@ try {
       assert(resume, `Missing resume link on ${path}`);
       resumeFiles.add(resume);
     }
-    if (/^\/(?:zh\/)?(?:blog|stories|projects)$|^\/zh\/notes$/.test(path)) {
+    if (/^\/(?:zh\/)?(?:blog|stories|projects)$/.test(path)) {
       assert(schemas.some((schema) => schema['@type'] === 'CollectionPage' && schema.mainEntity?.['@type'] === 'ItemList'), path);
     }
     if (path === '/' || path === '/zh') {
@@ -198,8 +198,8 @@ try {
         assert(html.includes(`id="${id}"`), `Missing anchor #${id} on ${path}`);
       }
     }
-    if (/^\/zh\/blog\/(?:ai-draft-generation-queue-sse-guide|astro-to-nuxt-ecosystem-fullstack)$/.test(path) || path === '/zh/notes') {
-      const images = [...html.matchAll(/<img\b[^>]*src="(\/images\/(?:blog\/zh|note)\/[^"]+\.webp)"[^>]*>/g)];
+    if (/^\/zh\/blog\/(?:ai-draft-generation-queue-sse-guide|astro-to-nuxt-ecosystem-fullstack)$/.test(path)) {
+      const images = [...html.matchAll(/<img\b[^>]*src="(\/images\/blog\/zh\/[^"]+\.webp)"[^>]*>/g)];
       assert(images.length > 0, `Missing WebP images on ${path}`);
       for (const [, src] of images) mediaAssets.add(src);
     }
@@ -252,7 +252,7 @@ try {
     }
   }
 
-  for (const path of ['/zh/blog', '/zh/projects/mtimer', '/zh/notes/javascript-package-managers-comparison']) {
+  for (const path of ['/zh/blog', '/zh/projects/mtimer']) {
     const response = await request(`${path}/?source=test`);
     assert.equal(response.status, 308, path);
     assert.equal(response.headers.get('location'), `${path}?source=test`);
@@ -298,6 +298,9 @@ try {
   assert.equal((await request('/stories/fragment/')).status, 404);
   assert.equal((await request('/stories/fragment')).status, 404);
   assert.equal((await request('/zh/stories/fragment')).status, 404);
+  assert.equal((await request('/notes')).status, 404);
+  assert.equal((await request('/zh/notes')).status, 404);
+  assert.equal((await request('/zh/notes/javascript-package-managers-comparison')).status, 404);
   console.log(`SEO checks passed for ${paths.length} public URLs and ${ogImages.size} share images`);
 } finally {
   if (worker && worker.exitCode === null && worker.signalCode === null) {

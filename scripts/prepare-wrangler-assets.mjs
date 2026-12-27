@@ -23,5 +23,4 @@ const cache = 'public, max-age=60, s-maxage=300, stale-while-revalidate=1800';
 await writeFile(resolve(distDir, '_headers'), [
   '/projects/*',
   '/zh/projects/*',
-  '/zh/notes/*',
 ].map((path) => `${path}\n  ! Cache-Control\n  Cache-Control: ${cache}`).join('\n') + '\n');

@@ -10,7 +10,7 @@
 | --- | --- |
 | 首页与导航 | 分屏展示项目、经历、长文、技术云和数字花园；提供章节导航及 `⌘/Ctrl+K` 搜索弹窗。英文使用根路径，中文使用 `/zh/`。 |
 | 博客与故事 | 仓库内容集合和 D1 已发布文章共同组成公开列表。文章显示阅读时间、标签，并支持分享、复制 Markdown、标题锚点、代码复制；标题足够多时显示移动端目录。博客 MDX 支持 KaTeX、引用和交互组件；故事采用纯文本阅读版式。 |
-| 项目与笔记 | 项目页展示状态、技术、功能网格与演示；笔记有独立列表和详情页；关于页展示双语经历时间线。 |
+| 项目与关于 | 项目页展示状态、技术、功能网格与演示；关于页展示双语经历时间线。 |
 | PDF 文档 | [Miles 的简历](https://imiles.me/docs/Miles-2026-full-stack-engineer.pdf)可直接在浏览器打开。博客里的 `PDFCard`、`PDFLink` 直连 PDF 文件，`PDFCard` 也提供下载入口。 |
 | 友链 | `/friends` 和 `/zh/friends` 展示已审核友链，支持前端搜索。访客可经 Turnstile 验证提交站点与可选截图；管理员可批准、拒绝、隐藏或恢复友链。配置邮件服务后可发送通知。 |
 | 后台与 CMS | `/admin` 提供概览、友链审核及博客/故事工作台。工作台管理 D1 草稿、文章图片、发布、删除和修订历史；生产环境的管理 API 校验 Cloudflare Access 身份和权限。 |
@@ -45,7 +45,7 @@ src/components/            React 与 Astro 组件
 src/registry/              shadcn 基础组件、Magic UI 与 React Bits 组件
 src/layouts/               站点、文章、后台和组件演示页布局
 src/server/                REST API、Access 鉴权、CMS、友链、D1、KV、存储
-src/data/                  项目、笔记、链接等站点数据
+src/data/                  项目、友链等站点数据
 src/locales/               中英文界面文案
 src/content.config.ts      Astro 内容集合 schema
 drizzle/migrations/        D1 SQL 迁移

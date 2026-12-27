@@ -16,8 +16,7 @@ const pages = Object.keys(
         .replace('/src/pages', '')
         .replace(/\.(?:astro|mdx?)$/, '')
         .replace(/\/index$/, '') || '/',
-  )
-  .filter((path) => path !== '/notes');
+  );
 
 export async function GET(context: APIContext) {
   const content = await getDiscoveryEntries(context.locals);

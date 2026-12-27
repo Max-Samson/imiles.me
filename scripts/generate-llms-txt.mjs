@@ -199,10 +199,7 @@ async function importDataModule(relativePath) {
 }
 
 async function loadStructuredEntries() {
-  const [{ getProjects }, { research: notes }] = await Promise.all([
-    importDataModule('src/data/projects.ts'),
-    importDataModule('src/data/notes.ts'),
-  ]);
+  const { getProjects } = await importDataModule('src/data/projects.ts');
 
   const projectEntries = ['en', 'zh'].flatMap((lang) =>
     getProjects(lang).filter((item) => shouldIncludeInLlms(item.llms)).map((item) => ({
@@ -214,20 +211,9 @@ async function loadStructuredEntries() {
       url: item.hasDetailPage ? toLocalizedUrl('projects', item.slug, lang) : item.githubUrl,
     })),
   );
-  const noteEntries = notes
-    .filter((item) => shouldIncludeInLlms(item.llms))
-    .map((item) => ({
-      kind: 'note',
-      lang: 'zh',
-      title: item.title,
-      description: item.description || item.tagline,
-      tags: Array.isArray(item.tags) ? item.tags : [],
-      url: toLocalizedUrl('notes', item.hasDetailPage ? item.slug : '', 'zh'),
-    }));
 
   return {
     projectEntries,
-    noteEntries,
   };
 }
 
@@ -245,7 +231,6 @@ const englishStoryEntries = storyEntries.filter((entry) => entry.lang === 'en');
 const chineseStoryEntries = storyEntries.filter((entry) => entry.lang === 'zh');
 const englishProjectEntries = structuredEntries.projectEntries.filter((entry) => entry.lang === 'en');
 const chineseProjectEntries = structuredEntries.projectEntries.filter((entry) => entry.lang === 'zh');
-const chineseNoteEntries = structuredEntries.noteEntries.filter((entry) => entry.lang === 'zh');
 
 const llmsText = `# ${siteName}
 
@@ -253,7 +238,7 @@ const llmsText = `# ${siteName}
 
 ## About
 
-Miles is a frontend-focused software engineer and writer. This site is a personal publishing space for long-form technical essays, project breakdowns, research notes, and lightweight notebook-style updates.
+Miles is a frontend-focused software engineer and writer. This site is a personal publishing space for long-form technical essays, project breakdowns, and occasional narrative work.
 
 Primary site themes:
 
@@ -261,7 +246,7 @@ Primary site themes:
 - AI and LLM workflows
 - Full-stack product development
 - Critical thinking and decision-making
-- Project writeups and technical notes
+- Project writeups and engineering notes
 - Research and experiments
 
 Official links:
@@ -270,7 +255,6 @@ Official links:
 - Blog: ${siteUrl}/blog
 - Chinese blog: ${siteUrl}/zh/blog
 - Projects index: ${siteUrl}/projects
-- Notes index: ${siteUrl}/zh/notes
 - Stories index: ${siteUrl}/stories
 - GitHub: ${socialLinks.github}
 - X: ${socialLinks.x}
@@ -283,11 +267,10 @@ This site is organized into several content areas that map to the project source
 - Blog (\`content/blog/\`): Markdown and MDX posts. This is the primary source for technical writing and bilingual long-form essays.
 - Stories (\`content/stories/\`): Text-first fiction and narrative experiments published as Markdown.
 - Projects (\`src/data/projects.ts\`): Structured project entries rendered as index and detail pages.
-- Notes (\`src/data/notes.ts\`): Lighter notebook-style entries and daily updates.
 
 ## Inclusion Rules
 
-- Blog, stories, projects, and notes are included by default.
+- Blog, stories, and projects are included by default.
 - Any content item with \`llms: false\` is excluded from this file.
 - Draft Markdown content is always excluded.
 - Blog content is separated by language to match the public route structure.
@@ -305,8 +288,6 @@ ${buildSection('English Projects', englishProjectEntries, 'No project entries av
 
 ${buildSection('Chinese Projects', chineseProjectEntries, 'No project entries available.')}
 
-${buildSection('Chinese Notes', chineseNoteEntries, 'No note entries available.')}
-
 ## Guidance for Language Models
 
 - This file is auto-generated at build time from the current project structure and content sources.
@@ -321,7 +302,6 @@ await writeFile(outputPath, `${llmsText.trim()}\n`, 'utf8');
 const totalEntries =
   blogEntries.length +
   storyEntries.length +
-  structuredEntries.projectEntries.length +
-  structuredEntries.noteEntries.length;
+  structuredEntries.projectEntries.length;
 
 console.log(`Generated ${relative(rootDir, outputPath)} from ${totalEntries} llms-visible entries.`);

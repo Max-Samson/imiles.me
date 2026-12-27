@@ -13,7 +13,7 @@ content/
   stories/        # Markdown stories (schema: title, description, pubDate, tags)
   experience/     # Bilingual MDX experience timeline entries
 src/
-  pages/          # Astro routes (index, blog, stories, projects, notes, about, rss, og)
+  pages/          # Astro routes (index, blog, stories, projects, friends, about, rss, og)
   components/     # React (.tsx) and Astro (.astro) components
   layouts/        # BaseLayout.astro — single layout wrapping all pages
   data/           # Static data: projects.ts, socialLinks.ts, imageCredits.ts, research.ts, welcomeTimeline.tsx, scriptMappings.ts

@@ -10,7 +10,7 @@
 | --- | --- |
 | Home and navigation | A sectioned landing page with projects, experience, essays, a technology cloud, and a digital garden; section navigation and a `⌘/Ctrl+K` search dialog. English routes live at `/`, Chinese routes at `/zh/`. |
 | Blog and stories | Astro content collections and published D1 articles share the public listings. Articles show reading time, tags, sharing, Markdown copy, heading links, code-copy buttons, and a mobile table of contents when there are enough headings. Blog MDX supports KaTeX, citations, and interactive components; stories use a text-only reading layout. |
-| Projects and notes | Project pages present status, technology, feature grids, and demos. Notes have their own listing and detail pages. The About page renders a bilingual experience timeline. |
+| Projects and about | Project pages present status, technology, feature grids, and demos. The About page renders a bilingual experience timeline. |
 | PDF documents | [Miles's resume](https://imiles.me/docs/Miles-2026-full-stack-engineer.pdf) opens in the browser. `PDFCard` and `PDFLink` link directly to PDF files, and `PDFCard` also provides a download action. |
 | Friend links | `/friends` and `/zh/friends` show approved links with client-side search. Visitors can submit a site and optional screenshot through a Turnstile-protected form. The admin can approve, reject, hide, or restore links; email notifications are available when configured. |
 | Admin and CMS | `/admin` provides a dashboard, friend-link review, and a blog/story workbench. The workbench manages D1 drafts, article assets, publication, deletion, and revision history. Production admin APIs verify Cloudflare Access identity and capabilities. |
@@ -45,7 +45,7 @@ src/components/            React and Astro components
 src/registry/              shadcn primitives, Magic UI, and React Bits components
 src/layouts/               Site, article, admin, and playground layouts
 src/server/                REST APIs, Access auth, CMS, friend links, D1, KV, and storage
-src/data/                  Projects, notes, links, and other site data
+src/data/                  Projects, links, and other site data
 src/locales/               English and Chinese interface text
 src/content.config.ts      Astro collection schemas
 drizzle/migrations/        D1 SQL migrations

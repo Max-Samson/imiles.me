@@ -13,7 +13,6 @@ import ContentLightRaysBackground from '@/components/layout/ContentLightRaysBack
 import TechSkillsCloud from '@/components/article/TechSkillsCloud';
 import SocialDock from '@/components/layout/SocialDock';
 import { getProjects } from '@/data/projects';
-import { getCuratedContentEntries } from '@/lib/curated-content';
 import { getPublicContentEntries } from '@/server/content/public-index';
 import { useTranslations, localizePathname, type Locale } from '@/lib/i18n';
 import { rainbowButtonVariants } from '@/registry/magicui/rainbow-button';
@@ -31,10 +30,9 @@ const [posts, stories] = await Promise.all([
 ]);
 const searchItems = [
   ...stories.map(story => ({ title: story.title, description: story.description, href: story.publicPath })),
-  ...(['about', 'notes', 'projects', 'blog', 'stories'] as const).map(page => ({ title: t(`Header${page}`), description: '', href: page === 'notes' ? '/zh/notes' : path(`/${page}`) })),
+  ...(['about', 'projects', 'blog', 'stories'] as const).map(page => ({ title: t(`Header${page}`), description: '', href: path(`/${page}`) })),
   ...posts.map(post => ({ title: post.title, description: post.description, href: post.publicPath })),
   ...projects.map(project => ({ title: project.title, description: project.tagline, href: project.hasDetailPage ? path(`/projects/${project.slug}`) : project.githubUrl })),
-  ...getCuratedContentEntries().filter(entry => entry.kind === 'note').map(entry => ({ title: entry.title, description: entry.description, href: entry.path })),
 ];
 const newsletter = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME;
 

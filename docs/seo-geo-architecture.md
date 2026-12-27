@@ -21,8 +21,8 @@
 
 ## 发现与内容提取
 
-- `/sitemap.xml` 收录公开页面、Blog/Stories、项目、笔记、友链和组件示例，排除草稿、后台和静态 PDF。新公开路由需同步检查 sitemap 与 canonical。
-- `/rss.xml` 收录公开博客、故事、项目与随记，并声明条目语言。RSS 与 sitemap 支持条件请求，并在 D1 内容更新后重新验证。
+- `/sitemap.xml` 收录公开页面、Blog/Stories、项目、友链和组件示例，排除草稿、后台和静态 PDF。新公开路由需同步检查 sitemap 与 canonical。
+- `/rss.xml` 收录公开博客、故事与项目，并声明条目语言。RSS 与 sitemap 支持条件请求，并在 D1 内容更新后重新验证。
 - `public/robots.txt` 声明 sitemap；不能用 robots 阻止 Google 读取需要 `noindex` 的页面。
 - `scripts/generate-llms-txt.mjs` 在构建前运行，仅列出允许收录的内容；`llms: false` 和 `draft: true` 均不得进入生成索引，Stories 只列实际存在的语言版本。
 - 首页、栏目页与正文应保持有意义的 HTML 标题、摘要和可点击 `<a href>` 内链；结构化数据与 `llms.txt` 不能弥补空白或仅客户端渲染的主体内容。

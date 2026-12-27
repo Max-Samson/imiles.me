@@ -24,7 +24,6 @@ const NAV_CONFIG = [
   { key: 'Headerblog', path: '/blog' },
   { key: 'Headerstories', path: '/stories' },
   { key: 'Headerprojects', path: '/projects' },
-  { key: 'Headernotes', path: '/notes' },
   { key: 'Headerfriends', path: '/friends' },
   { key: 'Headerabout', path: '/about' },
 ] as const;
@@ -33,7 +32,7 @@ export function getNavItems(lang: Locale): NavItem[] {
   const { t } = useTranslations(lang);
 
   return NAV_CONFIG.map((item) => ({
-    href: localizePathname(item.path, item.path === '/notes' ? 'zh' : lang),
+    href: localizePathname(item.path, lang),
     matchPath: item.path,
     label: t(item.key),
     only: 'only' in item ? (item.only as unknown as Locale) : undefined,

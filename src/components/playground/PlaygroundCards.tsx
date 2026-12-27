@@ -1,6 +1,6 @@
 'use client';
 
-import { Code, FolderGit2, Home, Laptop, Mail, Play, Sparkles, Terminal } from 'lucide-react';
+import { BookOpen, Code, FolderGit2, Home, Laptop, Mail, Play, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import ExpandingCarousel, { type ExpandingCarouselItem } from '@/components/ui/expanding-carousel';
 import { FloatingDock } from '@/components/ui/floating-dock';
@@ -69,7 +69,7 @@ export function FloatingDockCardDemo() {
   const dockItems = [
     { title: '首页 Home', icon: <Home className="size-full" />, href: '/' },
     { title: '项目 Projects', icon: <Laptop className="size-full" />, href: '/projects' },
-    { title: '终端 Terminal', icon: <Terminal className="size-full" />, href: '/notes' },
+    { title: '博客 Blog', icon: <BookOpen className="size-full" />, href: '/blog' },
     {
       title: '代码 Code',
       icon: <Code className="size-full" />,

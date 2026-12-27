@@ -1,5 +1,4 @@
 import { author } from '@/data/author';
-import type { ResearchItem } from '@/data/notes';
 import type { Project } from '@/data/projects';
 import { socialLinks } from '@/data/socialLinks';
 import { type Locale, localizePathname, t } from '@/lib/i18n';
@@ -39,7 +38,6 @@ const sectionSeoKeys = {
   blog: ['PageblogTitle', 'PageBlogDescription'],
   stories: ['PagestoriesTitle', 'PageStoriesDescription'],
   projects: ['PageProjectsTitle', 'PageProjectsDescription'],
-  notes: ['PageDailyTitle', 'PageNotesDescription'],
   about: ['PageAboutTitle', 'PageAboutDescription'],
   friends: ['PageFriendsTitle', 'PageFriendsDescription'],
 } as const;
@@ -55,9 +53,9 @@ export function getSectionSeo(section: keyof typeof sectionSeoKeys, locale: Loca
 
 export function getSectionOgEntries() {
   return (['en', 'zh'] as const).flatMap((locale) =>
-    (Object.keys(sectionSeoKeys) as Array<keyof typeof sectionSeoKeys>)
-      .filter((section) => locale !== 'en' || section !== 'notes')
-      .map((section) => getSectionSeo(section, locale)),
+    (Object.keys(sectionSeoKeys) as Array<keyof typeof sectionSeoKeys>).map((section) =>
+      getSectionSeo(section, locale),
+    ),
   );
 }
 
@@ -81,22 +79,5 @@ export function getProjectSchema(project: Project, locale: Locale): Record<strin
       : { creator: { '@id': `${siteUrl}/#person` } }),
     isPartOf: { '@id': `${siteUrl}/#website` },
     ...(project.coverImage ? { image: getAbsoluteUrl(project.coverImage) } : {}),
-  };
-}
-
-export function getNoteSchema(note: ResearchItem, locale: Locale): Record<string, unknown> {
-  const url = getAbsoluteUrl(localizePathname(`/notes/${note.slug}`, locale));
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    '@id': `${url}#note`,
-    name: note.title,
-    description: note.description,
-    url,
-    inLanguage: 'zh-CN',
-    keywords: note.tags.join(', '),
-    author: { '@id': `${siteUrl}/#person` },
-    isPartOf: { '@id': `${siteUrl}/#website` },
-    ...(note.notePicItems?.[0]?.src ? { image: getAbsoluteUrl(note.notePicItems[0].src) } : {}),
   };
 }

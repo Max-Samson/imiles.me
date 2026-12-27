@@ -4,7 +4,7 @@
 
 ## About
 
-Miles is a frontend-focused software engineer and writer. This site is a personal publishing space for long-form technical essays, project breakdowns, research notes, and lightweight notebook-style updates.
+Miles is a frontend-focused software engineer and writer. This site is a personal publishing space for long-form technical essays, project breakdowns, and occasional narrative work.
 
 Primary site themes:
 
@@ -12,7 +12,7 @@ Primary site themes:
 - AI and LLM workflows
 - Full-stack product development
 - Critical thinking and decision-making
-- Project writeups and technical notes
+- Project writeups and engineering notes
 - Research and experiments
 
 Official links:
@@ -21,7 +21,6 @@ Official links:
 - Blog: https://imiles.me/blog
 - Chinese blog: https://imiles.me/zh/blog
 - Projects index: https://imiles.me/projects
-- Notes index: https://imiles.me/zh/notes
 - Stories index: https://imiles.me/stories
 - GitHub: https://github.com/Max-Samson
 - X: https://x.com/y7732772614744
@@ -34,11 +33,10 @@ This site is organized into several content areas that map to the project source
 - Blog (`content/blog/`): Markdown and MDX posts. This is the primary source for technical writing and bilingual long-form essays.
 - Stories (`content/stories/`): Text-first fiction and narrative experiments published as Markdown.
 - Projects (`src/data/projects.ts`): Structured project entries rendered as index and detail pages.
-- Notes (`src/data/notes.ts`): Lighter notebook-style entries and daily updates.
 
 ## Inclusion Rules
 
-- Blog, stories, projects, and notes are included by default.
+- Blog, stories, and projects are included by default.
 - Any content item with `llms: false` is excluded from this file.
 - Draft Markdown content is always excluded.
 - Blog content is separated by language to match the public route structure.
@@ -127,13 +125,6 @@ Yeom-JinHo also flagged the prop surface: 22 props is the highest count in the M
 
 Yeom-JinHo 还指出了 prop 数量问题：22 个 prop 是 Magic UI registry 中最多的，任何已发布的 prop 都构成破坏性变更边界；background 和 zIndex 可以通过 style 传入；三个原始透视参数存在使投影分母趋近于零的组合。在我承诺修订后，审查者直接向分支推送了 7 个小提交：用 staticDirty 标志修复 reduced-motion（rAF 循环继续运行，只在画面真正失效时重绘）；双向边界重生修复负 drift 下的粒子场流失；colorRef 让主题切换就地重绘而非重建粒子场；plain demo 加入主题感知默认色。三个透视参数被收敛为单一的 0–1 depth 旋钮，由 deriveProjection() 派生出保证分母为正的安全值。最终 API 只有六个 prop。组件于 2026 年 9 月 4 日合并。
 - Keywords: React, TypeScript, Canvas 2D
-
-## Chinese Notes
-
-### Bun、pnpm、npm、Yarn 全面对比学习笔记
-- URL: https://imiles.me/zh/notes/javascript-package-managers-comparison
-- Description: 这篇笔记梳理 npm、Yarn、pnpm 与 Bun 的演进脉络：npm 作为 Node.js 官方标准解决基础依赖安装；Yarn 推动锁文件、并行下载和缓存能力；pnpm 通过内容寻址存储、硬链接、符号链接与严格依赖管理，解决磁盘浪费和幽灵依赖；Bun 则把运行时、包管理、构建和测试整合成一体化工具链。结论是：小项目优先 npm，现代企业项目和 Monorepo 优先 pnpm + Node.js，老项目继续沿用 Yarn，新工具、脚本和 Serverless 场景可渐进尝试 Bun。
-- Keywords: javascript, package-manager, nodejs, pnpm, bun, monorepo
 
 ## Guidance for Language Models
 

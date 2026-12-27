@@ -66,7 +66,7 @@ export default function TechStackGrid({ tech, lang }: TechStackGridProps) {
 
   return (
     <section ref={ref} className="container mx-auto px-4 py-12">
-      <h2 className="mb-8 text-2xl font-bold">{t('NoteSectionFourTitle')}</h2>
+      <h2 className="mb-8 text-2xl font-bold">{t('ProjectTechStackTitle')}</h2>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {tech.map((tItem, i) => (
           <motion.div

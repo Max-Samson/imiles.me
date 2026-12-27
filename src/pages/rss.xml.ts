@@ -18,7 +18,7 @@ export async function GET(context: APIContext) {
 
   const response = await rss({
     title: 'imiles.me',
-    description: 'Writing, stories, projects, and notes from Miles',
+    description: 'Writing, stories, and projects from Miles',
     site,
     trailingSlash: false,
     xmlns: { atom: 'http://www.w3.org/2005/Atom', dcterms: 'http://purl.org/dc/terms/' },

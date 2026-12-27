@@ -6,12 +6,12 @@ import PropsTable, { type PropItem } from '@/components/playground/PropsTable.as
 import ArchitectureFeatures from '@/components/playground/ArchitectureFeatures.astro';
 
 const codeSnippet = `import { FloatingDock } from '@/components/ui/floating-dock';
-import { Home, Laptop, Terminal, Mail, Code, FolderGit2 } from 'lucide-react';
+import { Home, Laptop, BookOpen, Mail, Code } from 'lucide-react';
 
 const dockItems = [
   { title: 'Home', icon: <Home className="size-full" />, href: '/' },
   { title: 'Projects', icon: <Laptop className="size-full" />, href: '/projects' },
-  { title: 'Terminal', icon: <Terminal className="size-full" />, href: '/notes' },
+  { title: 'Blog', icon: <BookOpen className="size-full" />, href: '/blog' },
   { title: 'Code', icon: <Code className="size-full" />, href: 'https://github.com/...', target: '_blank' },
   { title: 'Contact', icon: <Mail className="size-full" />, href: 'mailto:...' },
 ];
