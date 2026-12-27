@@ -144,10 +144,15 @@
   inset-inline-start: 0.75rem;
   color: var(--muted-foreground);
   pointer-events: none;
+  transition: color 0.18s ease;
+}
+
+.archive-search-wrap:focus-within .archive-search-icon {
+  color: var(--foreground);
 }
 
 .archive-search-input {
-  inline-size: 13.5rem;
+  inline-size: 14.5rem;
   block-size: 34px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -156,8 +161,13 @@
   font-size: 0.8125rem;
   color: var(--foreground);
   transition:
-    border-color 0.2s ease,
-    inline-size 0.25s ease;
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.archive-search-input:hover {
+  border-color: color-mix(in srgb, var(--foreground) 28%, var(--border));
 }
 
 .archive-search-input::-webkit-search-cancel-button {
@@ -190,10 +200,19 @@
   color: var(--muted-foreground);
 }
 
-.archive-search-input:focus {
+.archive-search-input:focus,
+.archive-search-input:focus-visible {
   outline: none;
-  border-color: var(--foreground);
-  inline-size: 16rem;
+  border-color: color-mix(in srgb, var(--foreground) 55%, var(--border));
+  background: color-mix(in srgb, var(--card) 98%, var(--background));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+@media (forced-colors: active) {
+  .archive-search-input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 .archive-view-toggle {
@@ -817,7 +836,7 @@
 }
 
 /* Focus & Reduced Motion */
-.blog-archive :where(a, button, input):focus-visible {
+.blog-archive :where(a, button):focus-visible {
   outline: 2px solid var(--ink, var(--foreground));
   outline-offset: 3px;
 }
@@ -897,8 +916,7 @@
   .archive-search-wrap {
     flex: 1 1 12rem;
   }
-  .archive-search-input,
-  .archive-search-input:focus {
+  .archive-search-input {
     inline-size: 100%;
   }
 }
