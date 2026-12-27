@@ -1,6 +1,7 @@
 ---
 import BlogArchive, { type ArchiveBlogPost } from '@/components/article/BlogArchive';
 import { getEssayTopic } from '@/components/article/essayTopic';
+import ContentFlickeringBackground from '@/components/layout/ContentFlickeringBackground';
 import { getBlogNoteLink } from '@/data/blogLinks';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { freshContentCache } from '@/lib/content-dates';
@@ -40,6 +41,7 @@ Astro.response.headers.set('Cache-Control', freshContentCache);
   {...getSectionSeo('blog', lang)}
 >
   <div class="relative min-h-screen isolate overflow-hidden">
+    <ContentFlickeringBackground client:idle />
     <div class="container mx-auto max-w-5xl px-4 pt-24 pb-20 relative z-10">
       <BlogArchive
         client:load

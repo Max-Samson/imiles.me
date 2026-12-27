@@ -1,19 +1,17 @@
 .blog-archive {
   --archive-ink: var(--day-ink, #327ea3);
   --archive-quiet: color-mix(in srgb, var(--muted-foreground) 85%, var(--foreground));
-  --archive-surface: color-mix(in srgb, var(--card) 92%, var(--background));
-  --archive-surface-hover: color-mix(in srgb, var(--card) 98%, var(--foreground) 3%);
+  --archive-surface: color-mix(in srgb, var(--card) 82%, transparent);
+  --archive-surface-hover: color-mix(in srgb, var(--card) 94%, var(--foreground) 3%);
   --archive-hairline: color-mix(in srgb, var(--border) 82%, transparent);
-  --archive-grid-dot: rgba(155, 198, 218, 0.22);
   position: relative;
   isolation: isolate;
 }
 
 .dark .blog-archive {
   --archive-ink: var(--night-ink, #86caea);
-  --archive-surface: color-mix(in srgb, var(--card) 72%, var(--background));
-  --archive-surface-hover: color-mix(in srgb, var(--card) 90%, var(--foreground) 5%);
-  --archive-grid-dot: rgba(145, 188, 227, 0.12);
+  --archive-surface: color-mix(in srgb, var(--card) 72%, transparent);
+  --archive-surface-hover: color-mix(in srgb, var(--card) 88%, var(--foreground) 5%);
 }
 
 /* Header */
@@ -260,9 +258,8 @@
   padding: 1.4rem 1.75rem;
   border-radius: 16px;
   border: 1px solid var(--border);
-  background:
-    radial-gradient(circle, var(--archive-grid-dot) 1px, transparent 1.2px) 0 0 / 12px 12px,
-    var(--archive-surface);
+  background: var(--archive-surface);
+  backdrop-filter: blur(8px);
   box-shadow: 0 12px 32px -18px rgb(0 0 0 / 0.18);
   transition:
     border-color 0.24s ease,
@@ -479,6 +476,7 @@
   border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--archive-surface);
+  backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px -18px rgb(0 0 0 / 0.14);
   overflow: clip;
 }
