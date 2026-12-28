@@ -9,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import remarkMath from 'remark-math';
+import { remarkCjkFriendly } from './src/lib/markdown-cjk';
 import rehypeKatex from 'rehype-katex';
 import rehypeSlug from 'rehype-slug';
 import cloudflare from '@astrojs/cloudflare';
@@ -26,7 +27,7 @@ export default defineConfig({
   },
   integrations: [react(), mdx()],
   markdown: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkCjkFriendly, remarkMath],
     rehypePlugins: [rehypeKatex, rehypeSlug, rehypeExternalLinks, [rehypeArticleMedia, { imageAliases }]],
   },
   vite: {

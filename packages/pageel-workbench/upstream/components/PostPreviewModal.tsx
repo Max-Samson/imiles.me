@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { marked } from 'marked';
+import { parseMarkdownWithCjk } from '../../../../src/lib/markdown-cjk';
 import DOMPurify from 'dompurify';
 import { CloseIcon } from './icons/CloseIcon';
 import { TrashIcon } from './icons/TrashIcon';
@@ -43,7 +43,7 @@ const PostPreviewModal: React.FC<PostPreviewModalProps> = ({ post, onClose, onDe
   }, [onClose]);
 
   const createMarkup = (markdownContent: string) => {
-    const rawMarkup = marked.parse(markdownContent) as string;
+    const rawMarkup = parseMarkdownWithCjk(markdownContent);
     const sanitizedMarkup = DOMPurify.sanitize(rawMarkup);
     return { __html: sanitizedMarkup };
   };

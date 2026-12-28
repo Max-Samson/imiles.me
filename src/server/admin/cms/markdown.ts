@@ -1,6 +1,7 @@
 import katex from 'katex';
-import { marked } from 'marked';
+import { Renderer } from 'marked';
 import { addArticleImageLoading, normalizeArticleHeadings } from '../../../lib/content-headings';
+import { parseMarkdownWithCjk } from '../../../lib/markdown-cjk';
 
 function slugify(text: string): string {
   return text
@@ -45,13 +46,13 @@ function renderMath(text: string): string {
 /** 将 Markdown 正文渲染为带标题 ID 与 KaTeX 公式支持的安全 HTML */
 export function renderMarkdownToHtml(markdown: string): string {
   const withMath = renderMath(markdown);
-  const renderer = new marked.Renderer();
+  const renderer = new Renderer();
   renderer.heading = ({ tokens, depth }) => {
     const text = renderer.parser.parseInline(tokens);
     const plainText = text.replace(/<[^>]+>/g, '');
     const id = slugify(plainText) || `heading-${depth}`;
     return `<h${depth} id="${id}">${text}</h${depth}>\n`;
   };
-  const html = marked.parse(withMath, { renderer, gfm: true, breaks: true }) as string;
+  const html = parseMarkdownWithCjk(withMath, { renderer });
   return addArticleImageLoading(normalizeArticleHeadings(html));
 }

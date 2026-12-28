@@ -17,7 +17,7 @@ import { ArrowLeft, Sparkles, SlidersHorizontal, Save, Info, Send, Globe, Copy, 
 
 import React, { lazy, Suspense, useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { marked } from 'marked';
+import { parseMarkdownWithCjk } from '../../../../src/lib/markdown-cjk';
 import DOMPurify from 'dompurify';
 import { TrashIcon } from './icons/TrashIcon';
 import { useI18n } from '../i18n/I18nContext';
@@ -1102,7 +1102,7 @@ const PostDetailView: React.FC<PostDetailViewProps> = ({ post, onBack, onDelete,
       ?? url;
 
   const createMarkup = (markdownContent: string) => {
-    const dom = DOMPurify.sanitize(marked.parse(markdownContent) as string, { RETURN_DOM: true });
+    const dom = DOMPurify.sanitize(parseMarkdownWithCjk(markdownContent), { RETURN_DOM: true });
     if (!(dom instanceof HTMLElement)) return { __html: '' };
     for (const image of dom.querySelectorAll('img')) {
       const src = image.getAttribute('src');

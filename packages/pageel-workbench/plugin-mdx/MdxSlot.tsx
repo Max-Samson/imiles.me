@@ -39,7 +39,15 @@ import {
   realmPlugin,
   insertJsx$,
   activeEditor$,
+  addSyntaxExtension$,
+  addToMarkdownExtension$,
+  type ToMarkdownExtension,
 } from '@mdxeditor/editor';
+import {
+  cjkMicromarkExtension,
+  cjkStrikethroughMicromarkExtension,
+  cjkToMarkdownExtension,
+} from '../../../src/lib/markdown-cjk';
 import '@mdxeditor/editor/style.css';
 import './editor.css';
 import { EmptyImageDialog, useCmsImageTools } from './CmsImageTools';
@@ -187,8 +195,24 @@ export function MdxEditorSlot(props: EditorProps = {} as EditorProps) {
     })();
   }, []);
 
+  // 为 MDXEditor 注入 CJK 侧翼分词与无损回写处理器，解决中文标点紧贴 `**` / `~~` 失效及被转义的问题
+  const cjkMarkdownPlugin = useMemo(() => {
+    return realmPlugin({
+      init(realm) {
+        realm.pubIn({
+          [addSyntaxExtension$]: [
+            cjkMicromarkExtension(),
+            cjkStrikethroughMicromarkExtension(),
+          ],
+          [addToMarkdownExtension$]: cjkToMarkdownExtension() as unknown as ToMarkdownExtension,
+        });
+      },
+    })();
+  }, []);
+
   // B3: Memoize plugins to prevent infinite re-mounts of MDXEditor
   const memoizedPlugins = useMemo(() => [
+    cjkMarkdownPlugin,
     headingsPlugin(),
     tablePlugin(),
     linkDialogPlugin(),
@@ -232,7 +256,7 @@ export function MdxEditorSlot(props: EditorProps = {} as EditorProps) {
         </>
       ),
     }),
-  ], [imagePluginConfig, insertionPlugin, imageTools.plugin, imageButtonRef]);
+  ], [cjkMarkdownPlugin, imagePluginConfig, insertionPlugin, imageTools.plugin, imageButtonRef]);
 
   return (
     // B2: CSS isolation — prevent Tailwind preflight from affecting editor
